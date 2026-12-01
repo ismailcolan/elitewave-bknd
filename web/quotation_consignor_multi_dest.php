@@ -89,7 +89,18 @@ foreach ($vehicle_types as $vt) {
 	);
 }
 $modes = quotation_mode_transport_catalog($conn);
-$city_catalog = quotation_city_state_catalog($conn);
+$extra_city_ids = array();
+if ($id > 0) {
+	foreach (quotation_get_destination_rows($conn, $id) as $dest_row) {
+		foreach (array('origin_city_id', 'destination_city_id') as $col) {
+			$cid = (int) ($dest_row[$col] ?? 0);
+			if ($cid > 0) {
+				$extra_city_ids[$cid] = $cid;
+			}
+		}
+	}
+}
+$city_catalog = quotation_city_state_catalog($conn, array_values($extra_city_ids));
 $dest_rows_form = quotation_hydrate_destination_rows_for_form($conn, $id > 0 ? $id : 0);
 $delivery_days_opts = quotation_delivery_days_options();
 $empty_row = quotation_default_destination_rows_for_form()[0];
@@ -228,6 +239,7 @@ $dest_master_singleton_id = $dest_masters ? (int) ($dest_masters[0]['master_id']
 													<label><input type="radio" name="md_dest_entry_mode" value="manual" checked> Enter new rows manually</label>
 													<label><input type="radio" name="md_dest_entry_mode" value="master"> Pre-filled from Quotation Master</label>
 												</div>
+												<p class="ew-field-hint" style="margin:6px 0 0;">Manual starts with a blank row. Pre-filled copies Quotation Master into this quotation only.</p>
 											</div>
 										</div>
 									</div>
@@ -236,10 +248,12 @@ $dest_master_singleton_id = $dest_masters ? (int) ($dest_masters[0]['master_id']
 										<table class="table table-bordered table-condensed" id="md_dest_table">
 											<thead>
 												<tr>
+													<th style="min-width:180px;">Origin (City — State)</th>
 													<th style="min-width:180px;">Destination (City — State)</th>
 													<th style="min-width:120px;">Mode</th>
 													<th style="min-width:180px;">Source of transport</th>
 													<th style="min-width:110px;">Delivery days <span class="req">*</span></th>
+													<th style="min-width:100px;">Weight</th>
 													<th>Freight charges <span class="req">*</span></th>
 													<th>Pickup &amp; Delivery <span class="req">*</span></th>
 													<?php if ($form_editable) { ?><th class="text-center md-row-actions"> </th><?php } ?>
@@ -328,7 +342,8 @@ window.QUOTATION_PREVIEW_IN_MODAL = true;
 window.QUOTATION_RETURN_PAGE = 'quotation_consignor_multi_dest.php';
 window.QUOTATION_DEST_MASTER_SINGLETON_ID = <?php echo (int) $dest_master_singleton_id; ?>;
 </script>
-<script src="javascripts/quotation-consignor-multi-dest-form.js?v=20261102inline"></script>
+<script src="javascripts/ew-remote-source.js?v=20261114search"></script>
+<script src="javascripts/quotation-consignor-multi-dest-form.js?v=20261130savefix"></script>
 <?php echo quotation_customer_approve_modal_html(); ?>
 <?php echo quotation_customer_approve_script('quotation_consignor_multi_dest_list.php?tab=approved'); ?>
 </body>

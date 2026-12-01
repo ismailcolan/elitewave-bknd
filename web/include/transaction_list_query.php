@@ -1,6 +1,6 @@
 <?php
 
-/** S.No = company GCN sequence (EW360/0207 → 207), not table row index. */
+/** GCN sequence from number (EW360/0207 → 207); used for list sort on S.No column, not display. */
 function transaction_gcn_serial_no($row)
 {
 	if (isset($row['grn_id']) && (int) $row['grn_id'] > 0) {
@@ -13,17 +13,10 @@ function transaction_gcn_serial_no($row)
 	return 0;
 }
 
-/** Temporary: allow list + form edit for these GCNs. Invoiced lock stays for all others. */
+/** Consignment list: Edit is open for every GCN (invoiced and Pay-at-Booking included). */
 function transaction_gcn_temporary_edit_allowed($grn_no)
 {
-	$g = strtoupper(trim((string) $grn_no));
-	if (in_array($g, array('EW360/0230', 'EW360/0232', 'EW360/0234'), true)) {
-		return true;
-	}
-	if (preg_match('/\/(\d+)\s*$/', $g, $m)) {
-		return in_array((int) $m[1], array(230, 232, 234), true);
-	}
-	return false;
+	return true;
 }
 
 function transaction_list_track_action_html($row)
@@ -161,12 +154,17 @@ function transaction_list_fetch_rows($conn, $params = array())
 	}
 
 	usort($all_rows, function ($a, $b) {
+		$sa = transaction_gcn_serial_no($a);
+		$sb = transaction_gcn_serial_no($b);
+		if ($sa !== $sb) {
+			return $sb - $sa;
+		}
 		$ta = strtotime(str_replace('/', '-', $a['grn_date'] ?? ''));
 		$tb = strtotime(str_replace('/', '-', $b['grn_date'] ?? ''));
-		if ($ta === $tb) {
-			return strcmp((string) ($b['grn_no'] ?? ''), (string) ($a['grn_no'] ?? ''));
+		if ($ta !== $tb) {
+			return ($tb ?: 0) - ($ta ?: 0);
 		}
-		return ($tb ?: 0) - ($ta ?: 0);
+		return strcmp((string) ($b['grn_no'] ?? ''), (string) ($a['grn_no'] ?? ''));
 	});
 
 	return $all_rows;
@@ -202,6 +200,28 @@ function transaction_list_mode_cell($conn, $row)
 	return '<span class="txn-mode">' . htmlspecialchars($mode_name, ENT_QUOTES, 'UTF-8') . '</span>';
 }
 
+function transaction_invoice_pkg_sums($conn, $m1, $y)
+{
+	static $cache = array();
+	$m1 = (int) $m1;
+	$y = (int) $y;
+	$key = $m1 . '_' . $y;
+	if (isset($cache[$key])) {
+		return $cache[$key];
+	}
+	$map = array();
+	if ($m1 > 0 && $y > 0) {
+		$q = mysqli_query($conn, 'SELECT transaction_id, SUM(no_of_pkge) AS pkge FROM transaction_invoice_' . $m1 . '_' . $y . ' GROUP BY transaction_id');
+		if ($q) {
+			while ($r = mysqli_fetch_assoc($q)) {
+				$map[(int) $r['transaction_id']] = (int) $r['pkge'];
+			}
+		}
+	}
+	$cache[$key] = $map;
+	return $map;
+}
+
 function transaction_list_render_row($conn, $row, $i)
 {
 	$m1 = (int) ($row['list_qtr'] ?? 0);
@@ -213,6 +233,7 @@ function transaction_list_render_row($conn, $row, $i)
 		}
 	}
 	$trans_name = 'transaction_' . $m1 . '_' . $y;
+	$trans_images_name = 'transaction_images_' . $m1 . '_' . $y;
 	$booking = $row['booking_status'];
 	$consignment_mode = $row['mode_of_consignment'];
 	$status = $row['status'];
@@ -220,24 +241,26 @@ function transaction_list_render_row($conn, $row, $i)
 	$cancelled_by = get_user($conn, $row['cancelled_by']);
 	$updated_at = $row['updated_at'];
 
-	$pkg_q = mysqli_query($conn, 'SELECT SUM(no_of_pkge) AS pkge FROM transaction_invoice_' . $m1 . '_' . $y . " WHERE transaction_id='" . (int) $row['transaction_id'] . "'");
-	$pkg_r = $pkg_q ? mysqli_fetch_array($pkg_q) : array('pkge' => 0);
+	$pkg_map = transaction_invoice_pkg_sums($conn, $m1, $y);
+	$pkg_r = array('pkge' => (int) ($pkg_map[(int) $row['transaction_id']] ?? 0));
 
 	$dest_name = get_city_name($conn, $row['destination']);
 	$dest_cell = $dest_name !== '' ? '<span class="txn-dest">' . htmlspecialchars($dest_name) . '</span>' : '<span class="txn-dest-empty">—</span>';
 
-	$sno = transaction_gcn_serial_no($row);
+	$gcn_order = transaction_gcn_serial_no($row);
+	$list_sno = (int) $i;
 	$out_put = '<tr>
-			<td class="text-center" data-order="' . $sno . '">' . $sno . '</td>
-			<td><span class="txn-gcn-no">' . htmlspecialchars($row['grn_no']) . '</span></td>
-			<td><span class="txn-pnr">' . htmlspecialchars($row['tracking_code'] ?? '') . '</span></td>
-			<td>' . htmlspecialchars($row['grn_date']) . '</td>
-			<td class="text-center">' . (int) ($pkg_r['pkge'] ?? 0) . '</td>
+			<td class="text-center col-sno" data-order="' . $gcn_order . '">' . $list_sno . '</td>
+			<td class="col-gcn"><span class="txn-gcn-no">' . htmlspecialchars($row['grn_no']) . '</span></td>
+			<td class="col-pnr"><span class="txn-pnr">' . htmlspecialchars($row['tracking_code'] ?? '') . '</span></td>
+			<td class="col-date">' . htmlspecialchars($row['grn_date']) . '</td>
+			<td class="text-center col-pkgs">' . (int) ($pkg_r['pkge'] ?? 0) . '</td>
 			<td class="col-consignor">' . transaction_list_client_cell($conn, $row['consigner'], $row['consignor_branch_id'] ?? 0) . '</td>
 			<td class="col-consignee">' . transaction_list_client_cell($conn, $row['consignee'], $row['consignee_branch_id'] ?? 0) . '</td>
 			<td>' . $dest_cell . '</td>
 			<td>' . transaction_list_mode_cell($conn, $row) . '</td>
 			<td>' . transaction_list_status_badge($booking, $status, ew_transaction_badge_opts_for_row($conn, $row, (int) ($pkg_r['pkge'] ?? 0))) . '</td>
+			<td class="col-attach">' . transaction_list_attachment_cell_html($conn, $trans_images_name, (int) $row['transaction_id']) . '</td>
 			<td class="actions center-content col-actions">
 				<div class="action-buttons txn-action-group">';
 	if ($row['book_manual'] == 2) {
@@ -264,7 +287,7 @@ function transaction_list_render_row($conn, $row, $i)
                     ' . $track_btn . '
                     <a class="table-actions disable_action"  href="javascript:void(0)" ><i class="fa fa-print"></i></a>
                     <a title="Cancel" href="javascript:void(0) disable_action" class="table-actions cancel_booking disable_action" id="' . $row['transaction_id'] . '" ><i  class="fa fa-ban"></i></a>
-                    <a title="E-way Attachments" href="javascript:void(0) disable_action" class="table-actions btn-eways disable_action" id="' . $row['transaction_id'] . '"><i class="fa fa-paperclip"></i></a>';
+                    <a title="Attachments" href="javascript:void(0) disable_action" class="table-actions btn-eways disable_action" id="' . $row['transaction_id'] . '"><i class="fa fa-paperclip"></i></a>';
 	} else {
 		if ($consignment_mode == '3' && !transaction_gcn_temporary_edit_allowed($row['grn_no'] ?? '')) {
 			$out_put .= '<a title="Edit" href="javascript:void(0)" class="table-actions btn-edits disable_action" id="' . $row['transaction_id'] . '" readonly><i class="fa fa-pencil"></i></a>';
@@ -290,7 +313,7 @@ function transaction_list_render_row($conn, $row, $i)
 	} else {
 		$out_put .= '<a class="table-actions disable_action" href="javascript:void(0)"><i class="fa fa-ban"></i></a>';
 	}
-	$out_put .= '<a title="E-way Attachments" href="javascript:void(0);" class="table-actions btn-eway" id="' . $row['transaction_id'] . '"><i class="fa fa-paperclip"></i></a>';
+	$out_put .= '<a title="Attachments" href="javascript:void(0);" class="table-actions btn-eway" id="' . $row['transaction_id'] . '" data-images-table="' . htmlspecialchars($trans_images_name, ENT_QUOTES, 'UTF-8') . '" data-trans-table="' . htmlspecialchars($trans_name, ENT_QUOTES, 'UTF-8') . '"><i class="fa fa-paperclip"></i></a>';
 	$out_put .= '</div></td></tr>';
 	return $out_put;
 }
@@ -385,8 +408,8 @@ function transaction_status_list_render_row($conn, $row, $i)
 	$booking = $row['booking_status'];
 	$status = $row['status'];
 
-	$pkg_q = mysqli_query($conn, 'SELECT SUM(no_of_pkge) AS pkge FROM transaction_invoice_' . $m1 . '_' . $y . " WHERE transaction_id='" . (int) $row['transaction_id'] . "'");
-	$pkg_r = $pkg_q ? mysqli_fetch_array($pkg_q) : array('pkge' => 0);
+	$pkg_map = transaction_invoice_pkg_sums($conn, $m1, $y);
+	$pkg_r = array('pkge' => (int) ($pkg_map[(int) $row['transaction_id']] ?? 0));
 	$total_packages = (int) ($pkg_r['pkge'] ?? 0);
 
 	$badge_opts = ew_transaction_badge_opts_for_row($conn, $row, $total_packages);
@@ -404,10 +427,10 @@ function transaction_status_list_render_row($conn, $row, $i)
 	$ts_express_train = (int) ($ts_carrier_dec['train_id'] ?? 0);
 	$ts_express_flight = (int) ($ts_carrier_dec['flight_id'] ?? 0);
 	$out = '<tr>
-		<td class="text-center" data-label="S.No" data-order="' . $sno . '">' . $sno . '</td>
-		<td data-label="GCN No"><span class="txn-gcn-no">' . htmlspecialchars($row['grn_no']) . '</span></td>
-		<td data-label="GCN Date">' . htmlspecialchars($row['grn_date']) . '</td>
-		<td class="text-center" data-label="Pkgs">' . $total_packages . '</td>
+		<td class="text-center col-sno" data-label="S.No" data-order="' . $sno . '">' . $sno . '</td>
+		<td class="col-gcn" data-label="GCN No"><span class="txn-gcn-no">' . htmlspecialchars($row['grn_no']) . '</span></td>
+		<td class="col-date" data-label="GCN Date">' . htmlspecialchars($row['grn_date']) . '</td>
+		<td class="text-center col-pkgs" data-label="Pkgs">' . $total_packages . '</td>
 		<td data-label="Consignor">' . htmlspecialchars(get_client_name($conn, $row['consigner'])) . '</td>
 		<td data-label="Consignee">' . htmlspecialchars(get_client_name($conn, $row['consignee'])) . '</td>
 		<td data-label="Destination">' . htmlspecialchars(get_city_name($conn, $row['destination'])) . '</td>

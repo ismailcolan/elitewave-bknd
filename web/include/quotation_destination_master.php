@@ -7,6 +7,7 @@ define('QUOTATION_DEST_MASTER_MAX_ROWS', 200);
 
 function quotation_dest_master_ensure_tables($conn)
 {
+	quotation_ensure_destination_rows_table($conn);
 	mysqli_query($conn, "CREATE TABLE IF NOT EXISTS rate_quotation_dest_master (
 		master_id INT(11) NOT NULL AUTO_INCREMENT,
 		master_name VARCHAR(200) NOT NULL,
@@ -24,6 +25,7 @@ function quotation_dest_master_ensure_tables($conn)
 		row_id INT(11) NOT NULL AUTO_INCREMENT,
 		master_id INT(11) NOT NULL,
 		sort_no INT(11) NOT NULL DEFAULT 0,
+		origin_city_id INT(11) NOT NULL DEFAULT 0,
 		destination_city_id INT(11) NOT NULL DEFAULT 0,
 		mode_id INT(11) NOT NULL DEFAULT 0,
 		vehicle_type_id INT(11) DEFAULT NULL,
@@ -37,6 +39,11 @@ function quotation_dest_master_ensure_tables($conn)
 		PRIMARY KEY (row_id),
 		KEY idx_rq_dest_master_row (master_id)
 	) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+	$chk_origin = @mysqli_query($conn, "SHOW COLUMNS FROM rate_quotation_dest_master_rows LIKE 'origin_city_id'");
+	if (!$chk_origin || mysqli_num_rows($chk_origin) === 0) {
+		@mysqli_query($conn, 'ALTER TABLE rate_quotation_dest_master_rows ADD COLUMN origin_city_id INT(11) NOT NULL DEFAULT 0 AFTER sort_no');
+	}
+	quotation_ensure_table_weight_column($conn, 'rate_quotation_dest_master_rows');
 }
 
 function quotation_dest_master_list($conn, $active_only = true)
@@ -126,12 +133,14 @@ function quotation_dest_master_hydrate_rows_for_form($conn, $master_id)
 		$mid = (int) ($row['mode_id'] ?? 0);
 		$meta = $by_mode[$mid] ?? array('mode_group' => '');
 		$out[] = array(
+			'origin_city_id' => (int) ($row['origin_city_id'] ?? 0),
 			'destination_city_id' => (int) ($row['destination_city_id'] ?? 0),
 			'mode_id' => $mid,
 			'mode_group' => trim((string) ($meta['mode_group'] ?? '')),
 			'vehicle_type_id' => (int) ($row['vehicle_type_id'] ?? 0),
 			'vehicle_text' => trim((string) ($row['vehicle_text'] ?? '')),
 			'delivery_days' => $row['delivery_days'] ?? '',
+			'weight' => trim((string) ($row['weight'] ?? '')),
 			'freight_charges' => rtrim(rtrim(number_format((float) ($row['freight_charges'] ?? 0), 2, '.', ''), '0'), '.'),
 			'tempo_charges' => rtrim(rtrim(number_format((float) ($row['tempo_charges'] ?? 0), 2, '.', ''), '0'), '.'),
 			'doc_charges' => '',
@@ -142,11 +151,38 @@ function quotation_dest_master_hydrate_rows_for_form($conn, $master_id)
 	return $out;
 }
 
+/** City IDs stored on a master — keep them in dropdowns even if city was deactivated. */
+function quotation_dest_master_city_ids($conn, $master_id)
+{
+	$ids = array();
+	foreach (quotation_dest_master_get_rows($conn, $master_id) as $row) {
+		foreach (array('origin_city_id', 'destination_city_id') as $col) {
+			$cid = (int) ($row[$col] ?? 0);
+			if ($cid > 0) {
+				$ids[$cid] = $cid;
+			}
+		}
+	}
+	return array_values($ids);
+}
+
 function quotation_dest_master_save_rows($conn, $master_id, $rows)
 {
 	quotation_dest_master_ensure_tables($conn);
 	$master_id = (int) $master_id;
-	mysqli_query($conn, "DELETE FROM rate_quotation_dest_master_rows WHERE master_id='$master_id'");
+	$started_tx = false;
+	if (function_exists('mysqli_begin_transaction')) {
+		$started_tx = @mysqli_begin_transaction($conn);
+	} else {
+		$started_tx = (bool) @mysqli_query($conn, 'START TRANSACTION');
+	}
+	$ok_del = mysqli_query($conn, "DELETE FROM rate_quotation_dest_master_rows WHERE master_id='$master_id'");
+	if (!$ok_del) {
+		if ($started_tx) {
+			@mysqli_rollback($conn);
+		}
+		return false;
+	}
 	$esc = function ($v) use ($conn) {
 		return mysqli_real_escape_string($conn, (string) $v);
 	};
@@ -156,17 +192,28 @@ function quotation_dest_master_save_rows($conn, $master_id, $rows)
 		$vt = (int) ($row['vehicle_type_id'] ?? 0);
 		$vt_sql = $vt > 0 ? "'$vt'" : 'NULL';
 		$vtxt_sql = "'" . $esc($row['vehicle_text'] ?? '') . "'";
-		mysqli_query($conn, "INSERT INTO rate_quotation_dest_master_rows (
-			master_id, sort_no, destination_city_id, mode_id, vehicle_type_id, vehicle_text, delivery_days,
+		$ok_ins = mysqli_query($conn, "INSERT INTO rate_quotation_dest_master_rows (
+			master_id, sort_no, origin_city_id, destination_city_id, mode_id, vehicle_type_id, vehicle_text, delivery_days, weight,
 			freight_charges, tempo_charges, doc_charges, others, row_total
 		) VALUES (
-			'$master_id', '$sort', '" . (int) $row['destination_city_id'] . "', '" . (int) $row['mode_id'] . "', $vt_sql, $vtxt_sql,
+			'$master_id', '$sort', '" . (int) ($row['origin_city_id'] ?? 0) . "', '" . (int) $row['destination_city_id'] . "', '" . (int) $row['mode_id'] . "', $vt_sql, $vtxt_sql,
 			'" . $esc($row['delivery_days'] ?? '') . "',
+			'" . $esc($row['weight'] ?? '') . "',
 			'" . $esc($row['freight_charges'] ?? 0) . "', '" . $esc($row['tempo_charges'] ?? 0) . "',
 			'" . $esc($row['doc_charges'] ?? 0) . "', '" . $esc($row['others'] ?? 0) . "',
 			'" . $esc($row['row_total'] ?? 0) . "'
 		)");
+		if (!$ok_ins) {
+			if ($started_tx) {
+				@mysqli_rollback($conn);
+			}
+			return false;
+		}
 	}
+	if ($started_tx) {
+		@mysqli_commit($conn);
+	}
+	return true;
 }
 
 function quotation_dest_master_suggest_name($conn, $rows)
@@ -230,10 +277,24 @@ function quotation_dest_master_save($conn, $payload, $master_id, $user_id)
 			$master_id = $existing_singleton;
 		}
 	}
+	$force_replace = !empty($payload['force_replace_master']);
+	$existing_row_count = 0;
 	if ($master_id > 0) {
 		$existing = quotation_dest_master_get($conn, $master_id);
 		if (!$existing) {
 			return array('ok' => false, 'message' => 'Master not found.');
+		}
+		$existing_row_count = count(quotation_dest_master_get_rows($conn, $master_id));
+		// Never silently shrink the shared template (e.g. after using other quotations / truncated POST).
+		if (!$force_replace && $existing_row_count > 0 && count($rows) < $existing_row_count) {
+			return array(
+				'ok' => false,
+				'needs_confirm' => true,
+				'existing_count' => $existing_row_count,
+				'new_count' => count($rows),
+				'message' => 'This would replace ' . $existing_row_count . ' saved destination row(s) with only '
+					. count($rows) . '. Confirm if you really want to remove the missing rows.',
+			);
 		}
 		$name = quotation_dest_master_suggest_name($conn, $rows);
 		$ok = mysqli_query($conn, "UPDATE rate_quotation_dest_master SET
@@ -256,8 +317,10 @@ function quotation_dest_master_save($conn, $payload, $master_id, $user_id)
 	if ($master_id <= 0) {
 		return array('ok' => false, 'message' => 'Could not save master.');
 	}
-	quotation_dest_master_save_rows($conn, $master_id, $rows);
-	return array('ok' => true, 'master_id' => $master_id);
+	if (!quotation_dest_master_save_rows($conn, $master_id, $rows)) {
+		return array('ok' => false, 'message' => 'Could not save destination rows. Existing master data was kept.');
+	}
+	return array('ok' => true, 'master_id' => $master_id, 'row_count' => count($rows));
 }
 
 function quotation_dest_master_delete($conn, $master_id)
@@ -284,7 +347,7 @@ function quotation_dest_master_toggle_status($conn, $master_id, $status, $user_i
 function quotation_dest_master_rows_html($conn, $master_id, $form_editable = true)
 {
 	$rows = quotation_dest_master_hydrate_rows_for_form($conn, $master_id);
-	$city_catalog = quotation_city_state_catalog($conn);
+	$city_catalog = quotation_city_state_catalog($conn, quotation_dest_master_city_ids($conn, $master_id));
 	$modes = quotation_mode_transport_catalog($conn);
 	$vehicle_types = ew_vehicle_type_list($conn, true);
 	$delivery_days_opts = quotation_delivery_days_options();

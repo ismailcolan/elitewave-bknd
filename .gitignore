@@ -8,6 +8,9 @@ web/images/pdf.zip
 *.sql
 error_log
 **/error_log
+backup.log
+**/backup.log
+web/storage/db_backups/backup.log
 
 # User uploads
 uploads/
@@ -17,6 +20,7 @@ pod_uploads/
 web/qrcode/
 
 # Runtime PDF outputs & uploads (GCN, tax invoice, e-way, receipt attachments, etc.)
+web/eway/
 web/transaction_pdf/
 web/digital_invoice/
 web/receipt_attachments/

@@ -23,4 +23,5 @@ Static design preview kept (not wired):
   web/rbac_ui_preview.html
   web/rbac_ui_preview.data.js
 
-App menu/access is back to legacy $_SESSION['role'] checks (AD / USER / DR / CL).
+2026-12-01: Legacy AD/USER/DR/CL menu & dashboard visibility removed (full menu for logged-in users until RBAC is wired).
+Prior rollback: app had been on legacy $_SESSION['role'] checks (AD / USER / DR / CL).

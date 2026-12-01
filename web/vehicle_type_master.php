@@ -52,6 +52,9 @@ $vehicle_type_usage = ew_master_usage_map($conn, 'vehicle_type', array_column($r
 								<h2>All Vehicle Types</h2>
 								<div class="ew-toolbar-right">
 									<div class="ew-list-toolbar__tools"></div>
+									<a href="vehicle_type_master_export.php" class="ew-btn-v2 ew-btn-v2-outline btn-export-excel" title="Download Excel copy">
+										<span class="ew-icon-excel" aria-hidden="true"></span> Export Excel
+									</a>
 									<a href="vehicle_type.php?create=1" class="ew-btn-v2 ew-btn-v2-primary">Create <i class="fa fa-plus"></i></a>
 								</div>
 							</div>

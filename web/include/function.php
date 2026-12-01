@@ -209,14 +209,19 @@ function get_statename($conn, $id)
 
 function get_city_name($conn, $id)
 {
+	static $cache = array();
 	$id = (int) $id;
 	if ($id <= 0) {
 		return '';
 	}
-	$query = "select * from city where city_id='$id'";
+	if (array_key_exists($id, $cache)) {
+		return $cache[$id];
+	}
+	$query = "select city_name from city where city_id='$id' LIMIT 1";
 	$result = mysqli_query($conn, $query);
-	$row = mysqli_fetch_array($result);
-	return $row['city_name'] ?? '';
+	$row = $result ? mysqli_fetch_array($result) : null;
+	$cache[$id] = $row['city_name'] ?? '';
+	return $cache[$id];
 }
 
 /** Display label: City, State, Country (for warehouse location dropdown / lists). */
@@ -880,10 +885,19 @@ function get_hub_name($conn, $id)
 
 function get_mode($conn, $id)
 {
-	$query = "select * from mode_of_transportation where mode_id='$id'";
+	static $cache = array();
+	$id = (int) $id;
+	if ($id <= 0) {
+		return '';
+	}
+	if (array_key_exists($id, $cache)) {
+		return $cache[$id];
+	}
+	$query = "select mode_type from mode_of_transportation where mode_id='$id' LIMIT 1";
 	$result = mysqli_query($conn, $query);
-	$row = mysqli_fetch_array($result);
-	return $row['mode_type'];
+	$row = $result ? mysqli_fetch_array($result) : null;
+	$cache[$id] = $row['mode_type'] ?? '';
+	return $cache[$id];
 }
 
 /** @return array<int, string> */
@@ -916,10 +930,19 @@ function get_users($conn)
 
 function get_client_name($conn, $id)
 {
-	$query = "select * from client where client_id='$id'";
+	static $cache = array();
+	$id = (int) $id;
+	if ($id <= 0) {
+		return '';
+	}
+	if (array_key_exists($id, $cache)) {
+		return $cache[$id];
+	}
+	$query = "select client_company_name from client where client_id='$id' LIMIT 1";
 	$result = mysqli_query($conn, $query);
-	$row = mysqli_fetch_array($result);
-	return ew_client_decrypt_name($row['client_company_name'] ?? '');
+	$row = $result ? mysqli_fetch_array($result) : null;
+	$cache[$id] = ew_client_decrypt_name($row['client_company_name'] ?? '');
+	return $cache[$id];
 }
 
 function booking_client_name_options($conn)
@@ -939,7 +962,9 @@ function booking_client_name_options($conn)
 			continue;
 		}
 		if (function_exists('mb_check_encoding') && !mb_check_encoding($name, 'UTF-8')) {
-			$name = utf8_encode($name);
+			$name = function_exists('mb_convert_encoding')
+				? mb_convert_encoding($name, 'UTF-8', 'ISO-8859-1')
+				: $name;
 		}
 		$rows[] = array(
 			'id' => (int) $row['client_id'],
@@ -1085,10 +1110,19 @@ function get_password($conn, $id)
 
 function get_user($conn, $id)
 {
-	$query = "select * from users where user_id='$id'";
+	static $cache = array();
+	$id = (int) $id;
+	if ($id <= 0) {
+		return '';
+	}
+	if (array_key_exists($id, $cache)) {
+		return $cache[$id];
+	}
+	$query = "select user_name from users where user_id='$id' LIMIT 1";
 	$result = mysqli_query($conn, $query);
-	$row = mysqli_fetch_array($result);
-	return $row['user_name'];
+	$row = $result ? mysqli_fetch_array($result) : null;
+	$cache[$id] = $row['user_name'] ?? '';
+	return $cache[$id];
 }
 
 function get_package_name($conn, $id)
@@ -1742,32 +1776,10 @@ function ew_transport_carrier_option_label($name, $number)
 	return $name . ' (' . $number . ')';
 }
 
-/** Active trains and flights for status-2 (Picked Up) carrier selection. */
+/** Status pickup carriers: lists are loaded on demand via quotation_transport_search.php (ew-remote-source.js). */
 function ew_status_pickup_carrier_options($conn)
 {
-	$out = array('train' => array(), 'flight' => array());
-	$tq = @mysqli_query($conn, "SELECT train_id, train_name, train_number, journey_hours FROM train WHERE status=0 ORDER BY train_name ASC");
-	if ($tq) {
-		while ($tr = mysqli_fetch_assoc($tq)) {
-			$out['train'][] = array(
-				'id' => (int) $tr['train_id'],
-				'label' => ew_transport_carrier_option_label($tr['train_name'] ?? '', $tr['train_number'] ?? ''),
-				'journey_hours' => isset($tr['journey_hours']) ? (string) $tr['journey_hours'] : '',
-			);
-		}
-	}
-	$fq = @mysqli_query($conn, "SELECT flight_id, flight_name, flight_number, journey_hours FROM flight WHERE status=0 ORDER BY flight_name ASC");
-	if ($fq) {
-		while ($fl = mysqli_fetch_assoc($fq)) {
-			$out['flight'][] = array(
-				'id' => (int) $fl['flight_id'],
-				'label' => ew_transport_carrier_option_label($fl['flight_name'] ?? '', $fl['flight_number'] ?? ''),
-				'journey_hours' => isset($fl['journey_hours']) ? (string) $fl['journey_hours'] : '',
-			);
-		}
-	}
-
-	return $out;
+	return array('train' => array(), 'flight' => array());
 }
 
 /** Decode train_type column for status pickup (train:ID, flight:ID, or legacy numeric). */
@@ -2737,6 +2749,175 @@ function ew_normalize_legacy_entity_code($code)
 	}
 
 	return $code;
+}
+
+function ew_transaction_images_table_from_transaction_table($trans_table)
+{
+	$trans_table = preg_replace('/[^a-zA-Z0-9_]/', '', (string) $trans_table);
+	if ($trans_table === '' || strpos($trans_table, 'transaction_') !== 0) {
+		return '';
+	}
+	return preg_replace('/^transaction_/', 'transaction_images_', $trans_table, 1);
+}
+
+function ew_transaction_invoice_table_from_images_table($images_table)
+{
+	$images_table = preg_replace('/[^a-zA-Z0-9_]/', '', (string) $images_table);
+	if ($images_table === '' || strpos($images_table, 'transaction_images_') !== 0) {
+		return '';
+	}
+	return preg_replace('/^transaction_images_/', 'transaction_invoice_', $images_table, 1);
+}
+
+function ew_transaction_table_from_images_table($images_table)
+{
+	$images_table = preg_replace('/[^a-zA-Z0-9_]/', '', (string) $images_table);
+	if ($images_table === '' || strpos($images_table, 'transaction_images_') !== 0) {
+		return '';
+	}
+	return preg_replace('/^transaction_images_/', 'transaction_', $images_table, 1);
+}
+
+/**
+ * Extra columns for unified booking attachments (E-Way / GCN / Party Invoice).
+ */
+function ew_transaction_images_ensure_attachment_schema($conn, $table_name)
+{
+	$table_name = preg_replace('/[^a-zA-Z0-9_]/', '', (string) $table_name);
+	if ($table_name === '' || strpos($table_name, 'transaction_images_') !== 0) {
+		return;
+	}
+	static $done = array();
+	if (!empty($done[$table_name])) {
+		return;
+	}
+	$done[$table_name] = true;
+
+	$columns = array(
+		'attachment_type' => "VARCHAR(20) NOT NULL DEFAULT 'eway'",
+		'grn_no' => 'VARCHAR(50) DEFAULT NULL',
+		'delivery_date' => 'VARCHAR(25) DEFAULT NULL',
+		'party_invoice_no' => 'VARCHAR(100) DEFAULT NULL',
+		'transaction_invoice_id' => 'INT(11) DEFAULT NULL',
+	);
+	foreach ($columns as $col => $ddl) {
+		$chk = mysqli_query($conn, "SHOW COLUMNS FROM `$table_name` LIKE '$col'");
+		if ($chk && mysqli_num_rows($chk) === 0) {
+			mysqli_query($conn, "ALTER TABLE `$table_name` ADD COLUMN `$col` $ddl");
+		}
+	}
+	@mysqli_query($conn, "UPDATE `$table_name` SET attachment_type='eway' WHERE (attachment_type IS NULL OR attachment_type='') AND COALESCE(eway_bill_no,'')!=''");
+}
+
+function ew_booking_attachment_type_label($type)
+{
+	$map = array(
+		'eway' => 'E-Way',
+		'gcn' => 'GCN - Proof Of Delivery',
+		'party_invoice' => 'Party Invoice',
+	);
+	$type = strtolower(trim((string) $type));
+	return $map[$type] ?? 'Attachment';
+}
+
+/** Short list-column label per attachment type (Transactions list). */
+function ew_booking_attachment_list_link_label($type)
+{
+	$map = array(
+		'eway' => 'E-Way',
+		'gcn' => 'GCN',
+		'party_invoice' => 'Party Invoice',
+	);
+	$type = strtolower(trim((string) $type));
+	return $map[$type] ?? 'Attachment';
+}
+
+/**
+ * Active booking attachments for list column (transaction_images_*).
+ *
+ * @return list<array{type:string,url:string,title:string,is_image:bool}>
+ */
+function ew_transaction_list_attachment_items($conn, $images_table, $transaction_id)
+{
+	$images_table = preg_replace('/[^a-zA-Z0-9_]/', '', (string) $images_table);
+	$transaction_id = (int) $transaction_id;
+	if ($images_table === '' || $transaction_id <= 0) {
+		return array();
+	}
+	ew_transaction_images_ensure_attachment_schema($conn, $images_table);
+	$q = mysqli_query($conn, "SELECT attachment, attachment_type, eway_bill_no, grn_no, party_invoice_no
+		FROM `$images_table`
+		WHERE transaction_id='$transaction_id' AND status=0
+		ORDER BY attachment_id ASC");
+	if (!$q) {
+		return array();
+	}
+	$items = array();
+	$type_idx = array();
+	while ($row = mysqli_fetch_assoc($q)) {
+		$file = trim((string) ($row['attachment'] ?? ''));
+		if ($file === '') {
+			continue;
+		}
+		$type = strtolower(trim((string) ($row['attachment_type'] ?? '')));
+		if ($type === '' && trim((string) ($row['eway_bill_no'] ?? '')) !== '') {
+			$type = 'eway';
+		}
+		if ($type === '') {
+			$type = 'eway';
+		}
+		$path = ew_eway_attachment_path($file);
+		if ($path === '') {
+			continue;
+		}
+		$type_idx[$type] = (int) ($type_idx[$type] ?? 0) + 1;
+		$link_label = ew_booking_attachment_list_link_label($type);
+		if ($type_idx[$type] > 1) {
+			$link_label .= ' ' . $type_idx[$type];
+		}
+		$title = ew_booking_attachment_type_label($type);
+		$ref = '';
+		if ($type === 'gcn') {
+			$ref = trim((string) ($row['grn_no'] ?? ''));
+		} elseif ($type === 'party_invoice') {
+			$ref = trim((string) ($row['party_invoice_no'] ?? ''));
+		} else {
+			$ref = trim((string) ($row['eway_bill_no'] ?? ''));
+		}
+		if ($ref !== '') {
+			$title .= ' — ' . $ref;
+		}
+		$items[] = array(
+			'type' => $type,
+			'url' => $path,
+			'title' => $title,
+			'link_label' => $link_label,
+			'is_image' => ew_eway_attachment_is_image($file),
+		);
+	}
+	return $items;
+}
+
+/** Hyperlinks for Transactions list attachment column (same preview pattern as purchase bills). */
+function transaction_list_attachment_cell_html($conn, $images_table, $transaction_id, $link_class = 'ebill-attach-preview')
+{
+	$items = ew_transaction_list_attachment_items($conn, $images_table, $transaction_id);
+	if ($items === array()) {
+		return '<span class="txn-attach-empty">—</span>';
+	}
+	$parts = array();
+	foreach ($items as $item) {
+		$url = htmlspecialchars((string) ($item['url'] ?? ''), ENT_QUOTES, 'UTF-8');
+		$label = htmlspecialchars((string) ($item['link_label'] ?? 'Attachment'), ENT_QUOTES, 'UTF-8');
+		$title = htmlspecialchars((string) ($item['title'] ?? $label), ENT_QUOTES, 'UTF-8');
+		$cls = htmlspecialchars($link_class, ENT_QUOTES, 'UTF-8');
+		if (!empty($item['is_image'])) {
+			$parts[] = '<a href="#" class="' . $cls . ' txn-attach-link" data-url="' . $url . '" data-title="' . $title . '">' . $label . '</a>';
+		} else {
+			$parts[] = '<a href="' . $url . '" class="txn-attach-link" target="_blank" rel="noopener" title="' . $title . '">' . $label . '</a>';
+		}
+	}
+	return '<span class="txn-attach-links">' . implode(', ', $parts) . '</span>';
 }
 
 function ew_eway_attachment_web_root()

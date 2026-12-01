@@ -8,15 +8,21 @@ require_once __DIR__ . '/quotation_consignor_multi_dest.php';
 /** SMTP settings used only for quotation approve / resend emails. */
 function quotation_mail_smtp_options()
 {
-	return array(
-		'username' => 'athar@elitewave360.in',
-		'password' => 'EliteWave@360#',
-		'from' => 'athar@elitewave360.in',
-		'from_name' => 'Mohammed Athar | EliteWave360',
-		'cc' => array(
-			array('info@elitewave360.in', 'Elite Wave 360'),
-		),
-	);
+	require_once __DIR__ . '/ew_mail_config.php';
+	return ew_mail_smtp_options();
+}
+
+function quotation_pdf_email_temp_dir()
+{
+	$dir = dirname(__DIR__) . '/quotation_email_pdf';
+	if (!is_dir($dir)) {
+		@mkdir($dir, 0755, true);
+	}
+	$ht = $dir . '/.htaccess';
+	if (!is_file($ht)) {
+		@file_put_contents($ht, "Options -Indexes\nDeny from all\n");
+	}
+	return is_dir($dir) && is_writable($dir) ? $dir : '';
 }
 
 function quotation_pdf_write_temp_file($conn, $quotation_id)
@@ -33,12 +39,19 @@ function quotation_pdf_write_temp_file($conn, $quotation_id)
 	}
 	require_once $autoload;
 
-	$dir = sys_get_temp_dir() . '/ew360_quotation_pdf';
-	if (!is_dir($dir)) {
-		@mkdir($dir, 0755, true);
+	@ini_set('pcre.backtrack_limit', '10000000');
+	@ini_set('memory_limit', '512M');
+
+	$dir = quotation_pdf_email_temp_dir();
+	if ($dir === '') {
+		$dir = sys_get_temp_dir() . '/ew360_quotation_pdf';
+		if (!is_dir($dir)) {
+			@mkdir($dir, 0755, true);
+		}
 	}
 	$safe_no = preg_replace('/[^a-zA-Z0-9_\-]/', '_', $row['quote_no']);
 	$path = $dir . '/quotation_' . $quotation_id . '_' . $safe_no . '.pdf';
+	@unlink($path);
 
 	try {
 		$mpdf = quotation_mpdf_create();
@@ -46,12 +59,17 @@ function quotation_pdf_write_temp_file($conn, $quotation_id)
 			return array('ok' => false, 'message' => 'Could not build quotation PDF.');
 		}
 		$mpdf->Output($path, 'F');
-	} catch (Exception $e) {
+	} catch (Throwable $e) {
 		return array('ok' => false, 'message' => 'PDF generation failed.');
 	}
 
-	if (!is_file($path)) {
+	if (!is_file($path) || filesize($path) < 256) {
 		return array('ok' => false, 'message' => 'PDF file was not created.');
+	}
+	$head = @file_get_contents($path, false, null, 0, 8);
+	if ($head === false || strpos($head, '%PDF') !== 0) {
+		@unlink($path);
+		return array('ok' => false, 'message' => 'Generated PDF is invalid.');
 	}
 
 	return array('ok' => true, 'path' => $path, 'quote_no' => $row['quote_no']);
@@ -104,7 +122,7 @@ function quotation_build_approval_email_body($conn, $row)
 
 	$mm_table = '';
 	if ($is_consignor_md) {
-		$mm_table = quotation_consignor_multi_dest_email_table_html($conn, (int) ($row['quotation_id'] ?? 0));
+		$mm_table = quotation_consignor_multi_dest_email_table_html($conn, (int) ($row['quotation_id'] ?? 0), 12);
 	} elseif ($is_multi) {
 		$mm_table = quotation_multi_mode_email_table_html($conn, (int) ($row['quotation_id'] ?? 0));
 	}

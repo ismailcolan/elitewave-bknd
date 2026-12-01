@@ -72,14 +72,15 @@
 		return map[code] || code || '—';
 	}
 
-	function syncMdRowVehicle($tr) {
+	function syncMdRowVehicle($tr, clearHidden) {
 		var group = $tr.find('.md-mode option:selected').attr('data-mode-group') || $tr.attr('data-mode-group') || '';
 		$tr.attr('data-mode-group', group);
 		var kind = sourceKind(group);
 		$tr.find('.md-source').each(function() {
 			var show = kind !== '' && $(this).hasClass('md-source-' + kind);
 			$(this).toggle(show);
-			if (!show) {
+			// Only clear when the user changes mode — never wipe saved source on page load / re-sync.
+			if (!show && clearHidden) {
 				$(this).val('');
 			}
 		});
@@ -126,12 +127,13 @@
 		if (!$.fn.select2) {
 			return;
 		}
-		$scope.find('.md-city').each(function() {
+		$scope.find('select.md-city').each(function() {
 			var $el = $(this);
 			if ($el.data('select2')) {
 				return;
 			}
-			$el.select2({ width: '100%', placeholder: 'City — State', allowClear: true });
+			var ph = $el.hasClass('md-origin-city') ? 'Origin — State' : 'Destination — State';
+			$el.select2({ width: '100%', placeholder: ph, allowClear: true });
 			$el.on('change', renderPreview);
 		});
 	}
@@ -167,10 +169,11 @@
 	}
 
 	function destPreviewTable() {
-		var html = '<table class="charges" style="font-size:11px;"><tr><th align="left">Destination</th><th>Mode</th><th>Source of transport</th><th>Days</th><th align="right">Freight</th><th align="right">Pickup &amp; Delivery</th></tr>';
+		var html = '<table class="charges" style="font-size:11px;"><tr><th align="left">Origin</th><th align="left">Destination</th><th>Mode</th><th>Source of transport</th><th>Days</th><th align="right">Freight</th><th align="right">Pickup &amp; Delivery</th></tr>';
 		$('#md_dest_tbody tr.md-row').each(function() {
 			var $tr = $(this);
-			var dest = mdSelectLabel($tr.find('.md-city'), 'City — State');
+			var origin = mdSelectLabel($tr.find('.md-origin-city'), 'Origin — State');
+			var dest = mdSelectLabel($tr.find('.md-dest-city'), 'Destination — State');
 			var mode = mdSelectLabel($tr.find('.md-mode'), 'Mode');
 			var src = sourceLabel($tr);
 			var days = mdSelectLabel($tr.find('.md-days'), 'Days');
@@ -178,7 +181,7 @@
 			var tempoRaw = $.trim($tr.find('.md-amt[name="md_tempo[]"]').val());
 			var rt = freightRaw === '' ? '—' : ('₹ ' + fmt(num(freightRaw)) + ' /-');
 			var tempoDisp = tempoRaw === '' ? '—' : ('₹ ' + fmt(num(tempoRaw)) + ' /-');
-			html += '<tr><td>' + escHtml(dest) + '</td><td>' + escHtml(mode) + '</td><td>' + escHtml(src) + '</td><td>' + escHtml(days) + '</td><td align="right">' + escHtml(rt) + '</td><td align="right">' + escHtml(tempoDisp) + '</td></tr>';
+			html += '<tr><td>' + escHtml(origin) + '</td><td>' + escHtml(dest) + '</td><td>' + escHtml(mode) + '</td><td>' + escHtml(src) + '</td><td>' + escHtml(days) + '</td><td align="right">' + escHtml(rt) + '</td><td align="right">' + escHtml(tempoDisp) + '</td></tr>';
 		});
 		html += '</table>';
 		return html;
@@ -233,13 +236,29 @@
 	}
 
 	function mdRowFieldVal($tr, selector) {
-		var $el = $tr.find(selector);
+		var $el = $tr.find(selector).first();
 		if (!$el.length) {
 			return '';
 		}
 		var v = $el.val();
 		if ($el.data('select2')) {
-			v = $el.select2('val');
+			try {
+				var s2 = $el.select2('val');
+				if (s2 !== null && s2 !== undefined && String(s2) !== '') {
+					v = s2;
+				}
+				var data = $el.select2('data');
+				if (data) {
+					if ($.isArray(data) && data.length && data[0].id != null && data[0].id !== '') {
+						v = data[0].id;
+					} else if (!$.isArray(data) && data.id != null && data.id !== '') {
+						v = data.id;
+					}
+				}
+			} catch (e) { /* ignore */ }
+		}
+		if ($.isArray(v)) {
+			v = v.length ? v[0] : '';
 		}
 		return $.trim(v == null ? '' : String(v));
 	}
@@ -249,7 +268,7 @@
 	}
 
 	function mdRowIsActive($tr) {
-		if (mdRowFieldVal($tr, '.md-city') || mdRowFieldVal($tr, '.md-mode')) {
+		if (mdRowFieldVal($tr, '.md-origin-city') || mdRowFieldVal($tr, '.md-dest-city') || mdRowFieldVal($tr, '.md-mode')) {
 			return true;
 		}
 		if (mdRowFieldVal($tr, '.md-days')) {
@@ -281,7 +300,8 @@
 				return;
 			}
 			seen++;
-			var city = mdRowFieldVal($tr, '.md-city');
+			var origin = mdRowFieldVal($tr, '.md-origin-city');
+			var city = mdRowFieldVal($tr, '.md-dest-city');
 			var mode = mdRowFieldVal($tr, '.md-mode');
 			var days = mdRowFieldVal($tr, '.md-days');
 			var $freight = $tr.find('.md-amt[name="md_freight[]"]');
@@ -289,10 +309,16 @@
 			var freight = $.trim($freight.val() || '');
 			var tempo = $.trim($tempo.val() || '');
 
-			if (!city) {
-				mdFlagInvalid($tr.find('.md-city'));
+			if (!origin) {
+				mdFlagInvalid($tr.find('.md-origin-city'));
 				if (!$firstBad) {
-					$firstBad = $tr.find('.md-city');
+					$firstBad = $tr.find('.md-origin-city');
+				}
+			}
+			if (!city) {
+				mdFlagInvalid($tr.find('.md-dest-city'));
+				if (!$firstBad) {
+					$firstBad = $tr.find('.md-dest-city');
 				}
 			}
 			if (!mode) {
@@ -322,12 +348,13 @@
 		});
 		if (seen === 0) {
 			var $firstRow = $('#md_dest_tbody tr.md-row').first();
-			mdFlagInvalid($firstRow.find('.md-city'));
+			mdFlagInvalid($firstRow.find('.md-origin-city'));
+			mdFlagInvalid($firstRow.find('.md-dest-city'));
 			mdFlagInvalid($firstRow.find('.md-mode'));
 			mdFlagInvalid($firstRow.find('.md-days'));
 			mdFlagInvalid($firstRow.find('.md-amt[name="md_freight[]"]'));
 			mdFlagInvalid($firstRow.find('.md-amt[name="md_tempo[]"]'));
-			$firstBad = $firstRow.find('.md-city');
+			$firstBad = $firstRow.find('.md-origin-city');
 		}
 		if ($firstBad && $firstBad.length) {
 			var top = $firstBad.offset().top - 140;
@@ -342,18 +369,78 @@
 	}
 	window.validateMdDestinationRows = validateMdDestinationRows;
 
-	function postQuotation(action, extra, cb) {
-		$('#quotation_action').val(action);
-		var data = $('#quotation_form').serialize();
+	function collectMdRowsFromDom() {
+		var rows = [];
+		$('#md_dest_tbody tr.md-row').each(function() {
+			var $tr = $(this);
+			if (!mdRowIsActive($tr)) {
+				return;
+			}
+			rows.push({
+				origin_city_id: mdRowFieldVal($tr, '.md-origin-city'),
+				city_id: mdRowFieldVal($tr, '.md-dest-city'),
+				mode_id: mdRowFieldVal($tr, '.md-mode'),
+				vehicle_type_id: mdRowFieldVal($tr, 'select.md-source-road'),
+				train_id: mdRowFieldVal($tr, 'select.md-source-train'),
+				flight_id: mdRowFieldVal($tr, 'select.md-source-flight'),
+				delivery_days: mdRowFieldVal($tr, '.md-days'),
+				weight: $.trim($tr.find('.md-weight').val() || ''),
+				freight: $.trim($tr.find('.md-amt[name="md_freight[]"]').val() || ''),
+				tempo: $.trim($tr.find('.md-amt[name="md_tempo[]"]').val() || '')
+			});
+		});
+		return rows;
+	}
+
+	function scrollMdRowFromServerMessage(msg) {
+		var m = String(msg || '').match(/\brow\s+(\d+)\b/i);
+		if (!m) {
+			return;
+		}
+		var idx = parseInt(m[1], 10) - 1;
+		if (idx < 0) {
+			return;
+		}
+		var $row = $('#md_dest_tbody tr.md-row').eq(idx);
+		if (!$row.length) {
+			return;
+		}
+		clearMdFieldErrors();
+		$row.find('input, select').addClass('md-field-error');
+		var top = $row.offset().top - 140;
+		$('html, body').animate({ scrollTop: top > 0 ? top : 0 }, 220);
+	}
+
+	function quotationFormPostData(action, extra) {
+		var $form = $('#quotation_form');
+		var data = {};
+		if (!$form.length) {
+			return $.extend(data, extra || {});
+		}
+		var skipMdArray = /^md_(origin_city_id|city_id|mode_id|vehicle_type_id|train_id|flight_id|delivery_days|weight|freight|tempo)\[\]$/;
+		$.each($form.serializeArray(), function(_, item) {
+			if (skipMdArray.test(item.name)) {
+				return;
+			}
+			data[item.name] = item.value;
+		});
+		data.quotation_action = action || data.quotation_action || 'save_draft';
+		data.md_rows_json = JSON.stringify(collectMdRowsFromDom());
 		if (extra) {
-			data += '&' + $.param(extra);
+			$.extend(data, extra);
 		}
 		if ($('#party_id').prop('disabled')) {
-			data += '&party_id=' + encodeURIComponent($('#party_id').val() || '');
+			data.party_id = $('#party_id').val() || '';
 		}
 		if (!isExistingCustomerMode()) {
-			data += '&party_id=0';
+			data.party_id = '0';
 		}
+		return data;
+	}
+
+	function postQuotation(action, extra, cb) {
+		$('#quotation_action').val(action);
+		var data = quotationFormPostData(action, extra);
 		$.post('save_details.php', data, function(result) {
 			if (typeof cb === 'function') {
 				cb(result);
@@ -390,12 +477,12 @@
 			syncCustomerModeUi(true);
 		});
 
-		$(document).on('input change', '.pv-bind, #gst_rate, #party_id, #party_name, .md-amt, .md-city, .md-mode, .md-source, .md-days, #subject, #quotation_approval, #freight_paid_by, #payment_terms, #cfs_port_factory, #part_number', function() {
+		$(document).on('input change', '.pv-bind, #gst_rate, #party_id, #party_name, .md-amt, .md-origin-city, .md-dest-city, .md-mode, .md-source, .md-days, #subject, #quotation_approval, #freight_paid_by, #payment_terms, #cfs_port_factory, #part_number', function() {
 			renderPreview();
 		});
 
 		$(document).on('change', '.md-mode', function() {
-			syncMdRowVehicle($(this).closest('tr.md-row'));
+			syncMdRowVehicle($(this).closest('tr.md-row'), true);
 			renderPreview();
 		});
 
@@ -425,7 +512,7 @@
 			renderPreview();
 		});
 
-		$(document).on('change input', '#md_dest_tbody .md-city, #md_dest_tbody .md-mode, #md_dest_tbody .md-days, #md_dest_tbody .md-amt', function() {
+		$(document).on('change input', '#md_dest_tbody .md-origin-city, #md_dest_tbody .md-dest-city, #md_dest_tbody .md-mode, #md_dest_tbody .md-days, #md_dest_tbody .md-amt', function() {
 			$(this).removeClass('md-field-error');
 		});
 
@@ -455,21 +542,43 @@
 			return '';
 		}
 
-		function applyDestMasterHtml(html) {
-			var $tbody = $('#md_dest_tbody');
-			$tbody.find('select.md-city').each(function() {
+		function destroyMdCitySelect2($scope) {
+			$scope.find('select.md-origin-city, select.md-dest-city').each(function() {
 				var $el = $(this);
-				if ($el.hasClass('select2-hidden-accessible')) {
+				if ($el.hasClass('select2-hidden-accessible') || $el.data('select2')) {
 					try {
 						$el.select2('destroy');
 					} catch (e) { /* ignore */ }
 				}
 			});
+		}
+
+		function applyDestMasterHtml(html) {
+			if ($('input[name=md_dest_entry_mode]:checked').val() !== 'master') {
+				return;
+			}
+			var $tbody = $('#md_dest_tbody');
+			destroyMdCitySelect2($tbody);
 			$tbody.html(html || '');
 			if ($.fn.select2) {
 				initMdSelect2($tbody);
 			}
 			syncMdVehicleFields();
+			renderPreview();
+		}
+
+		function resetManualDestRows() {
+			var $tbody = $('#md_dest_tbody');
+			destroyMdCitySelect2($tbody);
+			var $clone = cloneEmptyDestRow();
+			if (!$clone) {
+				return;
+			}
+			$tbody.empty().append($clone);
+			if ($.fn.select2) {
+				initMdSelect2($clone);
+			}
+			syncMdRowVehicle($clone);
 			renderPreview();
 		}
 
@@ -492,6 +601,9 @@
 				data: { cmd: 'get_quotation_dest_master_rows', master_id: masterId },
 				success: function(data) {
 					destMasterLoadXhr = null;
+					if ($('input[name=md_dest_entry_mode]:checked').val() !== 'master') {
+						return;
+					}
 					if (!data || !data.ok) {
 						alert((data && data.message) || 'Could not load Quotation Master.');
 						return;
@@ -525,7 +637,12 @@
 		$('input[name=md_dest_entry_mode]').on('change', function() {
 			if ($('input[name=md_dest_entry_mode]:checked').val() === 'master') {
 				loadDestMasterRows(false);
+				return;
 			}
+			if (destMasterLoadXhr && destMasterLoadXhr.readyState !== 4) {
+				destMasterLoadXhr.abort();
+			}
+			resetManualDestRows();
 		});
 
 		if (masterOnly) {
@@ -534,6 +651,11 @@
 			}
 			syncMdVehicleFields();
 			return;
+		}
+
+		// New quotation: if "Pre-filled from Quotation Master" is selected, load a copy (never mutates master).
+		if ($('input[name=md_dest_entry_mode]:checked').val() === 'master' && resolveDestMasterId()) {
+			loadDestMasterRows(false);
 		}
 
 		$('#btn_quotation_preview').on('click', function() {
@@ -565,8 +687,10 @@
 					window.location.href = (window.QUOTATION_RETURN_PAGE || 'quotation_consignor_multi_dest.php') + '?id=' + data.quotation_id;
 					return;
 				}
-				$('#response .message').text(data.message || 'Save failed.');
+				var errMsg = data.message || 'Save failed.';
+				$('#response .message').text(errMsg);
 				$('#response').show();
+				scrollMdRowFromServerMessage(errMsg);
 			});
 		});
 

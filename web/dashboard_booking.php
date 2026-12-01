@@ -52,6 +52,20 @@ function dbk_num($n)
 	return number_format((int) $n);
 }
 
+/** Combined truck + air + train mark for multimodal KPI icons. */
+function dbk_kpi_icon_html($icon)
+{
+	$icon = trim((string) $icon);
+	if ($icon === 'multi-mode') {
+		return '<span class="dash-kpi-ico dash-kpi-ico--multi" aria-hidden="true">'
+			. '<i class="fa fa-truck"></i>'
+			. '<i class="fa fa-plane"></i>'
+			. '<i class="fa fa-train"></i>'
+			. '</span>';
+	}
+	return '<span class="dash-kpi-ico"><i class="fa ' . dbk_h($icon) . '" aria-hidden="true"></i></span>';
+}
+
 function dbk_display_date($raw)
 {
 	$raw = trim((string) $raw);
@@ -87,7 +101,7 @@ $freight_cards = $data['freight_cards'] ?? array();
 	<?php include('include/css_js.php'); ?>
 	<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-	<link href="stylesheets/dashboard-booking.css?v=20261028freight9" rel="stylesheet" type="text/css" />
+	<link href="stylesheets/dashboard-booking.css?v=20261119nometax2" rel="stylesheet" type="text/css" />
 </head>
 
 <body class="page-header-fixed bg-1 dash-booking-page">
@@ -131,39 +145,28 @@ $freight_cards = $data['freight_cards'] ?? array();
 					</div>
 				</div>
 
+				<?php
+				$bk_kpi_cards = array(
+					array('class' => 'k-total', 'label' => 'Total bookings', 'icon' => 'multi-mode', 'value' => (int) ($kpi['total'] ?? 0)),
+					array('class' => 'k-today', 'label' => "Today's bookings", 'icon' => 'fa-file-text-o', 'value' => (int) ($kpi['today'] ?? 0)),
+					array('class' => 'k-pending', 'label' => 'Pending pickups', 'icon' => 'fa-hand-paper-o', 'value' => (int) ($kpi['pending_pickup'] ?? 0)),
+					array('class' => 'k-transit', 'label' => 'In transit', 'icon' => 'fa-exchange', 'value' => (int) ($kpi['in_transit'] ?? 0)),
+					array('class' => 'k-dest', 'label' => 'At destination', 'icon' => 'fa-map-marker', 'value' => (int) ($kpi['at_destination'] ?? 0)),
+					array('class' => 'k-ofd', 'label' => 'Out for delivery', 'icon' => 'multi-mode', 'value' => (int) ($kpi['out_for_delivery'] ?? 0)),
+					array('class' => 'k-delivered', 'label' => 'Delivered', 'icon' => 'fa-check-circle', 'value' => (int) ($kpi['delivered'] ?? 0)),
+					array('class' => 'k-cancel', 'label' => 'Cancelled / hold', 'icon' => 'fa-exclamation-triangle', 'value' => (int) ($kpi['cancelled'] ?? 0)),
+				);
+				?>
 				<div class="dash-kpi-row">
-					<div class="dash-kpi-card k-total">
-						<div class="dash-kpi-head"><span class="dash-kpi-lbl">Total Bookings</span><span class="dash-kpi-ico"><i class="fa fa-truck" aria-hidden="true"></i></span></div>
-						<div class="dash-kpi-val"><?php echo dbk_num($kpi['total']); ?></div>
-					</div>
-					<div class="dash-kpi-card k-today">
-						<div class="dash-kpi-head"><span class="dash-kpi-lbl">Today's Bookings</span><span class="dash-kpi-ico"><i class="fa fa-file-text-o" aria-hidden="true"></i></span></div>
-						<div class="dash-kpi-val"><?php echo dbk_num($kpi['today']); ?></div>
-					</div>
-					<div class="dash-kpi-card k-pending">
-						<div class="dash-kpi-head"><span class="dash-kpi-lbl">Pending Pickups</span><span class="dash-kpi-ico"><i class="fa fa-hand-paper-o" aria-hidden="true"></i></span></div>
-						<div class="dash-kpi-val"><?php echo dbk_num($kpi['pending_pickup']); ?></div>
-					</div>
-					<div class="dash-kpi-card k-transit">
-						<div class="dash-kpi-head"><span class="dash-kpi-lbl">In Transit</span><span class="dash-kpi-ico"><i class="fa fa-exchange" aria-hidden="true"></i></span></div>
-						<div class="dash-kpi-val"><?php echo dbk_num($kpi['in_transit']); ?></div>
-					</div>
-					<div class="dash-kpi-card k-dest">
-						<div class="dash-kpi-head"><span class="dash-kpi-lbl">At Destination</span><span class="dash-kpi-ico"><i class="fa fa-map-marker" aria-hidden="true"></i></span></div>
-						<div class="dash-kpi-val"><?php echo dbk_num($kpi['at_destination']); ?></div>
-					</div>
-					<div class="dash-kpi-card k-ofd">
-						<div class="dash-kpi-head"><span class="dash-kpi-lbl">Out for Delivery</span><span class="dash-kpi-ico"><i class="fa fa-motorcycle" aria-hidden="true"></i></span></div>
-						<div class="dash-kpi-val"><?php echo dbk_num($kpi['out_for_delivery']); ?></div>
-					</div>
-					<div class="dash-kpi-card k-delivered">
-						<div class="dash-kpi-head"><span class="dash-kpi-lbl">Delivered</span><span class="dash-kpi-ico"><i class="fa fa-check-circle" aria-hidden="true"></i></span></div>
-						<div class="dash-kpi-val"><?php echo dbk_num($kpi['delivered']); ?></div>
-					</div>
-					<div class="dash-kpi-card k-cancel">
-						<div class="dash-kpi-head"><span class="dash-kpi-lbl">Cancelled / Hold</span><span class="dash-kpi-ico"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i></span></div>
-						<div class="dash-kpi-val"><?php echo dbk_num($kpi['cancelled']); ?></div>
-					</div>
+					<?php foreach ($bk_kpi_cards as $card): ?>
+						<div class="dash-kpi-card <?php echo dbk_h($card['class']); ?>">
+							<div class="dash-kpi-top">
+								<?php echo dbk_kpi_icon_html($card['icon']); ?>
+								<div class="dash-kpi-val"><?php echo dbk_num($card['value']); ?></div>
+							</div>
+							<div class="dash-kpi-lbl"><?php echo dbk_h($card['label']); ?></div>
+						</div>
+					<?php endforeach; ?>
 				</div>
 
 				<div class="dash-freight-row" role="list" aria-label="Freight mode summary">

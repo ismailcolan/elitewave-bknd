@@ -138,6 +138,112 @@ function quotation_flight_label_by_id($conn, $flight_id)
 	return $lbl !== '' ? $lbl : '—';
 }
 
+/** Single train/flight row (id, label, hours) or null. */
+function quotation_transport_row_by_id($conn, $kind, $id)
+{
+	$id = (int) $id;
+	if ($id <= 0 || ($kind !== 'train' && $kind !== 'flight')) {
+		return null;
+	}
+	$sql = $kind === 'train'
+		? "SELECT train_id AS id, train_name AS name, train_number AS num, journey_hours FROM train WHERE train_id='$id' LIMIT 1"
+		: "SELECT flight_id AS id, flight_name AS name, flight_number AS num, journey_hours FROM flight WHERE flight_id='$id' LIMIT 1";
+	$q = @mysqli_query($conn, $sql);
+	$r = $q ? mysqli_fetch_assoc($q) : null;
+	if (!$r) {
+		return null;
+	}
+	return array(
+		'id' => (int) $r['id'],
+		'text' => quotation_transport_option_label($r['name'] ?? '', $r['num'] ?? ''),
+		'hours' => trim((string) ($r['journey_hours'] ?? '')),
+	);
+}
+
+/** Server-side search used by the remote train/flight dropdown (top N matches). */
+function quotation_transport_search($conn, $kind, $term, $limit = 10)
+{
+	if ($kind !== 'train' && $kind !== 'flight') {
+		return array();
+	}
+	$limit = max(1, min(50, (int) $limit));
+	$tbl = $kind;
+	$idc = $kind . '_id';
+	$nc = $kind . '_name';
+	$numc = $kind . '_number';
+	$where = 'status=0';
+	$order = "$nc ASC, $numc ASC";
+	$term = trim((string) $term);
+	// Word-based search: "chennai delhi", "chennai to delhi", "agartala agra" all match names like
+	// "Chennai Central To NDLS New Delhi" / "Agartala–Agra Superfast Express" regardless of separators.
+	$words = preg_split('/[\s,\/()\[\]\-–—→>:;|]+/u', mb_strtolower($term, 'UTF-8'), -1, PREG_SPLIT_NO_EMPTY);
+	$stop = array('to', 'via', 'and', 'from', 'express', 'exp', 'train', 'flight');
+	$filtered = array_values(array_filter($words, function ($w) use ($stop) {
+		return !in_array($w, $stop, true);
+	}));
+	if ($filtered !== array()) {
+		$words = $filtered;
+	}
+	$words = array_slice(array_values(array_unique($words)), 0, 6);
+	if ($words !== array()) {
+		$esc = function ($s) use ($conn) {
+			return mysqli_real_escape_string($conn, addcslashes($s, '%_\\'));
+		};
+		$hay = "CONCAT_WS(' ', $nc, $numc, loading_point1, loading_point2, loading_point3, loading_point4)";
+		$conds = array();
+		foreach ($words as $w) {
+			$conds[] = "$hay LIKE '%" . $esc($w) . "%'";
+		}
+		$where .= ' AND ' . implode(' AND ', $conds);
+		$full = $esc($term);
+		$first = $esc($words[0]);
+		$rank = array(
+			"($numc = '" . mysqli_real_escape_string($conn, $term) . "') DESC",
+			"($numc LIKE '$full%') DESC",
+			"($nc LIKE '%$full%') DESC",
+		);
+		if (count($words) > 1) {
+			// Keep the typed order first: "chennai delhi" → Chennai…Delhi before Delhi…Chennai.
+			$last = $esc($words[count($words) - 1]);
+			$p1 = "LOCATE('$first', LOWER($nc))";
+			$p2 = "LOCATE('$last', LOWER($nc))";
+			$rank[] = "($p1 > 0 AND $p1 < $p2) DESC";
+			// …and closest together: "Chennai to Delhi" before "Chandigarh to Chennai via Delhi".
+			$rank[] = "IF($p1 > 0 AND $p1 < $p2, $p2 - $p1, 9999) ASC";
+		}
+		$rank[] = "($nc LIKE '$first%') DESC";
+		$order = implode(', ', $rank) . ', ' . $order;
+	}
+	$out = array();
+	$q = @mysqli_query($conn, "SELECT $idc AS id, $nc AS name, $numc AS num, journey_hours FROM $tbl WHERE $where ORDER BY $order LIMIT $limit");
+	if ($q) {
+		while ($r = mysqli_fetch_assoc($q)) {
+			$out[] = array(
+				'id' => (int) $r['id'],
+				'text' => quotation_transport_option_label($r['name'] ?? '', $r['num'] ?? ''),
+				'hours' => trim((string) ($r['journey_hours'] ?? '')),
+			);
+		}
+	}
+	return $out;
+}
+
+/**
+ * Train / flight <select> that only carries the placeholder + the currently selected option.
+ * Options are searched on demand via quotation_transport_search.php (javascripts/ew-remote-source.js).
+ */
+function quotation_remote_source_select_html($conn, $kind, $attrs, $selected_id, $placeholder, $disabled = false)
+{
+	$html = '<select ' . $attrs . ' data-remote-source="' . $kind . '"' . ($disabled ? ' disabled' : '') . '>'
+		. '<option value="" data-hours="">' . htmlspecialchars($placeholder, ENT_QUOTES, 'UTF-8') . '</option>';
+	$row = quotation_transport_row_by_id($conn, $kind, $selected_id);
+	if ($row) {
+		$html .= '<option value="' . $row['id'] . '" data-hours="' . htmlspecialchars($row['hours'], ENT_QUOTES, 'UTF-8') . '" selected>'
+			. htmlspecialchars($row['text'], ENT_QUOTES, 'UTF-8') . '</option>';
+	}
+	return $html . '</select>';
+}
+
 function quotation_source_selects_html($conn, $prefix, $row, $vehicle_types, $trains, $flights, $form_editable, $mode_group)
 {
 	$prefix = ($prefix === 'md') ? 'md' : 'mm';
@@ -151,7 +257,7 @@ function quotation_source_selects_html($conn, $prefix, $row, $vehicle_types, $tr
 	$empty_style = $kind === '' ? '' : 'display:none;';
 	$html = '<select class="form-control ' . $prefix . '-source-empty" style="' . $empty_style . '" disabled>'
 		. '<option value="">Select source</option></select>';
-	$html .= '<select name="' . $prefix . '_vehicle_type_id[]" class="form-control ' . $prefix . '-source ' . $prefix . '-source-road" style="' . $style('road') . '"' . $dis . '>'
+	$html .= '<select name="' . $prefix . '_vehicle_type_id[]" class="form-control ' . $prefix . '-source ' . $prefix . '-source-road" data-remote-source="vehicle" data-search-local="1" style="' . $style('road') . '"' . $dis . '>'
 		. '<option value="">Select vehicle</option>';
 	foreach ($vehicle_types as $vt) {
 		$vid = (int) $vt['vehicle_type_id'];
@@ -162,23 +268,26 @@ function quotation_source_selects_html($conn, $prefix, $row, $vehicle_types, $tr
 		$html .= '<option value="' . $vid . '"' . $sel . '>' . htmlspecialchars($opt_lbl, ENT_QUOTES, 'UTF-8') . '</option>';
 	}
 	$html .= '</select>';
-	$html .= '<select name="' . $prefix . '_train_id[]" class="form-control ' . $prefix . '-source ' . $prefix . '-source-train" style="' . $style('train') . '"' . $dis . '>'
-		. '<option value="">Select train</option>';
-	foreach ($trains as $tr) {
-		$id = (int) ($tr['train_id'] ?? 0);
-		$sel = ($train_id === $id) ? ' selected' : '';
-		$html .= '<option value="' . $id . '"' . $sel . '>' . htmlspecialchars(quotation_transport_option_label($tr['train_name'] ?? '', $tr['train_number'] ?? '')) . '</option>';
-	}
-	$html .= '</select>';
-	$html .= '<select name="' . $prefix . '_flight_id[]" class="form-control ' . $prefix . '-source ' . $prefix . '-source-flight" style="' . $style('flight') . '"' . $dis . '>'
-		. '<option value="">Select flight</option>';
-	foreach ($flights as $fl) {
-		$id = (int) ($fl['flight_id'] ?? 0);
-		$sel = ($flight_id === $id) ? ' selected' : '';
-		$html .= '<option value="' . $id . '"' . $sel . '>' . htmlspecialchars(quotation_transport_option_label($fl['flight_name'] ?? '', $fl['flight_number'] ?? '')) . '</option>';
-	}
-	$html .= '</select>';
+	// Trains / flights are large tables (10k+ rows) — never render the full list per row.
+	$html .= quotation_remote_source_select_html($conn, 'train',
+		'name="' . $prefix . '_train_id[]" class="form-control ' . $prefix . '-source ' . $prefix . '-source-train" style="' . $style('train') . '"',
+		$train_id, 'Select train', !$form_editable);
+	$html .= quotation_remote_source_select_html($conn, 'flight',
+		'name="' . $prefix . '_flight_id[]" class="form-control ' . $prefix . '-source ' . $prefix . '-source-flight" style="' . $style('flight') . '"',
+		$flight_id, 'Select flight', !$form_editable);
 	return $html;
+}
+
+function quotation_ensure_table_weight_column($conn, $table)
+{
+	$table = preg_replace('/[^a-z0-9_]/i', '', (string) $table);
+	if ($table === '') {
+		return;
+	}
+	$chk = @mysqli_query($conn, "SHOW COLUMNS FROM `$table` LIKE 'weight'");
+	if (!$chk || mysqli_num_rows($chk) === 0) {
+		@mysqli_query($conn, "ALTER TABLE `$table` ADD COLUMN weight VARCHAR(120) DEFAULT NULL AFTER delivery_days");
+	}
 }
 
 function quotation_ensure_mode_rows_table($conn)
@@ -203,6 +312,7 @@ function quotation_ensure_mode_rows_table($conn)
 	if (!$chk || mysqli_num_rows($chk) === 0) {
 		@mysqli_query($conn, 'ALTER TABLE rate_quotation_mode_rows ADD COLUMN tempo_charges DECIMAL(14,2) NOT NULL DEFAULT 0 AFTER freight_charges');
 	}
+	quotation_ensure_table_weight_column($conn, 'rate_quotation_mode_rows');
 }
 
 function quotation_mode_is_road_cargo_group($mode_group)
@@ -260,6 +370,7 @@ function quotation_default_mode_rows_for_form()
 			'vehicle_type_id' => 0,
 			'vehicle_text' => '',
 			'delivery_days' => '',
+			'weight' => '',
 			'freight_charges' => '',
 			'tempo_charges' => '',
 			'doc_charges' => '',
@@ -291,6 +402,7 @@ function quotation_hydrate_mode_rows_for_form($conn, $quotation_id)
 				'vehicle_type_id' => (int) ($row['vehicle_type_id'] ?? 0),
 				'vehicle_text' => trim((string) ($row['vehicle_text'] ?? '')),
 				'delivery_days' => trim((string) ($row['delivery_days'] ?? '')),
+				'weight' => trim((string) ($row['weight'] ?? '')),
 				'freight_charges' => rtrim(rtrim(number_format((float) $row['freight_charges'], 2, '.', ''), '0'), '.'),
 				'tempo_charges' => rtrim(rtrim(number_format((float) ($row['tempo_charges'] ?? 0), 2, '.', ''), '0'), '.'),
 				'doc_charges' => rtrim(rtrim(number_format((float) $row['doc_charges'], 2, '.', ''), '0'), '.'),
@@ -323,6 +435,7 @@ function quotation_parse_mode_rows_from_post($conn, $payload)
 	$train_ids = $payload['mm_train_id'] ?? array();
 	$flight_ids = $payload['mm_flight_id'] ?? array();
 	$delivery_days = $payload['mm_delivery_days'] ?? array();
+	$weights = $payload['mm_weight'] ?? array();
 	$freight = $payload['mm_freight'] ?? array();
 	$tempo = $payload['mm_tempo'] ?? array();
 	$mode_groups = array();
@@ -356,6 +469,7 @@ function quotation_parse_mode_rows_from_post($conn, $payload)
 			'vehicle_type_id' => $vt > 0 ? $vt : 0,
 			'vehicle_text' => $vtxt,
 			'delivery_days' => trim((string) ($delivery_days[$i] ?? '')),
+			'weight' => trim((string) ($weights[$i] ?? '')),
 			'freight_charges' => $f,
 			'tempo_charges' => $tempo_amt,
 			'doc_charges' => 0,
@@ -394,12 +508,13 @@ function quotation_save_mode_rows($conn, $quotation_id, $rows)
 		$vt = (int) ($row['vehicle_type_id'] ?? 0);
 		$vt_sql = $vt > 0 ? "'$vt'" : 'NULL';
 		mysqli_query($conn, "INSERT INTO rate_quotation_mode_rows (
-			quotation_id, sort_no, mode_id, vehicle_type_id, vehicle_text, delivery_days,
+			quotation_id, sort_no, mode_id, vehicle_type_id, vehicle_text, delivery_days, weight,
 			freight_charges, tempo_charges, doc_charges, loading_unloading_charges, others, row_total
 		) VALUES (
 			'$quotation_id', '$sort', '" . (int) $row['mode_id'] . "', $vt_sql,
 			'" . $esc($row['vehicle_text'] ?? '') . "',
 			'" . $esc($row['delivery_days'] ?? '') . "',
+			'" . $esc($row['weight'] ?? '') . "',
 			'" . $esc(number_format((float) $row['freight_charges'], 2, '.', '')) . "',
 			'" . $esc(number_format((float) ($row['tempo_charges'] ?? 0), 2, '.', '')) . "',
 			'" . $esc(number_format((float) $row['doc_charges'], 2, '.', '')) . "',
@@ -481,6 +596,7 @@ function quotation_multi_mode_email_table_html($conn, $quotation_id)
 		. '<th style="' . $th . '">Mode</th>'
 		. '<th style="' . $th . '">Source of transport</th>'
 		. '<th style="' . $th . '">Delivery days</th>'
+		. '<th style="' . $th . '">Weight</th>'
 		. '<th style="' . $th . 'text-align:right;">Freight</th>'
 		. '<th style="' . $th . 'text-align:right;">Pickup &amp; Delivery</th>'
 		. '</tr>';
@@ -492,6 +608,7 @@ function quotation_multi_mode_email_table_html($conn, $quotation_id)
 			. '<td style="' . $td . '">' . htmlspecialchars($r['mode_type'] ?? '', ENT_QUOTES, 'UTF-8') . '</td>'
 			. '<td style="' . $td . '">' . htmlspecialchars($r['vehicle_display'] ?? '—', ENT_QUOTES, 'UTF-8') . '</td>'
 			. '<td style="' . $td . '">' . htmlspecialchars($r['delivery_days_label'] ?? '—', ENT_QUOTES, 'UTF-8') . '</td>'
+			. '<td style="' . $td . '">' . htmlspecialchars(trim((string) ($r['weight'] ?? '')) !== '' ? $r['weight'] : '—', ENT_QUOTES, 'UTF-8') . '</td>'
 			. '<td style="' . $td . 'text-align:right;">' . $fmt($r['freight_charges'] ?? 0) . '</td>'
 			. '<td style="' . $td . 'text-align:right;">' . $fmt($r['tempo_charges'] ?? 0) . '</td>'
 			. '</tr>';
@@ -530,6 +647,7 @@ function quotation_render_mode_row_html($conn, $row, $mode_catalog, $vehicle_typ
 				} ?>
 			</select>
 		</td>
+		<td><input type="text" name="mm_weight[]" class="form-control mm-weight" value="<?php echo htmlspecialchars($row['weight'] ?? ''); ?>" maxlength="120" autocomplete="off" <?php echo $form_editable ? '' : 'readonly'; ?> /></td>
 		<td><input type="text" name="mm_freight[]" class="form-control mm-amt" value="<?php echo htmlspecialchars($row['freight_charges'] ?? ''); ?>" onpaste="return ewNumericPaste(event,this);" <?php echo $form_editable ? '' : 'readonly'; ?> /></td>
 		<td><input type="text" name="mm_tempo[]" class="form-control mm-amt mm-tempo" value="<?php echo htmlspecialchars($row['tempo_charges'] ?? ''); ?>" onpaste="return ewNumericPaste(event,this);" <?php echo $form_editable ? '' : 'readonly'; ?> /></td>
 		<?php if ($form_editable) { ?>
