@@ -113,6 +113,15 @@ $vehicle_type_dims_pdf = htmlspecialchars(
 	ENT_QUOTES,
 	'UTF-8'
 );
+$source_of_transport_pdf = htmlspecialchars(
+	ew_booking_source_transport_display_label($conn, $row),
+	ENT_QUOTES,
+	'UTF-8'
+);
+$source_of_transport_pdf_style = 'font-size:8pt;vertical-align:top;';
+if (strlen($source_of_transport_pdf) > 42) {
+	$source_of_transport_pdf_style = 'font-size:7.2pt;vertical-align:top;line-height:1.22;';
+}
 $highload_mamul_pdf = ew_booking_highload_mamul_total($highload_challan ?? '', $mamul_charge ?? 0);
 
 // ─── Mode checkboxes ──────────────────────────────────────────────────────────
@@ -730,8 +739,8 @@ $html .= '
 <tr style="height:5.5mm;">
   <td style="font-size:9pt;vertical-align:top;">Description of Goods</td>
   <td style="font-size:9pt;vertical-align:top;font-weight:bold;">' . $description_of_goods . '</td>
-  <td style="font-size:9pt;">Vehicle Type</td>
-  <td style="font-size:8pt;"><b>' . $vehicle_type . '</b></td>
+  <td style="font-size:9pt;vertical-align:top;">Source of transport</td>
+  <td style="' . $source_of_transport_pdf_style . '"><b>' . $source_of_transport_pdf . '</b></td>
 </tr>
 <tr style="height:5.5mm;">
   <td style="font-size:9pt;">Supplier Invoice Value</td>

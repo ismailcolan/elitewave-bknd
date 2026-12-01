@@ -1996,7 +1996,9 @@ table.dataTable thead th.col-sno,
 .trans_list_table thead th.col-sno {
   text-align: center !important;
   white-space: nowrap !important;
-  min-width: 56px;
+  min-width: 72px;
+  overflow: visible !important;
+  text-overflow: clip !important;
 }
 
 table.table tbody td.col-sno,
@@ -2042,6 +2044,11 @@ table.dataTable tbody td.col-pkgs,
   word-break: keep-all !important;
   min-width: 56px;
   vertical-align: middle !important;
+}
+.trans_list_table thead th.col-pkgs {
+  min-width: 72px;
+  overflow: visible !important;
+  text-overflow: clip !important;
 }
 
 #egcn_list_table th.col-actions,

@@ -97,9 +97,8 @@ $page_module_map = array(
   'customer_mapping_form.php' => 'party',
 );
 
-if ($current_page === 'pod_master.php') {
-  $active_module = ($_SESSION['role'] == 'DR') ? 'consignment' : 'portal';
-} elseif (isset($page_module_map[$current_page])) {
+// Legacy per-role menu visibility removed; RBAC will gate modules/screens later.
+if (isset($page_module_map[$current_page])) {
   $active_module = $page_module_map[$current_page];
 } else {
   $active_module = 'dashboard';
@@ -653,47 +652,34 @@ function ew_panel_head($title) {
       <?php echo ew_rail_icon('dashboard'); ?>
       <span class="rail-label">Dashboard</span>
     </a>
-    <?php if ($_SESSION['role'] == 'AD' || $_SESSION['role'] == 'USER'): ?>
     <button type="button" class="rail-item<?php echo ew_module_active('marketing', $active_module); ?>" data-module="marketing" data-tooltip="Marketing" title="Marketing">
       <?php echo ew_rail_icon('marketing'); ?>
       <span class="rail-label">Marketing</span>
     </button>
-    <?php endif; ?>
     <button type="button" class="rail-item<?php echo ew_module_active('consignment', $active_module); ?>" data-module="consignment" data-tooltip="Booking" title="Booking">
       <?php echo ew_rail_icon('bookings'); ?>
       <span class="rail-label">Booking</span>
     </button>
-    <?php if ($_SESSION['role'] == 'AD' || $_SESSION['role'] == 'USER'): ?>
     <button type="button" class="rail-item<?php echo ew_module_active('invoice', $active_module); ?>" data-module="invoice" data-tooltip="Billing" title="Billing">
       <?php echo ew_rail_icon('invoicing'); ?>
       <span class="rail-label">Billing</span>
     </button>
-    <?php endif; ?>
-    <?php if ($_SESSION['role'] == 'AD'): ?>
     <button type="button" class="rail-item<?php echo ew_module_active('expense', $active_module); ?>" data-module="expense" data-tooltip="Expense" title="Expense">
       <?php echo ew_rail_icon('expense'); ?>
       <span class="rail-label">Expense</span>
     </button>
-    <?php endif; ?>
-    <?php if ($_SESSION['role'] == 'AD' || $_SESSION['role'] == 'USER'): ?>
     <button type="button" class="rail-item<?php echo ew_module_active('gst', $active_module); ?>" data-module="gst" data-tooltip="GST &amp; TDS" title="GST &amp; TDS">
       <?php echo ew_rail_icon('gst'); ?>
       <span class="rail-label">GST &amp; TDS</span>
     </button>
-    <?php endif; ?>
-    <?php if ($_SESSION['role'] != 'DR'): ?>
     <button type="button" class="rail-item<?php echo ew_module_active('mis', $active_module); ?>" data-module="mis" data-tooltip="MIS" title="MIS">
       <?php echo ew_rail_icon('mis'); ?>
       <span class="rail-label">MIS</span>
     </button>
-    <?php endif; ?>
-    <?php if ($_SESSION['role'] == 'AD' || $_SESSION['role'] == 'USER'): ?>
     <button type="button" class="rail-item<?php echo ew_module_active('party', $active_module); ?>" data-module="party" data-tooltip="Partners" title="Partners">
       <?php echo ew_rail_icon('customers'); ?>
       <span class="rail-label">Partners</span>
     </button>
-    <?php endif; ?>
-    <?php if ($_SESSION['role'] == 'AD'): ?>
     <button type="button" class="rail-item<?php echo ew_module_active('portal', $active_module); ?>" data-module="portal" data-tooltip="User Portal" title="User Portal">
       <?php echo ew_rail_icon('portal'); ?>
       <span class="rail-label">Portal</span>
@@ -707,7 +693,6 @@ function ew_panel_head($title) {
       <?php echo ew_rail_icon('general'); ?>
       <span class="rail-label">General</span>
     </button>
-    <?php endif; ?>
 
   </nav>
 
@@ -729,7 +714,6 @@ function ew_panel_head($title) {
       </div>
     </div>
 
-    <?php if ($_SESSION['role'] == 'AD'): ?>
     <div class="panel-module<?php echo ew_module_active('setup', $active_module); ?>" data-module="setup">
       <?php ew_panel_head('General'); ?>
       <div class="panel-scroll">
@@ -816,9 +800,7 @@ function ew_panel_head($title) {
       <div class="panel-scroll">
         <a class="panel-link<?php echo ew_menu_active('qrcode_master.php', $current_page); ?>" href="qrcode_master.php">Print QR Code</a>
         <a class="panel-link<?php echo ew_menu_active('user_list.php', $current_page); ?>" href="user_list.php">Users</a>
-        <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'AD') { ?>
         <a class="panel-link<?php echo ew_menu_active('database_backup.php', $current_page); ?>" href="database_backup.php">Database Backup</a>
-        <?php } ?>
       </div>
     </div>
 
@@ -843,13 +825,10 @@ function ew_panel_head($title) {
         <a class="panel-link<?php echo ew_menu_active('request_for_new_pickup.php', $current_page); ?>" href="request_for_new_pickup.php">Request For Pickup</a>
       </div>
     </div>
-    <?php endif; ?>
 
-    <?php if ($_SESSION['role'] == 'AD' || $_SESSION['role'] == 'USER'): ?>
     <div class="panel-module<?php echo ew_module_active('party', $active_module); ?>" data-module="party">
       <?php ew_panel_head('Partners'); ?>
       <div class="panel-scroll">
-        <?php if ($_SESSION['role'] == 'AD'): ?>
         <?php
         $party_customers_open = in_array($current_page, array(
           'client_list.php',
@@ -884,10 +863,8 @@ function ew_panel_head($title) {
             <a class="panel-link panel-link--nested<?php echo ew_menu_active_any(array('vendor_list.php', 'vendor.php'), $current_page); ?>" href="vendor_list.php">Vendor</a>
           </div>
         </div>
-        <?php endif; ?>
       </div>
     </div>
-    <?php endif; ?>
 
     <div class="panel-module<?php echo ew_module_active('consignment', $active_module); ?>" data-module="consignment">
       <?php ew_panel_head('Booking'); ?>
@@ -908,10 +885,7 @@ function ew_panel_head($title) {
           'transaction_status.php',
         ), true);
         $consignment_track_open = ($current_page === 'track_consignment.php');
-        $show_consignment_book = ($_SESSION['role'] != 'DR');
-        $show_consignment_dispatch = ($_SESSION['role'] == 'AD' || $_SESSION['role'] == 'USER');
         ?>
-        <?php if ($show_consignment_book): ?>
         <div class="panel-accordion<?php echo $consignment_book_open ? ' is-open' : ''; ?>" data-accordion-id="consignment-book" data-accordion-label="Book">
           <button type="button" class="panel-accordion-toggle" aria-expanded="<?php echo $consignment_book_open ? 'true' : 'false'; ?>">
             <span>Book</span>
@@ -919,14 +893,10 @@ function ew_panel_head($title) {
           </button>
           <div class="panel-accordion-body">
             <a class="panel-link panel-link--nested<?php echo ew_menu_active('transactions.php', $current_page); ?>" href="transactions.php">Book a Consignment</a>
-            <?php if ($_SESSION['role'] == 'AD'): ?>
             <a class="panel-link panel-link--nested<?php echo ew_menu_active('transactions_manual.php', $current_page); ?>" href="transactions_manual.php">Book Manual Consignment</a>
-            <?php endif; ?>
             <a class="panel-link panel-link--nested<?php echo ew_menu_active('transaction_list.php', $current_page); ?>" href="transaction_list.php">List of Consignments</a>
           </div>
         </div>
-        <?php endif; ?>
-        <?php if ($show_consignment_dispatch): ?>
         <div class="panel-accordion<?php echo $consignment_dispatch_open ? ' is-open' : ''; ?>" data-accordion-id="consignment-dispatch" data-accordion-label="Dispatch">
           <button type="button" class="panel-accordion-toggle" aria-expanded="<?php echo $consignment_dispatch_open ? 'true' : 'false'; ?>">
             <span>Dispatch</span>
@@ -938,7 +908,6 @@ function ew_panel_head($title) {
             <a class="panel-link panel-link--nested<?php echo ew_menu_active('transaction_status.php', $current_page); ?>" href="transaction_status.php">GCN Transit Update</a>
           </div>
         </div>
-        <?php endif; ?>
         <div class="panel-accordion<?php echo $consignment_track_open ? ' is-open' : ''; ?>" data-accordion-id="consignment-track-deliver" data-accordion-label="Track &amp; Deliver">
           <button type="button" class="panel-accordion-toggle" aria-expanded="<?php echo $consignment_track_open ? 'true' : 'false'; ?>">
             <span>Track &amp; Deliver</span>
@@ -951,7 +920,6 @@ function ew_panel_head($title) {
       </div>
     </div>
 
-    <?php if ($_SESSION['role'] == 'AD' || $_SESSION['role'] == 'USER'): ?>
     <div class="panel-module<?php echo ew_module_active('invoice', $active_module); ?>" data-module="invoice">
       <?php ew_panel_head('Billing'); ?>
       <div class="panel-scroll">
@@ -961,8 +929,6 @@ function ew_panel_head($title) {
         <a class="panel-link<?php echo ew_menu_active_any(array('receipt_list.php', 'create_receipt.php'), $current_page); ?>" href="receipt_list.php">Payment Receipt</a>
       </div>
     </div>
-    <?php endif; ?>
-    <?php if ($_SESSION['role'] == 'AD'): ?>
     <div class="panel-module<?php echo ew_module_active('expense', $active_module); ?>" data-module="expense">
       <?php ew_panel_head('Expense'); ?>
       <div class="panel-scroll">
@@ -993,9 +959,7 @@ function ew_panel_head($title) {
         </div>
       </div>
     </div>
-    <?php endif; ?>
 
-    <?php if ($_SESSION['role'] == 'AD' || $_SESSION['role'] == 'USER'): ?>
     <div class="panel-module<?php echo ew_module_active('marketing', $active_module); ?>" data-module="marketing">
       <?php ew_panel_head('Marketing'); ?>
       <div class="panel-scroll">
@@ -1055,9 +1019,7 @@ function ew_panel_head($title) {
         </div>
       </div>
     </div>
-    <?php endif; ?>
 
-    <?php if ($_SESSION['role'] == 'AD' || $_SESSION['role'] == 'USER'): ?>
     <div class="panel-module<?php echo ew_module_active('gst', $active_module); ?>" data-module="gst">
       <?php ew_panel_head('GST &amp; TDS'); ?>
       <div class="panel-scroll">
@@ -1103,9 +1065,7 @@ function ew_panel_head($title) {
         </div>
       </div>
     </div>
-    <?php endif; ?>
 
-    <?php if ($_SESSION['role'] != 'DR'): ?>
     <div class="panel-module<?php echo ew_module_active('mis', $active_module); ?>" data-module="mis">
       <?php ew_panel_head('MIS'); ?>
       <div class="panel-scroll">
@@ -1133,23 +1093,7 @@ function ew_panel_head($title) {
           'statement_of_account.php',
           'day_book.php',
         ), true);
-        $mis_client_open = in_array($current_page, array(
-          'consignment_report.php',
-          'client_arrival_report.php',
-        ), true);
         ?>
-        <?php if ($_SESSION['role'] == 'CL'): ?>
-        <div class="panel-accordion<?php echo $mis_client_open ? ' is-open' : ''; ?>" data-accordion-id="mis-client-login" data-accordion-label="Client login only">
-          <button type="button" class="panel-accordion-toggle" aria-expanded="<?php echo $mis_client_open ? 'true' : 'false'; ?>">
-            <span>Client login only</span>
-            <i class="fa fa-chevron-down panel-accordion-chevron" aria-hidden="true"></i>
-          </button>
-          <div class="panel-accordion-body">
-            <a class="panel-link panel-link--nested<?php echo ew_menu_active('consignment_report.php', $current_page); ?>" href="consignment_report.php">My Booking Report</a>
-            <a class="panel-link panel-link--nested<?php echo ew_menu_active('client_arrival_report.php', $current_page); ?>" href="client_arrival_report.php">My Arrival Report</a>
-          </div>
-        </div>
-        <?php else: ?>
         <div class="panel-accordion<?php echo $mis_operations_open ? ' is-open' : ''; ?>" data-accordion-id="mis-operations" data-accordion-label="Operations">
           <button type="button" class="panel-accordion-toggle" aria-expanded="<?php echo $mis_operations_open ? 'true' : 'false'; ?>">
             <span>Operations</span>
@@ -1197,10 +1141,8 @@ function ew_panel_head($title) {
             <a class="panel-link panel-link--nested<?php echo ew_menu_active('day_book.php', $current_page); ?>" href="day_book.php">Day Book</a>
           </div>
         </div>
-        <?php endif; ?>
       </div>
     </div>
-    <?php endif; ?>
 
   </div>
 </div>

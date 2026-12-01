@@ -202,6 +202,42 @@ function quotation_hydrate_destination_rows_for_form($conn, $quotation_id)
 
 function quotation_parse_destination_rows_from_post($conn, $payload)
 {
+	/* Multi-destination quotation & master: JSON avoids PHP max_input_vars (~1000) when 100+ rows × many fields. */
+	if (!empty($payload['md_rows_json'])) {
+		$decoded = json_decode((string) $payload['md_rows_json'], true);
+		if (!is_array($decoded)) {
+			return array('ok' => false, 'message' => 'Could not read destination rows. Please try again.');
+		}
+		$payload = array_merge($payload, array(
+			'md_origin_city_id' => array(),
+			'md_city_id' => array(),
+			'md_mode_id' => array(),
+			'md_vehicle_type_id' => array(),
+			'md_train_id' => array(),
+			'md_flight_id' => array(),
+			'md_delivery_days' => array(),
+			'md_weight' => array(),
+			'md_freight' => array(),
+			'md_tempo' => array(),
+		));
+		foreach ($decoded as $item) {
+			if (!is_array($item)) {
+				continue;
+			}
+			$payload['md_origin_city_id'][] = $item['origin_city_id'] ?? 0;
+			$payload['md_city_id'][] = $item['city_id'] ?? 0;
+			$payload['md_mode_id'][] = $item['mode_id'] ?? 0;
+			$payload['md_vehicle_type_id'][] = $item['vehicle_type_id'] ?? 0;
+			$payload['md_train_id'][] = $item['train_id'] ?? 0;
+			$payload['md_flight_id'][] = $item['flight_id'] ?? 0;
+			$payload['md_delivery_days'][] = $item['delivery_days'] ?? '';
+			$payload['md_weight'][] = $item['weight'] ?? '';
+			$payload['md_freight'][] = $item['freight'] ?? '';
+			$payload['md_tempo'][] = $item['tempo'] ?? '';
+		}
+		unset($payload['md_rows_json']);
+	}
+
 	$origins = $payload['md_origin_city_id'] ?? array();
 	if (!is_array($origins)) {
 		$origins = array();
@@ -387,11 +423,16 @@ function quotation_consignor_multi_dest_destinations_summary($conn, $quotation_i
 	return array('label' => $n . ' destination' . ($n === 1 ? '' : 's'), 'title' => '');
 }
 
-function quotation_consignor_multi_dest_email_table_html($conn, $quotation_id)
+function quotation_consignor_multi_dest_email_table_html($conn, $quotation_id, $max_rows = 0)
 {
 	$rows = quotation_destination_rows_for_display($conn, $quotation_id);
 	if ($rows === array()) {
 		return '';
+	}
+	$total = count($rows);
+	$max_rows = (int) $max_rows;
+	if ($max_rows > 0 && $total > $max_rows) {
+		$rows = array_slice($rows, 0, $max_rows);
 	}
 	$th = 'padding:8px 10px;background:#021659;color:#fff;font-size:13px;font-weight:bold;border:1px solid #021659;text-align:left;';
 	$td = 'padding:7px 10px;border:1px solid #cbd5e1;font-size:13px;color:#1a1a1a;vertical-align:top;';
@@ -422,6 +463,10 @@ function quotation_consignor_multi_dest_email_table_html($conn, $quotation_id)
 			. '</tr>';
 	}
 	$html .= '</table>';
+	if ($max_rows > 0 && $total > $max_rows) {
+		$html .= '<p style="margin:10px 0 0;font-size:14px;line-height:20px;color:#475569;">Showing '
+			. (int) $max_rows . ' of ' . (int) $total . ' destinations. Open the <b>attached PDF</b> for the complete quotation.</p>';
+	}
 	return $html;
 }
 

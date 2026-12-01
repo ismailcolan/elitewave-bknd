@@ -442,8 +442,7 @@ body.ew-notif-open { overflow: hidden; }
     $res_inq = mysqli_query($conn, $user_inq);
     $inq_row = $res_inq ? mysqli_fetch_assoc($res_inq) : null;
     $inq_count = (int) ($inq_row['c'] ?? 0);
-    if ($_SESSION['role'] == 'AD'):
-      ?>
+    ?>
       <div class="dropdowns notifications hidden-xs notif-bell" id="ewNotifBell" role="button" tabindex="0" aria-label="Notifications" aria-controls="ewNotifDrawer" aria-expanded="false">
         <i class="fa fa-bell" aria-hidden="true"></i>
         <span class="notif-count counter" style="display:none"></span>
@@ -464,14 +463,6 @@ body.ew-notif-open { overflow: hidden; }
           <a href="user-inquiry.php">Inquiries <i class="fa fa-angle-right" aria-hidden="true"></i></a>
         </div>
       </aside>
-    <?php endif; ?>
-
-    <?php if ($_SESSION['role'] == 'CL'):
-      $query33 = "select * from client where client_id IN (select company_name from users where user_id='" . $_SESSION['user_id'] . "')";
-      $result33 = mysqli_query($conn, $query33);
-      $row33 = mysqli_fetch_array($result33);
-      echo '<span class="applicatoin-name" style="text-transform:uppercase;">' . $row33['client_company_name'] . '</span>';
-    endif; ?>
 
     <?php if (!empty($ew_show_theme_toggle)): ?>
       <button type="button"

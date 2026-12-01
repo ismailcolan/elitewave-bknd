@@ -236,13 +236,29 @@
 	}
 
 	function mdRowFieldVal($tr, selector) {
-		var $el = $tr.find(selector);
+		var $el = $tr.find(selector).first();
 		if (!$el.length) {
 			return '';
 		}
 		var v = $el.val();
 		if ($el.data('select2')) {
-			v = $el.select2('val');
+			try {
+				var s2 = $el.select2('val');
+				if (s2 !== null && s2 !== undefined && String(s2) !== '') {
+					v = s2;
+				}
+				var data = $el.select2('data');
+				if (data) {
+					if ($.isArray(data) && data.length && data[0].id != null && data[0].id !== '') {
+						v = data[0].id;
+					} else if (!$.isArray(data) && data.id != null && data.id !== '') {
+						v = data.id;
+					}
+				}
+			} catch (e) { /* ignore */ }
+		}
+		if ($.isArray(v)) {
+			v = v.length ? v[0] : '';
 		}
 		return $.trim(v == null ? '' : String(v));
 	}
@@ -353,18 +369,78 @@
 	}
 	window.validateMdDestinationRows = validateMdDestinationRows;
 
-	function postQuotation(action, extra, cb) {
-		$('#quotation_action').val(action);
-		var data = $('#quotation_form').serialize();
+	function collectMdRowsFromDom() {
+		var rows = [];
+		$('#md_dest_tbody tr.md-row').each(function() {
+			var $tr = $(this);
+			if (!mdRowIsActive($tr)) {
+				return;
+			}
+			rows.push({
+				origin_city_id: mdRowFieldVal($tr, '.md-origin-city'),
+				city_id: mdRowFieldVal($tr, '.md-dest-city'),
+				mode_id: mdRowFieldVal($tr, '.md-mode'),
+				vehicle_type_id: mdRowFieldVal($tr, 'select.md-source-road'),
+				train_id: mdRowFieldVal($tr, 'select.md-source-train'),
+				flight_id: mdRowFieldVal($tr, 'select.md-source-flight'),
+				delivery_days: mdRowFieldVal($tr, '.md-days'),
+				weight: $.trim($tr.find('.md-weight').val() || ''),
+				freight: $.trim($tr.find('.md-amt[name="md_freight[]"]').val() || ''),
+				tempo: $.trim($tr.find('.md-amt[name="md_tempo[]"]').val() || '')
+			});
+		});
+		return rows;
+	}
+
+	function scrollMdRowFromServerMessage(msg) {
+		var m = String(msg || '').match(/\brow\s+(\d+)\b/i);
+		if (!m) {
+			return;
+		}
+		var idx = parseInt(m[1], 10) - 1;
+		if (idx < 0) {
+			return;
+		}
+		var $row = $('#md_dest_tbody tr.md-row').eq(idx);
+		if (!$row.length) {
+			return;
+		}
+		clearMdFieldErrors();
+		$row.find('input, select').addClass('md-field-error');
+		var top = $row.offset().top - 140;
+		$('html, body').animate({ scrollTop: top > 0 ? top : 0 }, 220);
+	}
+
+	function quotationFormPostData(action, extra) {
+		var $form = $('#quotation_form');
+		var data = {};
+		if (!$form.length) {
+			return $.extend(data, extra || {});
+		}
+		var skipMdArray = /^md_(origin_city_id|city_id|mode_id|vehicle_type_id|train_id|flight_id|delivery_days|weight|freight|tempo)\[\]$/;
+		$.each($form.serializeArray(), function(_, item) {
+			if (skipMdArray.test(item.name)) {
+				return;
+			}
+			data[item.name] = item.value;
+		});
+		data.quotation_action = action || data.quotation_action || 'save_draft';
+		data.md_rows_json = JSON.stringify(collectMdRowsFromDom());
 		if (extra) {
-			data += '&' + $.param(extra);
+			$.extend(data, extra);
 		}
 		if ($('#party_id').prop('disabled')) {
-			data += '&party_id=' + encodeURIComponent($('#party_id').val() || '');
+			data.party_id = $('#party_id').val() || '';
 		}
 		if (!isExistingCustomerMode()) {
-			data += '&party_id=0';
+			data.party_id = '0';
 		}
+		return data;
+	}
+
+	function postQuotation(action, extra, cb) {
+		$('#quotation_action').val(action);
+		var data = quotationFormPostData(action, extra);
 		$.post('save_details.php', data, function(result) {
 			if (typeof cb === 'function') {
 				cb(result);
@@ -611,8 +687,10 @@
 					window.location.href = (window.QUOTATION_RETURN_PAGE || 'quotation_consignor_multi_dest.php') + '?id=' + data.quotation_id;
 					return;
 				}
-				$('#response .message').text(data.message || 'Save failed.');
+				var errMsg = data.message || 'Save failed.';
+				$('#response .message').text(errMsg);
 				$('#response').show();
+				scrollMdRowFromServerMessage(errMsg);
 			});
 		});
 

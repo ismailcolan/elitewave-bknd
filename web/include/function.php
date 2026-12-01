@@ -2820,6 +2820,106 @@ function ew_booking_attachment_type_label($type)
 	return $map[$type] ?? 'Attachment';
 }
 
+/** Short list-column label per attachment type (Transactions list). */
+function ew_booking_attachment_list_link_label($type)
+{
+	$map = array(
+		'eway' => 'E-Way',
+		'gcn' => 'GCN',
+		'party_invoice' => 'Party Invoice',
+	);
+	$type = strtolower(trim((string) $type));
+	return $map[$type] ?? 'Attachment';
+}
+
+/**
+ * Active booking attachments for list column (transaction_images_*).
+ *
+ * @return list<array{type:string,url:string,title:string,is_image:bool}>
+ */
+function ew_transaction_list_attachment_items($conn, $images_table, $transaction_id)
+{
+	$images_table = preg_replace('/[^a-zA-Z0-9_]/', '', (string) $images_table);
+	$transaction_id = (int) $transaction_id;
+	if ($images_table === '' || $transaction_id <= 0) {
+		return array();
+	}
+	ew_transaction_images_ensure_attachment_schema($conn, $images_table);
+	$q = mysqli_query($conn, "SELECT attachment, attachment_type, eway_bill_no, grn_no, party_invoice_no
+		FROM `$images_table`
+		WHERE transaction_id='$transaction_id' AND status=0
+		ORDER BY attachment_id ASC");
+	if (!$q) {
+		return array();
+	}
+	$items = array();
+	$type_idx = array();
+	while ($row = mysqli_fetch_assoc($q)) {
+		$file = trim((string) ($row['attachment'] ?? ''));
+		if ($file === '') {
+			continue;
+		}
+		$type = strtolower(trim((string) ($row['attachment_type'] ?? '')));
+		if ($type === '' && trim((string) ($row['eway_bill_no'] ?? '')) !== '') {
+			$type = 'eway';
+		}
+		if ($type === '') {
+			$type = 'eway';
+		}
+		$path = ew_eway_attachment_path($file);
+		if ($path === '') {
+			continue;
+		}
+		$type_idx[$type] = (int) ($type_idx[$type] ?? 0) + 1;
+		$link_label = ew_booking_attachment_list_link_label($type);
+		if ($type_idx[$type] > 1) {
+			$link_label .= ' ' . $type_idx[$type];
+		}
+		$title = ew_booking_attachment_type_label($type);
+		$ref = '';
+		if ($type === 'gcn') {
+			$ref = trim((string) ($row['grn_no'] ?? ''));
+		} elseif ($type === 'party_invoice') {
+			$ref = trim((string) ($row['party_invoice_no'] ?? ''));
+		} else {
+			$ref = trim((string) ($row['eway_bill_no'] ?? ''));
+		}
+		if ($ref !== '') {
+			$title .= ' — ' . $ref;
+		}
+		$items[] = array(
+			'type' => $type,
+			'url' => $path,
+			'title' => $title,
+			'link_label' => $link_label,
+			'is_image' => ew_eway_attachment_is_image($file),
+		);
+	}
+	return $items;
+}
+
+/** Hyperlinks for Transactions list attachment column (same preview pattern as purchase bills). */
+function transaction_list_attachment_cell_html($conn, $images_table, $transaction_id, $link_class = 'ebill-attach-preview')
+{
+	$items = ew_transaction_list_attachment_items($conn, $images_table, $transaction_id);
+	if ($items === array()) {
+		return '<span class="txn-attach-empty">—</span>';
+	}
+	$parts = array();
+	foreach ($items as $item) {
+		$url = htmlspecialchars((string) ($item['url'] ?? ''), ENT_QUOTES, 'UTF-8');
+		$label = htmlspecialchars((string) ($item['link_label'] ?? 'Attachment'), ENT_QUOTES, 'UTF-8');
+		$title = htmlspecialchars((string) ($item['title'] ?? $label), ENT_QUOTES, 'UTF-8');
+		$cls = htmlspecialchars($link_class, ENT_QUOTES, 'UTF-8');
+		if (!empty($item['is_image'])) {
+			$parts[] = '<a href="#" class="' . $cls . ' txn-attach-link" data-url="' . $url . '" data-title="' . $title . '">' . $label . '</a>';
+		} else {
+			$parts[] = '<a href="' . $url . '" class="txn-attach-link" target="_blank" rel="noopener" title="' . $title . '">' . $label . '</a>';
+		}
+	}
+	return '<span class="txn-attach-links">' . implode(', ', $parts) . '</span>';
+}
+
 function ew_eway_attachment_web_root()
 {
 	return dirname(__DIR__);

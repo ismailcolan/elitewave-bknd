@@ -636,6 +636,64 @@ function ew_booking_parse_source_storage($conn, array $row)
 /**
  * GCN booking: searchable train / flight / vehicle source selector (quotation-style).
  */
+/**
+ * Human label for GCN PDF / print (train name, flight, vehicle type name — not train:123).
+ */
+function ew_booking_source_transport_display_label($conn, array $row)
+{
+	if (!function_exists('quotation_transport_option_label')) {
+		require_once __DIR__ . '/quotation_multi_mode.php';
+	}
+	$parsed = ew_booking_parse_source_storage($conn, $row);
+	$train_type = trim((string) ($row['train_type'] ?? ''));
+	$other_train = trim((string) ($row['other_train_name'] ?? ''));
+	$vehicle_type = trim((string) ($row['vehicle_type'] ?? ''));
+
+	if ($parsed['kind'] === 'train') {
+		if ((int) $parsed['train_id'] > 0) {
+			$tid = (int) $parsed['train_id'];
+			$q = @mysqli_query($conn, "SELECT train_name, train_number FROM train WHERE train_id='$tid' LIMIT 1");
+			$r = $q ? mysqli_fetch_assoc($q) : null;
+			if ($r) {
+				return quotation_transport_option_label($r['train_name'] ?? '', $r['train_number'] ?? '');
+			}
+		}
+		if ($train_type !== '') {
+			return $train_type;
+		}
+		if ($other_train !== '') {
+			return $other_train;
+		}
+		if ($vehicle_type !== '' && !preg_match('/^train:\d+$/i', $vehicle_type)) {
+			return $vehicle_type;
+		}
+		return '';
+	}
+
+	if ($parsed['kind'] === 'flight') {
+		if ((int) $parsed['flight_id'] > 0) {
+			$fid = (int) $parsed['flight_id'];
+			$q = @mysqli_query($conn, "SELECT flight_name, flight_number FROM flight WHERE flight_id='$fid' LIMIT 1");
+			$r = $q ? mysqli_fetch_assoc($q) : null;
+			if ($r) {
+				return quotation_transport_option_label($r['flight_name'] ?? '', $r['flight_number'] ?? '');
+			}
+		}
+		if ($vehicle_type !== '' && !preg_match('/^flight:\d+$/i', $vehicle_type)) {
+			return $vehicle_type;
+		}
+		return '';
+	}
+
+	if ($parsed['vehicle_name'] !== '') {
+		return $parsed['vehicle_name'];
+	}
+	if ($vehicle_type !== '' && !preg_match('/^(train|flight):\d+$/i', $vehicle_type)) {
+		return $vehicle_type;
+	}
+	return '';
+}
+
 function ew_booking_source_transport_html($conn, array $row, $disabled = false)
 {
 	require_once __DIR__ . '/quotation_multi_mode.php';

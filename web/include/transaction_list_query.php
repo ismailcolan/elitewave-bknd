@@ -1,6 +1,6 @@
 <?php
 
-/** S.No = company GCN sequence (EW360/0207 → 207), not table row index. */
+/** GCN sequence from number (EW360/0207 → 207); used for list sort on S.No column, not display. */
 function transaction_gcn_serial_no($row)
 {
 	if (isset($row['grn_id']) && (int) $row['grn_id'] > 0) {
@@ -154,12 +154,17 @@ function transaction_list_fetch_rows($conn, $params = array())
 	}
 
 	usort($all_rows, function ($a, $b) {
+		$sa = transaction_gcn_serial_no($a);
+		$sb = transaction_gcn_serial_no($b);
+		if ($sa !== $sb) {
+			return $sb - $sa;
+		}
 		$ta = strtotime(str_replace('/', '-', $a['grn_date'] ?? ''));
 		$tb = strtotime(str_replace('/', '-', $b['grn_date'] ?? ''));
-		if ($ta === $tb) {
-			return strcmp((string) ($b['grn_no'] ?? ''), (string) ($a['grn_no'] ?? ''));
+		if ($ta !== $tb) {
+			return ($tb ?: 0) - ($ta ?: 0);
 		}
-		return ($tb ?: 0) - ($ta ?: 0);
+		return strcmp((string) ($b['grn_no'] ?? ''), (string) ($a['grn_no'] ?? ''));
 	});
 
 	return $all_rows;
@@ -242,9 +247,10 @@ function transaction_list_render_row($conn, $row, $i)
 	$dest_name = get_city_name($conn, $row['destination']);
 	$dest_cell = $dest_name !== '' ? '<span class="txn-dest">' . htmlspecialchars($dest_name) . '</span>' : '<span class="txn-dest-empty">—</span>';
 
-	$sno = transaction_gcn_serial_no($row);
+	$gcn_order = transaction_gcn_serial_no($row);
+	$list_sno = (int) $i;
 	$out_put = '<tr>
-			<td class="text-center col-sno" data-order="' . $sno . '">' . $sno . '</td>
+			<td class="text-center col-sno" data-order="' . $gcn_order . '">' . $list_sno . '</td>
 			<td class="col-gcn"><span class="txn-gcn-no">' . htmlspecialchars($row['grn_no']) . '</span></td>
 			<td class="col-pnr"><span class="txn-pnr">' . htmlspecialchars($row['tracking_code'] ?? '') . '</span></td>
 			<td class="col-date">' . htmlspecialchars($row['grn_date']) . '</td>
@@ -254,6 +260,7 @@ function transaction_list_render_row($conn, $row, $i)
 			<td>' . $dest_cell . '</td>
 			<td>' . transaction_list_mode_cell($conn, $row) . '</td>
 			<td>' . transaction_list_status_badge($booking, $status, ew_transaction_badge_opts_for_row($conn, $row, (int) ($pkg_r['pkge'] ?? 0))) . '</td>
+			<td class="col-attach">' . transaction_list_attachment_cell_html($conn, $trans_images_name, (int) $row['transaction_id']) . '</td>
 			<td class="actions center-content col-actions">
 				<div class="action-buttons txn-action-group">';
 	if ($row['book_manual'] == 2) {

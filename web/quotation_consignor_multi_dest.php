@@ -343,7 +343,7 @@ window.QUOTATION_RETURN_PAGE = 'quotation_consignor_multi_dest.php';
 window.QUOTATION_DEST_MASTER_SINGLETON_ID = <?php echo (int) $dest_master_singleton_id; ?>;
 </script>
 <script src="javascripts/ew-remote-source.js?v=20261114search"></script>
-<script src="javascripts/quotation-consignor-multi-dest-form.js?v=20261114manual"></script>
+<script src="javascripts/quotation-consignor-multi-dest-form.js?v=20261130savefix"></script>
 <?php echo quotation_customer_approve_modal_html(); ?>
 <?php echo quotation_customer_approve_script('quotation_consignor_multi_dest_list.php?tab=approved'); ?>
 </body>

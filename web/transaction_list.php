@@ -402,17 +402,46 @@ $logged_id = $_SESSION['user_id'];
     border-spacing: 0 !important;
     table-layout: fixed !important;
 }
-.trans_list_table col.col-sno { width: 72px; }
+.trans_list_table col.col-sno { width: 88px; }
 .trans_list_table col.col-gcn { width: 120px; }
 .trans_list_table col.col-pnr { width: 160px; }
 .trans_list_table col.col-date { width: 120px; }
-.trans_list_table col.col-pkgs { width: 72px; }
+.trans_list_table col.col-pkgs { width: 88px; }
 .trans_list_table col.col-consignor { width: 200px; }
 .trans_list_table col.col-consignee { width: 200px; }
 .trans_list_table col.col-dest { width: 140px; }
 .trans_list_table col.col-mode { width: 140px; }
 .trans_list_table col.col-status { width: 120px; }
+.trans_list_table col.col-attach { width: 110px; }
 .trans_list_table col.col-actions { width: 200px; }
+.trans_list_table tbody td.col-attach {
+	min-width: 96px;
+	max-width: 140px;
+	font-size: 13px;
+	line-height: 1.45;
+	overflow: visible !important;
+	text-overflow: clip;
+	white-space: normal !important;
+	word-break: break-word;
+}
+.trans_list_table tbody td.col-attach a.txn-attach-link {
+	font-weight: 600;
+	color: #06416F;
+	text-decoration: none;
+}
+.trans_list_table tbody td.col-attach a.txn-attach-link:hover {
+	text-decoration: underline;
+}
+.trans_list_table .txn-attach-empty {
+	color: #94a3b8;
+}
+.ebill-attach-preview-img.txn-attach-preview-img {
+	display: block;
+	max-width: 100%;
+	max-height: 72vh;
+	margin: 0 auto;
+	border-radius: 6px;
+}
 .trans_list_table .txn-mode { font-size: 12px; font-weight: 600; color: #334155; white-space: nowrap; }
 .trans_list_table thead th {
     padding: 12px 14px !important;
@@ -425,8 +454,10 @@ $logged_id = $_SESSION['user_id'];
 .trans_list_table thead th.sorting,
 .trans_list_table thead th.sorting_asc,
 .trans_list_table thead th.sorting_desc {
-    padding-right: 22px !important;
+    padding-right: 26px !important;
     background-image: none !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
 }
 .trans_list_table tbody td {
     font-size: 13px;
@@ -438,26 +469,26 @@ $logged_id = $_SESSION['user_id'];
     overflow: hidden;
     text-overflow: ellipsis;
 }
-.trans_list_table thead th.col-sno,
+.trans_list_table thead th {
+    overflow: visible !important;
+    text-overflow: clip !important;
+}
 .trans_list_table tbody td.col-sno,
-.trans_list_table thead th.col-date,
 .trans_list_table tbody td.col-date,
-.trans_list_table thead th.col-pkgs,
 .trans_list_table tbody td.col-pkgs,
-.trans_list_table thead th.col-gcn,
 .trans_list_table tbody td.col-gcn,
-.trans_list_table thead th.col-pnr,
 .trans_list_table tbody td.col-pnr,
-.trans_list_table thead th.col-dest,
 .trans_list_table tbody td.col-dest,
-.trans_list_table thead th.col-mode,
 .trans_list_table tbody td.col-mode,
-.trans_list_table thead th.col-status,
 .trans_list_table tbody td.col-status {
     white-space: nowrap !important;
     word-break: keep-all !important;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+.trans_list_table thead th.col-sno,
+.trans_list_table thead th.col-pkgs {
+    min-width: 72px;
 }
 .trans_list_table thead th.col-sno,
 .trans_list_table tbody td.col-sno,
@@ -746,6 +777,7 @@ $logged_id = $_SESSION['user_id'];
                                     <col class="col-dest">
                                     <col class="col-mode">
                                     <col class="col-status">
+                                    <col class="col-attach">
                                     <col class="col-actions">
                                 </colgroup>
                                 <thead>
@@ -760,6 +792,7 @@ $logged_id = $_SESSION['user_id'];
                                     <th class="col-dest">Destination</th>
                                     <th class="col-mode">Mode</th>
                                     <th class="col-status">Status</th>
+                                    <th class="col-attach">Attachment</th>
                                     <th class="col-actions">Actions</th>
                                     </tr>
                                 </thead>
@@ -807,17 +840,17 @@ $logged_id = $_SESSION['user_id'];
 SELECT t.*, l.tracking_code
 FROM transaction_' . $m1 . '_' . $dt[2] . " t
 LEFT JOIN transaction_log l
-ON t.transaction_id = l.transaction_id
+ON t.transaction_id = l.transaction_id AND t.grn_no = l.grn_no
 WHERE t.grn_date LIKE '%$my'
 AND TRIM(COALESCE(t.grn_no, '')) != ''
-ORDER BY t.grn_date DESC, t.grn_no DESC
+ORDER BY t.grn_id DESC, t.grn_date DESC, t.grn_no DESC
 ";
                                     } else {
                                         $query = '
 SELECT t.*, l.tracking_code
 FROM transaction_' . $m1 . '_' . $dt[2] . " t
 LEFT JOIN transaction_log l
-ON t.transaction_id = l.transaction_id
+ON t.transaction_id = l.transaction_id AND t.grn_no = l.grn_no
 WHERE
 (
     t.consigner='" . $_SESSION['company_id'] . "'
@@ -825,7 +858,7 @@ WHERE
 )
 AND t.grn_date LIKE '%$my'
 AND TRIM(COALESCE(t.grn_no, '')) != ''
-ORDER BY t.grn_date DESC, t.grn_no DESC
+ORDER BY t.grn_id DESC, t.grn_date DESC, t.grn_no DESC
 ";
                                     }
                                     $result = mysqli_query($conn, $query);
@@ -844,7 +877,7 @@ ORDER BY t.grn_date DESC, t.grn_no DESC
                                         $gcn_sno = (int) transaction_gcn_serial_no($row);
                                         ?>
                                         <tr>
-                                            <td class="text-center col-sno" data-order="<?php echo $gcn_sno; ?>"><?php echo $gcn_sno; ?></td>
+                                            <td class="text-center col-sno" data-order="<?php echo $gcn_sno; ?>"><?php echo (int) $i; ?></td>
                                             <td class="col-gcn"><span class="txn-gcn-no"><?php echo htmlspecialchars($row['grn_no']); ?></span></td>
                                             <td class="col-pnr"><span class="txn-pnr"><?php echo htmlspecialchars($row['tracking_code'] ?? ''); ?></span></td>
                                             <td class="col-date"><?php echo htmlspecialchars($row['grn_date']); ?></td>
@@ -860,7 +893,9 @@ ORDER BY t.grn_date DESC, t.grn_no DESC
                                                 $badge_opts = ew_transaction_badge_opts_for_row($conn, $row, (int) ($pkg_r['pkge'] ?? 0));
                                                 echo transaction_list_status_badge($booking, $status, $badge_opts);
                                             ?></td>
-
+                                            <td class="col-attach"><?php
+                                                echo transaction_list_attachment_cell_html($conn, $trans_image_name, (int) $row['transaction_id']);
+                                            ?></td>
                                             <td class="actions center-content col-actions">
                                                 <div class="action-buttons txn-action-group">
                                                     <?php if ($booking == '1') { ?>
@@ -969,6 +1004,10 @@ ORDER BY t.grn_date DESC, t.grn_no DESC
                                 </tbody>
                             </table>
                         </div>
+                        <div class="ew-table-footer txn-table-footer">
+                            <div class="ew-table-footer-left ew-dt-footer-left"></div>
+                            <div class="ew-dt-footer-right ew-pagination"></div>
+                        </div>
                         </div>
                     </div>
                 </div>
@@ -983,6 +1022,39 @@ ORDER BY t.grn_date DESC, t.grn_no DESC
 
     <script type="text/javascript">
         window.txnListTable = null;
+
+        function ewEnsureTxnListDomDataOrderSort() {
+            if (!$.fn.dataTableExt || $.fn.dataTableExt.afnSortData.domDataOrder) {
+                return;
+            }
+            $.fn.dataTableExt.afnSortData.domDataOrder = function (oSettings, iColumn) {
+                var aData = [];
+                for (var i = 0, len = oSettings.aoData.length; i < len; i++) {
+                    var $tr = $(oSettings.aoData[i].nTr);
+                    if (!$tr.length) {
+                        aData.push(0);
+                        continue;
+                    }
+                    var raw = $tr.children('td').eq(iColumn).attr('data-order');
+                    var num = parseInt(raw, 10);
+                    aData.push(isNaN(num) ? 0 : num);
+                }
+                return aData;
+            };
+        }
+
+        function ewRenumberTxnListSerial(oSettings) {
+            var start = 0;
+            if (oSettings && typeof oSettings._iDisplayStart !== 'undefined') {
+                start = oSettings._iDisplayStart;
+            }
+            $('#txn_list_table tbody tr:visible').each(function (idx) {
+                var $td = $(this).children('td.col-sno').first();
+                if ($td.length) {
+                    $td.text(start + idx + 1);
+                }
+            });
+        }
 
         function destroyTxnListDataTable() {
             var $table = $('#txn_list_table');
@@ -1010,6 +1082,7 @@ ORDER BY t.grn_date DESC, t.grn_no DESC
             if ($.fn.dataTableExt) {
                 $.fn.dataTableExt.sErrMode = 'throw';
             }
+            ewEnsureTxnListDomDataOrderSort();
             window.txnListTable = $table.dataTable({
                 sDom: '<"txn-dt-top"lf>rt<"txn-dt-bottom"ip>',
                 sPaginationType: 'full_numbers',
@@ -1020,23 +1093,26 @@ ORDER BY t.grn_date DESC, t.grn_no DESC
                 bDestroy: true,
                 oSearch: { sSearch: '', bSmart: false, bRegex: false, bCaseInsensitive: true },
                 aoColumnDefs: [
-                    { bSortable: false, aTargets: [9, 10] },
-                    { sType: 'numeric', aTargets: [0] },
+                    { bSortable: false, aTargets: [10, 11] },
+                    { sSortDataType: 'domDataOrder', sType: 'numeric', aTargets: [0] },
                     { sClass: 'text-center', aTargets: [0, 4, 9] },
                     { sClass: 'col-consignor', aTargets: [5] },
                     { sClass: 'col-consignee', aTargets: [6] },
-                    { sClass: 'col-actions', aTargets: [10] }
+                    { sClass: 'col-attach', aTargets: [10] },
+                    { sClass: 'col-actions', aTargets: [11] }
                 ],
                 oLanguage: {
                     sEmptyTable: 'No bookings found.',
                     sZeroRecords: 'No matching consignments found.'
                 },
-                fnDrawCallback: function () {
+                fnDrawCallback: function (oSettings) {
+                    ewRenumberTxnListSerial(oSettings);
                     if (window.applyEwListLayout) {
                         window.applyEwListLayout();
                     }
                 }
             });
+            ewRenumberTxnListSerial($table.dataTable().fnSettings());
             if (window.applyEwListLayout) {
                 window.applyEwListLayout();
             }
@@ -1071,6 +1147,25 @@ ORDER BY t.grn_date DESC, t.grn_no DESC
             }
         }
 
+        function txnAttachIsImageUrl(url) {
+            return /\.(jpe?g|png|gif|webp|bmp)(\?.*)?$/i.test(String(url || ''));
+        }
+
+        function txnOpenAttachPreview(url, title) {
+            if (!url) {
+                return;
+            }
+            var safeTitle = title || 'Attachment';
+            $('#txnAttachPreviewTitle').text(safeTitle);
+            $('#txnAttachPreviewImg').attr('src', url).attr('alt', safeTitle);
+            $('#txnAttachPreviewOpenTab').attr('href', url);
+            if (typeof ewV2OpenModal === 'function') {
+                ewV2OpenModal('txnAttachPreviewModal');
+            } else {
+                $('#txnAttachPreviewModal').addClass('open');
+            }
+        }
+
         $(document).ready(function() {
             $(".loading-page").hide();
             try {
@@ -1079,7 +1174,19 @@ ORDER BY t.grn_date DESC, t.grn_no DESC
                 console.error('DataTable init failed:', e);
             }
 
-            var monthFetchTimer = null;
+            $(document).on('click', '#txn_list_table .ebill-attach-preview', function(e) {
+                e.preventDefault();
+                var url = $(this).data('url') || '';
+                var title = $(this).data('title') || $(this).text();
+                if (!url) {
+                    return;
+                }
+                if (!txnAttachIsImageUrl(url)) {
+                    window.open(url, '_blank', 'noopener');
+                    return;
+                }
+                txnOpenAttachPreview(url, title);
+            });
             var monthPickerReady = false;
             setTimeout(function() { monthPickerReady = true; }, 500);
             setTxnPeriodType($('#report_type').val() || 'ALL');
@@ -2153,5 +2260,21 @@ ORDER BY t.grn_date DESC, t.grn_no DESC
 
 <script src="javascripts/ew-transactions-theme.js?v=20261026" type="text/javascript"></script>
 </body>
+<div class="ew-v2-modal-backdrop" id="txnAttachPreviewModal">
+    <div class="ew-v2-modal ew-v2-modal--lg">
+        <div class="ew-v2-modal-head">
+            <h3 id="txnAttachPreviewTitle">Attachment</h3>
+            <button type="button" class="ew-v2-modal-close" data-ew-v2-close aria-label="Close">&times;</button>
+        </div>
+        <div class="ew-v2-modal-body" style="text-align:center;">
+            <img id="txnAttachPreviewImg" class="ebill-attach-preview-img txn-attach-preview-img" src="" alt="">
+        </div>
+        <div class="ew-v2-modal-foot">
+            <a id="txnAttachPreviewOpenTab" href="#" target="_blank" rel="noopener" class="btn btn-default-outline" style="margin-right:8px;">Open in new tab</a>
+            <button type="button" class="btn btn-default-outline" data-ew-v2-close>Close</button>
+        </div>
+    </div>
+</div>
+
 
 </html>

@@ -329,12 +329,19 @@ function sendAppMailWithAttachment($to_name, $to_mail, $subject, $msg, $attachme
 		$mail->addCC($cc_row[0], $cc_name);
 	}
 
-	if ($attachment_path !== '' && is_file($attachment_path)) {
-		if ($attachment_name !== '') {
-			$mail->addAttachment($attachment_path, $attachment_name);
-		} else {
-			$mail->addAttachment($attachment_path);
+	if ($attachment_path !== '') {
+		if (!is_file($attachment_path) || filesize($attachment_path) < 64) {
+			return array('ok' => false, 'error' => 'Attachment file is missing or empty.');
 		}
+		$name = $attachment_name !== '' ? $attachment_name : basename($attachment_path);
+		$mime = 'application/octet-stream';
+		if (preg_match('/\.pdf$/i', $attachment_path) || preg_match('/\.pdf$/i', $name)) {
+			$mime = 'application/pdf';
+			if (!preg_match('/\.pdf$/i', $name)) {
+				$name .= '.pdf';
+			}
+		}
+		$mail->addAttachment($attachment_path, $name, 'base64', $mime);
 	}
 
 	$mail->isHTML(true);

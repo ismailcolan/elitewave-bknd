@@ -48,7 +48,7 @@ foreach ($vehicle_types as $vt) {
 	<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
 	<style>
 		#md_dest_table input.form-control, #md_dest_table select.form-control { height: 34px; font-size: 12px; padding: 4px 6px; }
-		#md_dest_table .md-row-actions { width: 72px; white-space: nowrap; vertical-align: middle; }
+		#md_dest_table .md-row-actions { width: 72px; white-space: nowrap; vertical-align: middle; text-align: center !important; }
 		.md-row-action .md-row-btn {
 			display: inline-flex; align-items: center; justify-content: center;
 			width: 28px; height: 28px; border: 1px solid #cbd5e1; border-radius: 6px;
@@ -65,6 +65,22 @@ foreach ($vehicle_types as $vt) {
 		#md_dest_table select.md-field-error.select2-hidden-accessible + .select2-container .select2-selection--single {
 			border-color: #dc2626 !important;
 			background-color: #fef2f2 !important;
+		}
+		#md_dest_table tr.ew-dest-master-page-hidden { display: none; }
+		#md_dest_pagination .paginate_button {
+			cursor: pointer;
+			font-family: inherit;
+			line-height: 1;
+		}
+		#md_dest_pagination .paginate_button:disabled {
+			opacity: .45;
+			cursor: default;
+			pointer-events: none;
+		}
+		#md_dest_pagination .paginate_ellipsis {
+			pointer-events: none;
+			border-color: transparent !important;
+			background: transparent !important;
 		}
 	</style>
 </head>
@@ -91,9 +107,9 @@ foreach ($vehicle_types as $vt) {
 
 						<div class="ew-card ew-invoice-details-card">
 							<h2 class="ew-card-section-title">Destinations &amp; charges</h2>
-							<p class="ew-field-hint" style="margin:0 0 10px;">Saved once and kept permanently. Creating Single / Multi Mode / Multi Destination quotations copies these rows — it does not clear this master.</p>
-							<div class="ew-table-wrap">
-								<table class="table table-bordered table-condensed" id="md_dest_table">
+<p class="ew-field-hint" style="margin:0 0 10px;"></p>							
+							<div class="ew-table-wrap ew-dest-master-table-wrap">
+								<table class="table table-bordered table-condensed ew-form-drag-table" id="md_dest_table">
 									<thead>
 										<tr>
 											<th style="min-width:180px;">Origin (City — State)</th>
@@ -104,7 +120,7 @@ foreach ($vehicle_types as $vt) {
 											<th style="min-width:100px;">Weight</th>
 											<th>Freight charges <span class="req">*</span></th>
 											<th>Pickup &amp; Delivery <span class="req">*</span></th>
-											<th class="text-center md-row-actions"> </th>
+											<th class="text-center md-row-actions col-actions" title="Add / remove row"> </th>
 										</tr>
 									</thead>
 									<tbody id="md_dest_tbody">
@@ -113,6 +129,21 @@ foreach ($vehicle_types as $vt) {
 										} ?>
 									</tbody>
 								</table>
+							</div>
+							<div class="ew-table-footer ew-dest-master-table-footer ew-erp-list ew-list-layout-ready" id="md_dest_table_footer">
+								<div class="ew-table-footer-left ew-dt-footer-left">
+									<div class="ew-dt-footer-meta">
+										<div class="dataTables_info ew-dt-info" id="md_dest_pager_info"></div>
+										<div class="dataTables_length ew-dt-length">
+											<label><select id="md_dest_page_size" class="ew-page-size" aria-label="Rows per page">
+												<option value="10">10</option>
+												<option value="25" selected>25</option>
+												<option value="50">50</option>
+											</select></label>
+										</div>
+									</div>
+								</div>
+								<div class="ew-dt-footer-right ew-pagination" id="md_dest_pagination" aria-label="Destination row pages"></div>
 							</div>
 							<div class="ew-form-footer ew-invoice-form-footer ew-dest-master-footer">
 								<button type="button" class="ew-btn-v2 ew-btn-v2-primary btn-save-dest-master" id="btn_save_dest_master">Submit</button>
@@ -137,6 +168,6 @@ window.QUOTATION_VEHICLE_MAP = <?php echo json_encode($vehicle_json); ?>;
 </script>
 <script src="javascripts/ew-remote-source.js?v=20261114search"></script>
 <script src="javascripts/quotation-consignor-multi-dest-form.js?v=20261114persist"></script>
-<script src="javascripts/quotation-destination-master-form.js?v=20261114persist"></script>
+<script src="javascripts/quotation-destination-master-form.js?v=20261130dtpager"></script>
 </body>
 </html>
