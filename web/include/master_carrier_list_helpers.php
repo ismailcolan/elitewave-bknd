@@ -55,7 +55,13 @@ function ew_master_carrier_list_action_html($entity, $row, $in_use)
 	} else {
 		$active = '<a class="table-actions btn-active" style="color:red;" data-status="1" title="Active" id="' . $id . '"><i class="fa fa-times"></i></a>';
 	}
-	$del = '<a title="Delete" href="#myModal" class="table-actions btn-trash" data-toggle="modal" id="' . $id . '"><i class="fa fa-trash-o"></i></a>';
+	$del = '';
+	if (!function_exists('ew_rbac_can_delete') || ew_rbac_can_delete()) {
+		$del = '<a title="Delete" href="#myModal" class="table-actions btn-trash" data-toggle="modal" id="' . $id . '"><i class="fa fa-trash-o"></i></a>';
+	}
+	if (function_exists('ew_rbac_can_edit') && !ew_rbac_can_edit()) {
+		$active = '';
+	}
 	return '<div class="action-buttons">' . $edit . $active . $del . '</div>';
 }
 

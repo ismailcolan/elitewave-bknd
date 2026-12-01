@@ -30,6 +30,28 @@ if ($is_edit) {
 	}
 	$users_row = mysqli_fetch_array($user_result);
 }
+
+$ew_prefill_client_id = isset($_GET['client_id']) ? (int) $_GET['client_id'] : 0;
+$ew_existing_cl_for_client = 0;
+if (!$is_edit && $ew_prefill_client_id > 0) {
+	$users_row['company_type'] = 'OTHERS';
+	$users_row['company_name'] = $ew_prefill_client_id;
+	$users_row['role'] = 'CL';
+	$client_prefill = mysqli_query($conn, "SELECT client_company_name, email, contact_person FROM client WHERE client_id='" . $ew_prefill_client_id . "' AND status=0 LIMIT 1");
+	if ($client_prefill && mysqli_num_rows($client_prefill) === 1) {
+		$cp = mysqli_fetch_assoc($client_prefill);
+		if (!empty($cp['contact_person'])) {
+			$users_row['user_name'] = $cp['contact_person'];
+		}
+		if (!empty($cp['email'])) {
+			$users_row['email'] = $cp['email'];
+		}
+	}
+	$cl_check = mysqli_query($conn, "SELECT user_id FROM users WHERE role='CL' AND company_name='" . $ew_prefill_client_id . "' AND status=0 LIMIT 1");
+	if ($cl_check && mysqli_num_rows($cl_check) > 0) {
+		$ew_existing_cl_for_client = (int) mysqli_fetch_assoc($cl_check)['user_id'];
+	}
+}
 ?>
 <!DOCTYPE html>
 <html>
@@ -122,6 +144,16 @@ if ($is_edit) {
 					</div>
 					<div class="ew-card">
 						<h2 class="ew-card-section-title">User Details</h2>
+						<?php if ($ew_existing_cl_for_client > 0) { ?>
+						<div class="alert alert-warning" style="margin:0 0 16px;">
+							A customer login already exists for this client.
+							<a href="users.php?key=<?php echo md5($ew_existing_cl_for_client); ?>">Edit existing user</a>
+						</div>
+						<?php } elseif ($ew_prefill_client_id > 0 && !$is_edit) { ?>
+						<div class="alert alert-info" style="margin:0 0 16px;">
+							Enable customer login: linked to client #<?php echo (int) $ew_prefill_client_id; ?> (<code>users.company_name</code> = <code>client.client_id</code>).
+						</div>
+						<?php } ?>
 						<div class="ew-form-body">
 							<form id="users_form">
 								<input type="hidden" id="form_name" name="form_name" value="add_user">
@@ -196,10 +228,12 @@ if ($is_edit) {
 										<select class="form-control" name="role" id="role">
 											<option value="">Select Role</option>
 											<?php if ($users_row['company_type'] == 'OTHERS') { ?>
-												<option value="CL" selected>Client</option>
+												<option value="CL" selected>Customer</option>
 											<?php } else { ?>
+												<option value="SA" <?php if ($users_row['role'] == 'SA') echo 'selected'; ?>>Super Admin</option>
 												<option value="AD" <?php if ($users_row['role'] == 'AD') echo 'selected'; ?>>Admin</option>
-												<option value="USER" <?php if ($users_row['role'] == 'USER') echo 'selected'; ?>>User</option>
+												<option value="EX" <?php if ($users_row['role'] == 'EX') echo 'selected'; ?>>Executive</option>
+												<option value="USER" <?php if ($users_row['role'] == 'USER') echo 'selected'; ?>>Executive (legacy USER)</option>
 												<option value="DR" <?php if ($users_row['role'] == 'DR') echo 'selected'; ?>>Driver</option>
 											<?php } ?>
 										</select>
@@ -303,7 +337,7 @@ if ($is_edit) {
         	$('#user_email').prop('readonly', false);
 			$("#company_name").val('0');
             $("#com_div").removeClass('visible');
-			$("#role").html('<option value="">Select Role</option><option value="AD">Admin</option><option value="USER">User</option><option value="DR">Driver</option>');
+			$("#role").html('<option value="">Select Role</option><option value="SA">Super Admin</option><option value="AD">Admin</option><option value="EX">Executive</option><option value="USER">Executive (legacy USER)</option><option value="DR">Driver</option>');
 			$('#assigned_vehicle_div').removeClass('visible');
 			$('#assigned_vehicle').val('').prop('required', false);
 			$.ajax({
@@ -330,7 +364,7 @@ console.log(result.length);
         	$('#user_email').prop('readonly', true);
             $("#com_div").addClass('visible');
 			$("#branch").val('').trigger('change');
-			$("#role").html('<option value="CL">Client</option>');
+			$("#role").html('<option value="CL">Customer</option>');
 			$('#assigned_vehicle_div').removeClass('visible');
 			$('#assigned_vehicle').val('').prop('required', false);
         }
@@ -404,7 +438,7 @@ console.log(result.length);
                 	$(".form-data-saving").show();
 					$(this).attr("disabled",true);
 					$.ajax({
-						url:"https://elitewave360.in/php/web/save_details.php",
+						url:"<?php echo site_path; ?>save_details.php",
 						type:"post",
 						data:data,
 						success:function(result){
@@ -463,7 +497,7 @@ console.log(result.length);
 			});
 			$(document).on('click', '.btn-confirm-delete', function(ev){
 				$(".form-data-saving").show();
-				$.post('https://elitewave360.in/php/save_details.php', { form_name: "del_branch", tbl_id: $(this).attr("id") }, function(data,status){	
+				$.post('<?php echo site_path; ?>save_details.php', { form_name: "del_branch", tbl_id: $(this).attr("id") }, function(data,status){	
 				console.log(data);
 					if(data == 1){
 						$(".form-data-saving").hide();
@@ -504,7 +538,7 @@ console.log(result.length);
 					status1='1';
 					msg = "In-Activated";
 				}
-				$.post('https://elitewave360.in/php/save_details.php', { form_name: "inacv_client_branch", tbl_id: $(this).attr("id"),status:status1}, function(data,status){
+				$.post('<?php echo site_path; ?>save_details.php', { form_name: "inacv_client_branch", tbl_id: $(this).attr("id"),status:status1}, function(data,status){
 					console.log(data);
 					if(data == 1){
 						$(".form-data-saving").hide();

@@ -4,6 +4,7 @@ require_once ('include/function.php');
 require_once ('include/billing_functions.php');
 require_once ('include/transaction_list_query.php');
 $logged_id = $_SESSION['user_id'];
+$ew_txn_list_is_customer = function_exists('ew_is_customer_login_role') && ew_is_customer_login_role();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -625,11 +626,13 @@ $logged_id = $_SESSION['user_id'];
                     <div class="ew-page-v2 ew-page-v2--wide-table txn-page-wrap">
                         <div class="ew-page-head">
                             <div class="ew-page-head-left">
-                                <h1 class="ew-page-title">Transactions</h1>
+                                <h1 class="ew-page-title"><?php echo $ew_txn_list_is_customer ? 'My Bookings' : 'Transactions'; ?></h1>
                             </div>
+                            <?php if (!$ew_txn_list_is_customer && (!function_exists('ew_rbac_show') || ew_rbac_show('transactions.php'))) { ?>
                             <div class="ew-toolbar-right">
                                 <a href="transactions.php" class="ew-btn-v2 ew-btn-v2-primary">Add Transaction <i class="fa fa-plus"></i></a>
                             </div>
+                            <?php } ?>
                         </div>
                         <div class="ew-card ew-erp-list txn-table-card">
                         <div class="ew-card-toolbar txn-toolbar">
@@ -748,32 +751,17 @@ $logged_id = $_SESSION['user_id'];
                                         $trans_image_name = 'transaction_images_' . $m1 . '_' . $dt[2];
                                         $trans_invoice_name = 'transaction_invoice_' . $m1 . '_' . $dt[2];
                                     }
-                                    if ($_SESSION['role'] == 'AD') {
-                                        $query = '
+                                    $ew_client_scope = function_exists('ew_client_booking_scope_sql') ? ew_client_booking_scope_sql($conn, 't') : '';
+                                    $query = '
 SELECT t.*, l.tracking_code
 FROM transaction_' . $m1 . '_' . $dt[2] . " t
 LEFT JOIN transaction_log l
 ON t.transaction_id = l.transaction_id
 WHERE t.grn_date LIKE '%$my'
 AND TRIM(COALESCE(t.grn_no, '')) != ''
+$ew_client_scope
 ORDER BY t.grn_date DESC, t.grn_no DESC
 ";
-                                    } else {
-                                        $query = '
-SELECT t.*, l.tracking_code
-FROM transaction_' . $m1 . '_' . $dt[2] . " t
-LEFT JOIN transaction_log l
-ON t.transaction_id = l.transaction_id
-WHERE
-(
-    t.consigner='" . $_SESSION['company_id'] . "'
-    OR t.consignee='" . $_SESSION['company_id'] . "'
-)
-AND t.grn_date LIKE '%$my'
-AND TRIM(COALESCE(t.grn_no, '')) != ''
-ORDER BY t.grn_date DESC, t.grn_no DESC
-";
-                                    }
                                     $result = mysqli_query($conn, $query);
                                     $i = 1;
                                     while ($row = mysqli_fetch_array($result)) {

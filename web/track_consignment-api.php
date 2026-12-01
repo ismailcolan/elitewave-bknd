@@ -44,7 +44,11 @@ if ($tracking_code !== '' && $grn_no === '') {
 }
 
 if ($grn_no !== '' && $tracking_code !== '') {
-    $data = get_tracking_data($conn, $grn_no, $tracking_code);
+    if (function_exists('ew_client_user_owns_grn') && !ew_client_user_owns_grn($conn, $grn_no)) {
+        $data = null;
+    } else {
+        $data = get_tracking_data($conn, $grn_no, $tracking_code);
+    }
 
     if ($data) {
         $response['status'] = 'success';

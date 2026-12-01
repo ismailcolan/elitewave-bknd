@@ -297,14 +297,18 @@ $list_rows = expense_general_fetch_list($conn, 'gcn');
 																data-no="<?php echo htmlspecialchars($row['expense_no'], ENT_QUOTES, 'UTF-8'); ?>">
 																<i class="fa fa-eye"></i>
 															</button>
+															<?php if (!function_exists('ew_rbac_can_edit') || ew_rbac_can_edit('expense_gcn_list.php')) { ?>
 															<a class="act-link act-edit" href="<?php echo htmlspecialchars($edit_url, ENT_QUOTES, 'UTF-8'); ?>" title="Edit">
 																<i class="fa fa-pencil"></i>
 															</a>
+															<?php } ?>
+															<?php if (!function_exists('ew_rbac_can_delete') || ew_rbac_can_delete('expense_gcn_list.php')) { ?>
 															<button type="button" class="act-link act-delete btn-delete-gcn-voucher" title="Delete"
 																data-id="<?php echo $voucher_id; ?>"
 																data-no="<?php echo htmlspecialchars($row['expense_no'], ENT_QUOTES, 'UTF-8'); ?>">
 																<i class="fa fa-trash-o"></i>
 															</button>
+															<?php } ?>
 														</span>
 													</td>
 												</tr>

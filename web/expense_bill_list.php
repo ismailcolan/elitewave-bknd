@@ -106,7 +106,9 @@ $list_rows = expense_bill_fetch_list($conn);
 								<h2>Bill Registration List</h2>
 								<div class="ew-toolbar-right">
 									<div class="ew-list-toolbar__tools"></div>
-									<a href="expense_bill.php?create=1" class="ew-btn-v2 ew-btn-v2-primary">Create <i class="fa fa-plus"></i></a>
+									<?php if (!function_exists('ew_rbac_can_create') || ew_rbac_can_create('expense_bill_list.php')) { ?>
+									<a href="expense_bill.php?create=1" class="ew-btn-v2 ew-btn-v2-primary ew-rbac-create">Create <i class="fa fa-plus"></i></a>
+									<?php } ?>
 								</div>
 							</div>
 							<div class="ew-table-wrap widget-content padded clearfix new_dept">
@@ -114,7 +116,9 @@ $list_rows = expense_bill_fetch_list($conn);
 								<div class="ebill-empty" style="padding:24px;text-align:center;color:#64748b;">
 									No bills registered yet.
 									<br><br>
-									<a href="expense_bill.php?create=1" class="ew-btn-v2 ew-btn-v2-primary"><i class="fa fa-plus"></i> Add Bill Registration</a>
+									<?php if (!function_exists('ew_rbac_can_create') || ew_rbac_can_create('expense_bill_list.php')) { ?>
+									<a href="expense_bill.php?create=1" class="ew-btn-v2 ew-btn-v2-primary ew-rbac-create"><i class="fa fa-plus"></i> Add Bill Registration</a>
+									<?php } ?>
 								</div>
 							<?php } else { ?>
 									<table class="table table-bordered table-striped ebill_list_tab" id="dataTable1">
@@ -158,12 +162,16 @@ $list_rows = expense_bill_fetch_list($conn);
 																data-no="<?php echo htmlspecialchars($row['bill_entry_no'], ENT_QUOTES, 'UTF-8'); ?>">
 																<i class="fa fa-eye"></i>
 															</button>
+															<?php if (!function_exists('ew_rbac_can_edit') || ew_rbac_can_edit('expense_bill_list.php')) { ?>
 															<a class="act-link act-edit" href="<?php echo htmlspecialchars($edit_url, ENT_QUOTES, 'UTF-8'); ?>" title="Edit"><i class="fa fa-pencil"></i></a>
+															<?php } ?>
+															<?php if (!function_exists('ew_rbac_can_delete') || ew_rbac_can_delete('expense_bill_list.php')) { ?>
 															<button type="button" class="act-link act-delete btn-delete-bill" title="Delete"
 																data-id="<?php echo $bill_id; ?>"
 																data-no="<?php echo htmlspecialchars($row['bill_entry_no'], ENT_QUOTES, 'UTF-8'); ?>">
 																<i class="fa fa-trash-o"></i>
 															</button>
+															<?php } ?>
 														</span>
 													</td>
 												</tr>

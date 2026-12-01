@@ -366,7 +366,13 @@ font-size:20px; flex-shrink:0;
     <?php require_once ('include/menu.php'); ?>
 </div>
 
-<?php if ($_SESSION['role'] == 'AD' || $_SESSION['role'] == 'USER'): ?>
+<?php
+$ew_dash_staff = (
+	(function_exists('rbac_is_admin_equivalent') && rbac_is_admin_equivalent())
+	|| in_array(isset($_SESSION['role']) ? $_SESSION['role'] : '', array('AD', 'SA', 'USER', 'EX'), true)
+);
+?>
+<?php if ($ew_dash_staff): ?>
 
 <div class="container-fluid main-content new_dpt_bottom" id="mainContent">
 <div class="ew-page-v2 ew-page-v2--dashboard">
@@ -928,7 +934,7 @@ $.ajax({
 <?php require_once ('include/footer.php'); ?>
 </div><!-- /modal-shiftfix -->
 
-<script src="https://code.highcharts.com/highcharts.js"></script>
+<?php /* Highcharts already loaded once via include/css_js.php — do not load CDN again (error #16). */ ?>
 <script src="javascripts/cargo-ops-dashboard.js?v=20261106kmleft"></script>
 <script>
 // ── Sync main-content margin with sidebar ────────────────────────────────────
@@ -965,6 +971,7 @@ if (window.CargoOps && document.getElementById('cargoOpsRoot')) {
     CargoOps.init();
 }
 if(!document.getElementById('chartContainer')) return; /* driver / ops dashboard has no Highcharts volume chart */
+if (typeof Highcharts === 'undefined') return;
 var dp1 = <?php echo json_encode($dataPoints1, JSON_NUMERIC_CHECK); ?>;
 var dp2 = <?php echo json_encode($dataPoints2, JSON_NUMERIC_CHECK); ?>;
 var cats = dp1.map(function(p){ return p.label; });

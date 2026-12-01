@@ -13,6 +13,9 @@ if (file_exists(__DIR__ . '/../Twillio/constant.php')) {
     require_once __DIR__ . '/../Twillio/constant.php';
 }
 $form_name = isset($_POST['form_name']) ? $_POST['form_name'] : '';
+if ($form_name !== '' && function_exists('rbac_guard_form_action') && !rbac_guard_form_action($conn, $form_name)) {
+	rbac_deny_form_response();
+}
 $created_at = $updated_at = date('d-m-Y');
 $updated_by = $created_by = isset($_SESSION['user_id']) ? $_SESSION['user_id'] : 0;
 date_default_timezone_set('Asia/Kolkata');
@@ -74,11 +77,11 @@ function ew_send_booking_json_success($payload)
 //     }
 
 //     $query = "select * from users where email='$username' and password='$password' and status=0";
-//     $result = mysqli_query($conn, $query) or die(mysqli_error());
+//     $result = mysqli_query($conn, $query) or die(mysqli_error($conn));
 
 //     if (mysqli_num_rows($result) == 1) {
 //         $row = mysqli_fetch_array($result);
-//         $result = mysqli_query($conn, $query) or die(mysqli_error());
+//         $result = mysqli_query($conn, $query) or die(mysqli_error($conn));
 //         $_SESSION['LAST_ACTIVITY'] = time();
 //         $_SESSION['role'] = $row['role'];
 //         $_SESSION['user_id'] = $row['user_id'];
@@ -96,8 +99,8 @@ function ew_send_booking_json_success($payload)
 // }
 
 if ($form_name == 'login') {
-    $username = $_POST['email'];
-    $password = $_POST['password'];
+    $username = isset($_POST['email']) ? $_POST['email'] : '';
+    $password = isset($_POST['password']) ? $_POST['password'] : '';
 
     if (isset($_POST['remember']))
         $remember = 1;
@@ -119,7 +122,7 @@ if ($form_name == 'login') {
 
     // Look up by email only — verify password separately with password_verify()
     $query = "select * from users where email='$username' and status=0";
-    $result = mysqli_query($conn, $query) or die(mysqli_error());
+    $result = mysqli_query($conn, $query) or die(mysqli_error($conn));
 
     if (mysqli_num_rows($result) == 1) {
         $row = mysqli_fetch_array($result);
@@ -127,11 +130,8 @@ if ($form_name == 'login') {
         if (password_verify($password, $row['password'])
             || (function_exists('enc_name') && $row['password'] === enc_name($password))
             || $row['password'] === $password) {
-            $_SESSION['LAST_ACTIVITY'] = time();
-            $_SESSION['role'] = $row['role'];
-            $_SESSION['user_id'] = $row['user_id'];
+            ew_user_session_bootstrap_from_row($row, $conn);
             $uid = $row['user_id'];
-            $_SESSION['company_id'] = $row['company_name'];
             if ($remember == 1)
                 setcookie('persistID', $uid, time() + (30 * 24 * 60 * 60), '/');
 

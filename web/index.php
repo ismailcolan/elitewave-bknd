@@ -9,10 +9,7 @@ if (isset($_COOKIE['persistID'])) {
 
 	if (mysqli_num_rows($result) == 1) {
 		$row = mysqli_fetch_array($result);
-		$result = mysqli_query($conn, $query) or die(mysqli_error());
-		$_SESSION['LAST_ACTIVITY'] = time();
-		$_SESSION['role'] = $row['role'];
-		$_SESSION['user_id'] = $row['user_id'];
+		ew_user_session_bootstrap_from_row($row, $conn);
 		echo '<script> location.href="dashboard.php"; </script>';
 	}
 }

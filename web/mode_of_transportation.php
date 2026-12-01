@@ -90,9 +90,11 @@ th.table-title.sorting_disabled {
                             <div class="ew-card-toolbar">
                                 <h2>Mode List</h2>
                                 <div class="ew-toolbar-right">
-                                    <button type="button" class="ew-btn-v2 ew-btn-v2-primary" id="openCreateMode">
+                                    <?php if (!function_exists('ew_rbac_can_create') || ew_rbac_can_create()) { ?>
+                                    <button type="button" class="ew-btn-v2 ew-btn-v2-primary ew-rbac-create" id="openCreateMode">
                                         Create <i class="fa fa-plus"></i>
                                     </button>
+                                    <?php } ?>
                                 </div>
                             </div>
                             <div class="ew-table-wrap widget-content padded clearfix new_dept">
@@ -131,6 +133,7 @@ th.table-title.sorting_disabled {
                                                         'button_class' => 'table-actions btn-edit',
                                                     )); ?>
                                                     <?php
+                                                    if (!function_exists('ew_rbac_can_edit') || ew_rbac_can_edit()) {
                                                     if ($row['status'] == 0) {
                                                         ?>
                                                         <a class="table-actions btn-active" data-status="<?php echo $row['status'] ?>" title="InActive" id="<?php echo $row['mode_id'] ?>"><i class="fa fa-check"></i></a>
@@ -140,8 +143,11 @@ th.table-title.sorting_disabled {
                                                         <a class="table-actions btn-active" style="color:red;" data-status="<?php echo $row['status'] ?>" title="Active" id="<?php echo $row['mode_id'] ?>"><i class="fa fa-times"></i></a>
                                                     <?php
                                                     }
+                                                    }
+                                                    if (!function_exists('ew_rbac_can_delete') || ew_rbac_can_delete()) {
                                                     ?>
                                                     <a title="Delete" href="#myModal" class="table-actions btn-trash" data-toggle="modal" id="<?php echo $row['mode_id'] ?>"><i class="fa fa-trash-o"></i></a>
+                                                    <?php } ?>
 
                                                 </div>
                                             </td>

@@ -35,8 +35,9 @@ function transaction_list_track_action_html($row)
 	if ($grn === '') {
 		return '<a title="Track unavailable" href="javascript:void(0);" class="table-actions disable_action"><i class="fa fa-map-marker"></i></a>';
 	}
+	$trackTitle = (function_exists('ew_is_customer_login_role') && ew_is_customer_login_role()) ? 'Track Shipment' : 'Track Consignment';
 	$href = 'track_consignment.php?grn_no=' . rawurlencode($grn);
-	return '<a title="Track Consignment" href="' . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') . '" class="table-actions btn-track-consignment"><i class="fa fa-map-marker"></i></a>';
+	return '<a title="' . htmlspecialchars($trackTitle, ENT_QUOTES, 'UTF-8') . '" href="' . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') . '" class="table-actions btn-track-consignment"><i class="fa fa-map-marker"></i></a>';
 }
 
 function transaction_list_booking_tables($conn, $year = 0)
@@ -129,12 +130,7 @@ function transaction_list_fetch_rows($conn, $params = array())
 		$tables = $filtered;
 	}
 
-	$role = isset($_SESSION['role']) ? $_SESSION['role'] : '';
-	$company_id = isset($_SESSION['company_id']) ? mysqli_real_escape_string($conn, (string) $_SESSION['company_id']) : '';
-	$client_sql = '';
-	if ($role !== 'AD' && $company_id !== '') {
-		$client_sql = " AND (t.consigner='$company_id' OR t.consignee='$company_id')";
-	}
+	$client_sql = function_exists('ew_client_booking_scope_sql') ? ew_client_booking_scope_sql($conn, 't') : '';
 
 	$all_rows = array();
 	foreach ($tables as $tbl) {

@@ -8,7 +8,10 @@ function trip_summary_require_access()
 		header('Location: index.php');
 		exit;
 	}
-	if (!in_array($_SESSION['role'], array('AD', 'USER'), true)) {
+	$ok = function_exists('rbac_is_staff_dashboard_role')
+		? rbac_is_staff_dashboard_role()
+		: in_array($_SESSION['role'], array('AD', 'USER', 'SA', 'EX'), true);
+	if (!$ok) {
 		header('Location: dashboard.php');
 		exit;
 	}
@@ -21,7 +24,10 @@ function trip_summary_json_require_access()
 		echo json_encode(array('status' => 1, 'message' => 'Session expired.'));
 		exit;
 	}
-	if (!in_array($_SESSION['role'], array('AD', 'USER'), true)) {
+	$ok = function_exists('rbac_is_staff_dashboard_role')
+		? rbac_is_staff_dashboard_role()
+		: in_array($_SESSION['role'], array('AD', 'USER', 'SA', 'EX'), true);
+	if (!$ok) {
 		header('Content-Type: application/json; charset=utf-8');
 		echo json_encode(array('status' => 1, 'message' => 'Access denied.'));
 		exit;

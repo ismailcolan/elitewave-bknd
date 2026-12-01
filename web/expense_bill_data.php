@@ -3,7 +3,7 @@ require_once('include/connect.php');
 require_once('include/function.php');
 require_once('include/expense_bill_helpers.php');
 
-if (!isset($_SESSION['user_id']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'AD') {
+if (!isset($_SESSION['user_id']) || (function_exists('rbac_permission') && !rbac_permission($conn, 'expense_bill_list.php', 'view'))) {
 	header('Content-Type: application/json; charset=utf-8');
 	echo json_encode(array('status' => 1, 'message' => empty($_SESSION['user_id']) ? 'Session expired.' : 'Access denied.'));
 	exit;
@@ -13,6 +13,18 @@ header('Content-Type: application/json; charset=utf-8');
 expense_bill_ensure_schema($conn);
 
 $cmd = isset($_REQUEST['cmd']) ? trim($_REQUEST['cmd']) : '';
+if (function_exists('rbac_permission')) {
+	$need = null;
+	if ($cmd === 'delete' || $cmd === 'delete_attachment') {
+		$need = 'delete';
+	} elseif ($cmd === 'save') {
+		$need = !empty($_REQUEST['bill_id']) ? 'edit' : 'create';
+	}
+	if ($need !== null && !rbac_permission($conn, 'expense_bill_list.php', $need)) {
+		echo json_encode(array('status' => 1, 'message' => 'Access denied.'));
+		exit;
+	}
+}
 
 function expense_bill_json_out($payload)
 {

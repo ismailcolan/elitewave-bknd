@@ -391,6 +391,11 @@ function ew_master_record_in_use($conn, $entity, $id)
  */
 function ew_master_edit_action_html(array $opts)
 {
+	$page = isset($opts['rbac_page']) ? (string) $opts['rbac_page'] : null;
+	if (function_exists('ew_rbac_can_edit') && !ew_rbac_can_edit($page)) {
+		return '';
+	}
+
 	$in_use = !empty($opts['in_use']);
 	$message = isset($opts['message']) ? (string) $opts['message'] : ew_master_used_edit_message();
 	$title_edit = isset($opts['title']) ? (string) $opts['title'] : 'Edit';
