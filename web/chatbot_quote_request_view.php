@@ -128,6 +128,22 @@ $canForward = chatbot_quote_request_can_forward($conn, $row);
 									<dt>Mode</dt>
 									<dd><?php echo chatbot_quote_request_display($row['mode_label'] ?? ''); ?></dd>
 								</div>
+								<?php if (!empty($row['vehicle_type_code']) || !empty($row['vehicle_type_name'])) { ?>
+								<div>
+									<dt>Vehicle type</dt>
+									<dd><?php
+										$vt = trim((string) ($row['vehicle_type_name'] ?? ''));
+										$vc = trim((string) ($row['vehicle_type_code'] ?? ''));
+										echo chatbot_quote_request_display($vt !== '' ? ($vt . ($vc !== '' ? ' (' . $vc . ')' : '')) : $vc);
+									?></dd>
+								</div>
+								<?php } ?>
+								<?php if (!empty($row['origin_pin']) || !empty($row['destination_pin'])) { ?>
+								<div>
+									<dt>PIN codes</dt>
+									<dd><?php echo chatbot_quote_request_display(trim(($row['origin_pin'] ?? '') . ' → ' . ($row['destination_pin'] ?? ''))); ?></dd>
+								</div>
+								<?php } ?>
 								<div>
 									<dt>Weight (kg)</dt>
 									<dd><?php echo htmlspecialchars(number_format((float) ($row['weight'] ?? 0), 3, '.', '')); ?></dd>

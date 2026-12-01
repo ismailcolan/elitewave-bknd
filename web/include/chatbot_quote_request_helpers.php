@@ -279,6 +279,35 @@ function chatbot_quote_request_save($conn, array $data)
     if ($gst !== '' && !chatbot_quote_request_valid_gst($gst)) {
         return array('ok' => false, 'message' => 'Enter a valid GST number.');
     }
+    $originPin = preg_replace('/\D+/', '', (string) ($data['origin_pin'] ?? ''));
+    $destPin = preg_replace('/\D+/', '', (string) ($data['destination_pin'] ?? ''));
+    if (strlen($originPin) === 6) {
+        $originPin = substr($originPin, 0, 6);
+    } else {
+        $originPin = '';
+    }
+    if (strlen($destPin) === 6) {
+        $destPin = substr($destPin, 0, 6);
+    } else {
+        $destPin = '';
+    }
+    $vehicleTypeCode = strtoupper(trim((string) ($data['vehicle_type_code'] ?? '')));
+    $vehicleTypeName = trim((string) ($data['vehicle_type_name'] ?? ''));
+    $pkgL = isset($data['package_length']) && is_numeric($data['package_length']) ? (float) $data['package_length'] : null;
+    $pkgW = isset($data['package_width']) && is_numeric($data['package_width']) ? (float) $data['package_width'] : null;
+    $pkgH = isset($data['package_height']) && is_numeric($data['package_height']) ? (float) $data['package_height'] : null;
+    $pkgUom = strtoupper(trim((string) ($data['package_dim_uom'] ?? 'FT')));
+    if ($pkgUom === '') {
+        $pkgUom = 'FT';
+    }
+
+    if ($originText === '' && $originPin !== '') {
+        $originText = 'PIN ' . $originPin;
+    }
+    if ($destText === '' && $destPin !== '') {
+        $destText = 'PIN ' . $destPin;
+    }
+
     if ($originText === '' || $destText === '') {
         return array('ok' => false, 'message' => 'Origin and destination are required.');
     }
@@ -304,13 +333,21 @@ function chatbot_quote_request_save($conn, array $data)
         }
     }
 
+    if (file_exists(__DIR__ . '/public_vehicle_catalog_helpers.php')) {
+        require_once __DIR__ . '/public_vehicle_catalog_helpers.php';
+        ew_public_vehicle_catalog_ensure_quote_columns($conn);
+    }
+
     $requestNo = chatbot_quote_request_allocate_no($conn);
     $now = date('Y-m-d H:i:s');
     $locationsJson = mysqli_real_escape_string($conn, json_encode($locations));
     $sql = "INSERT INTO chatbot_quote_request (
             request_no, client_token, email, contact_mobile, gst_no, company_name,
             origin_city_id, origin_text, destination_city_id, destination_text,
-            transhipment_type, locations_json, mode_id, mode_label, weight,
+            origin_pin, destination_pin,
+            transhipment_type, locations_json, mode_id, mode_label,
+            vehicle_type_code, vehicle_type_name,
+            weight, package_length, package_width, package_height, package_dim_uom,
             status, created_at
         ) VALUES (
             '" . mysqli_real_escape_string($conn, $requestNo) . "',
@@ -323,11 +360,19 @@ function chatbot_quote_request_save($conn, array $data)
             '" . mysqli_real_escape_string($conn, $originText) . "',
             '$destId',
             '" . mysqli_real_escape_string($conn, $destText) . "',
+            '" . mysqli_real_escape_string($conn, $originPin) . "',
+            '" . mysqli_real_escape_string($conn, $destPin) . "',
             '" . mysqli_real_escape_string($conn, $type) . "',
             '$locationsJson',
             '$modeId',
             '" . mysqli_real_escape_string($conn, $modeLabel) . "',
+            '" . mysqli_real_escape_string($conn, $vehicleTypeCode) . "',
+            '" . mysqli_real_escape_string($conn, $vehicleTypeName) . "',
             '$weight',
+            " . ($pkgL !== null ? "'" . mysqli_real_escape_string($conn, (string) $pkgL) . "'" : 'NULL') . ",
+            " . ($pkgW !== null ? "'" . mysqli_real_escape_string($conn, (string) $pkgW) . "'" : 'NULL') . ",
+            " . ($pkgH !== null ? "'" . mysqli_real_escape_string($conn, (string) $pkgH) . "'" : 'NULL') . ",
+            '" . mysqli_real_escape_string($conn, $pkgUom) . "',
             'pending',
             '$now'
         )";
