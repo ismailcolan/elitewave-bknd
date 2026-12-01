@@ -335,7 +335,7 @@ body.page-header-fixed {
     $user_inq = 'select * from user_inquiry_list where status=0';
     $res_inq = mysqli_query($conn, $user_inq);
     $inq_count = mysqli_num_rows($res_inq);
-    if ($_SESSION['role'] == 'AD'):
+    if ((function_exists('rbac_is_admin_equivalent') && rbac_is_admin_equivalent()) || $_SESSION['role'] == 'AD'):
       ?>
       <div class="dropdowns notifications hidden-xs notif-bell" data-toggle="dropdown">
         <i class="fa fa-bell" aria-hidden="true"></i>
@@ -382,14 +382,17 @@ body.page-header-fixed {
         <span class="user-name"><?php echo $username; ?></span>
         <span class="user-role">
           <?php
-          if ($_SESSION['role'] == 'AD')
+          if (function_exists('rbac_role_display_label')) {
+            echo htmlspecialchars(rbac_role_display_label(isset($_SESSION['role']) ? $_SESSION['role'] : ''));
+          } elseif ($_SESSION['role'] == 'AD') {
             echo 'Administrator';
-          elseif ($_SESSION['role'] == 'DR')
+          } elseif ($_SESSION['role'] == 'DR') {
             echo 'Driver';
-          elseif ($_SESSION['role'] == 'CL')
-            echo 'Client';
-          else
+          } elseif ($_SESSION['role'] == 'CL') {
+            echo 'Customer';
+          } else {
             echo 'User';
+          }
           ?>
         </span>
       </div>

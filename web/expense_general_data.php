@@ -4,7 +4,7 @@ require_once('include/function.php');
 require_once('include/expense_general_helpers.php');
 require_once('include/expense_type_helpers.php');
 
-if (!isset($_SESSION['user_id']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'AD') {
+if (!isset($_SESSION['user_id']) || (function_exists('rbac_permission') && !rbac_permission($conn, 'expense_general_list.php', 'view'))) {
 	header('Content-Type: application/json; charset=utf-8');
 	echo json_encode(array('status' => 1, 'message' => empty($_SESSION['user_id']) ? 'Session expired.' : 'Access denied.'));
 	exit;
@@ -14,11 +14,30 @@ header('Content-Type: application/json; charset=utf-8');
 expense_general_ensure_schema($conn);
 
 $cmd = isset($_REQUEST['cmd']) ? trim($_REQUEST['cmd']) : '';
+if (function_exists('rbac_permission')) {
+	$need = null;
+	if ($cmd === 'delete') {
+		$need = 'delete';
+	} elseif ($cmd === 'save' || $cmd === 'add_expense_type') {
+		$need = (!empty($_REQUEST['expense_id']) || !empty($_REQUEST['id'])) ? 'edit' : 'create';
+	}
+	if ($need !== null && !rbac_permission($conn, 'expense_general_list.php', $need)) {
+		echo json_encode(array('status' => 1, 'message' => 'Access denied.'));
+		exit;
+	}
+}
 
 function expense_general_json_out($payload)
 {
 	echo json_encode($payload, JSON_UNESCAPED_UNICODE);
 	exit;
+}
+
+if ($cmd === 'fetch_gcns') {
+	expense_general_json_out(array(
+		'status' => 0,
+		'gcns' => expense_general_gcn_options($conn),
+	));
 }
 
 if ($cmd === 'fetch') {
@@ -129,12 +148,10 @@ if ($cmd === 'save') {
 		'general_expense_id' => (int) ($_REQUEST['general_expense_id'] ?? 0),
 		'expense_date' => $_REQUEST['expense_date'] ?? '',
 		'vendor_id' => $_REQUEST['vendor_id'] ?? 0,
-		'category_id' => $_REQUEST['category_id'] ?? 0,
-		'expense_amount' => $_REQUEST['expense_amount'] ?? 0,
+		'voucher_type' => $_REQUEST['voucher_type'] ?? 'general',
 		'gst_percent' => $_REQUEST['gst_percent'] ?? 0,
-		'gst_amount' => $_REQUEST['gst_amount'] ?? 0,
-		'tds_amount' => $_REQUEST['tds_amount'] ?? 0,
-		'other_deduction' => $_REQUEST['other_deduction'] ?? 0,
+		'tds_percent' => $_REQUEST['tds_percent'] ?? 0,
+		'lines_json' => $_REQUEST['lines_json'] ?? '[]',
 		'description' => $_REQUEST['description'] ?? '',
 		'payment_mode' => $_REQUEST['payment_mode'] ?? '',
 		'company_bank_id' => $_REQUEST['company_bank_id'] ?? 0,

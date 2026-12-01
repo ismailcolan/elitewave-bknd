@@ -704,7 +704,8 @@ if ($cmd == 'get_pickup_report_details') {
 		$year_conditions = array();
 		$year_conditions[] = "(grn_date LIKE '%-$y_esc' OR grn_date LIKE '$y_esc-%' OR (STR_TO_DATE(grn_date, '%d-%m-%Y') IS NOT NULL AND YEAR(STR_TO_DATE(grn_date, '%d-%m-%Y')) = $y_int))";
 		if ($is_client) {
-			$year_conditions[] = "consigner='" . mysqli_real_escape_string($conn, $company_id) . "'";
+			$cid = mysqli_real_escape_string($conn, ew_client_session_client_id());
+			$year_conditions[] = "(consigner='$cid' OR consignee='$cid')";
 		}
 		if ($client_wise_report != '') {
 			$year_conditions[] = "consigner='" . mysqli_real_escape_string($conn, $client_wise_report) . "'";
@@ -742,7 +743,8 @@ if ($cmd == 'get_pickup_report_details') {
 		}
 		$query = implode(' UNION ALL ', $union_parts);
 	} elseif ($is_client) {
-		$query = 'select * from transaction_' . (int) $m1 . '_' . (int) $y . " where consigner='" . mysqli_real_escape_string($conn, $company_id) . "' $add_q";
+		$cid = mysqli_real_escape_string($conn, ew_client_session_client_id());
+		$query = 'select * from transaction_' . (int) $m1 . '_' . (int) $y . " where (consigner='$cid' OR consignee='$cid') $add_q";
 	} else {
 		$query = 'select * from transaction_' . (int) $m1 . '_' . (int) $y . ' where ' . $add_q;
 	}

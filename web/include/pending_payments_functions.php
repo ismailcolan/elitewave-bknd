@@ -190,6 +190,7 @@ function pending_payments_fetch_rows($conn, $filters)
                 's_no' => $sno,
                 'invoice_no' => $snap['invoice_no'],
                 'invoice_date' => $snap['invoice_date'],
+                'customer_id' => (int) ($r['customer_id'] ?? 0),
                 'customer' => $customer,
                 'invoice_value' => pending_payments_format_money($inv_val),
                 'payment_received' => pending_payments_format_money($paid),

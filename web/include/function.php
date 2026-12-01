@@ -114,15 +114,19 @@ function transaction_status_badge($booking, $status, $opts = array())
 function transaction_list_client_cell($conn, $client_id, $branch_id = 0)
 {
 	$name = get_client_name($conn, $client_id);
-	$html = '<span class="txn-party-name">' . htmlspecialchars($name) . '</span>';
-	if (check_invoice_restricted($conn, $client_id) == 1) {
-		$html .= " <i class='fa fa-ban txn-party-icon txn-icon-restricted' title='Restricted client'></i>";
-	}
-	if (checkPartyWiseFrequency($conn, $client_id) == 0) {
-		$html .= " <i class='fa fa-clock-o txn-party-icon txn-icon-frequency' title='Invoice frequency client'></i>";
-	}
-	if (checkClientCharges($conn, $client_id) > 0) {
-		$html .= " <i class='fa fa-inr txn-party-icon txn-icon-charges' title='Client charges apply'></i>";
+	$html = '<span class="txn-party-name">' . htmlspecialchars((string) $name) . '</span>';
+	try {
+		if (check_invoice_restricted($conn, $client_id) == 1) {
+			$html .= " <i class='fa fa-ban txn-party-icon txn-icon-restricted' title='Restricted client'></i>";
+		}
+		if (checkPartyWiseFrequency($conn, $client_id) == 0) {
+			$html .= " <i class='fa fa-clock-o txn-party-icon txn-icon-frequency' title='Invoice frequency client'></i>";
+		}
+		if (checkClientCharges($conn, $client_id) > 0) {
+			$html .= " <i class='fa fa-inr txn-party-icon txn-icon-charges' title='Client charges apply'></i>";
+		}
+	} catch (Throwable $e) {
+		// Keep party name visible even if optional icon checks fail (PHP 8+).
 	}
 	return $html;
 }
@@ -939,7 +943,9 @@ function booking_client_name_options($conn)
 			continue;
 		}
 		if (function_exists('mb_check_encoding') && !mb_check_encoding($name, 'UTF-8')) {
-			$name = utf8_encode($name);
+			$name = function_exists('mb_convert_encoding')
+				? mb_convert_encoding($name, 'UTF-8', 'ISO-8859-1')
+				: $name;
 		}
 		$rows[] = array(
 			'id' => (int) $row['client_id'],
@@ -1321,9 +1327,9 @@ function get_client_info($conn, $id)
 
 function check_invoice_restricted($conn, $id)
 {
-	$sql = mysqli_query($conn, "select *from client where client_id = '$id' and invoice_status = '1'");
-	$count = mysqli_num_rows($sql);
-	return $count;
+	$id = (int) $id;
+	$sql = mysqli_query($conn, "SELECT client_id FROM client WHERE client_id = '$id' AND invoice_status = '1' LIMIT 1");
+	return ($sql && mysqli_num_rows($sql) > 0) ? 1 : 0;
 }
 
 function SetOutStandingInfo($conn, $client_id, $amount)
@@ -1350,21 +1356,17 @@ function SetOutStandingInfo($conn, $client_id, $amount)
 
 function checkPartyWiseFrequency($conn, $id)
 {
-	$query = "select *from client where client_id = '$id' and invoice_frequency = '0' ";
-	$sql = mysqli_query($conn, $query);
-	$count = mysqli_num_rows($sql);
-	return $count;
-
-	// Count > 0 // Frequncy not Set
-	// Count == 0 // Frequncy is Set
+	// Count > 0 // Frequency not set; Count == 0 // Frequency is set
+	$id = (int) $id;
+	$sql = mysqli_query($conn, "SELECT client_id FROM client WHERE client_id = '$id' AND invoice_frequency = '0' LIMIT 1");
+	return ($sql && mysqli_num_rows($sql) > 0) ? 1 : 0;
 }
 
 function checkClientCharges($conn, $id)
 {
-	$query = "SELECT * FROM `consignor_payment` WHERE consigner_id = '$id'";
-	$sql = mysqli_query($conn, $query);
-	$count = mysqli_num_rows($sql);
-	return $count;
+	$id = (int) $id;
+	$sql = mysqli_query($conn, "SELECT consigner_id FROM `consignor_payment` WHERE consigner_id = '$id' LIMIT 1");
+	return ($sql && mysqli_num_rows($sql) > 0) ? 1 : 0;
 }
 
 function monthToWeeks($y, $m)

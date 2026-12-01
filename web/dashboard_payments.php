@@ -310,7 +310,7 @@ $pay_kpi_cards = array(
 		<div id="dbk_cal_main" class="dbk-cal-pane" data-dbk-cal-host="1"></div>
 	</div>
 
-	<script src="javascripts/highcharts.js"></script>
+	<?php /* highcharts already in css_js.php */ ?>
 	<script src="javascripts/dashboard-charts-common.js?v=20261026"></script>
 	<script src="javascripts/dashboard-date-range.js?v=20261027range8"></script>
 	<script src="javascripts/dashboard-payments.js?v=20261028pay4"></script>

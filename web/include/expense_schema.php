@@ -26,7 +26,19 @@ function expense_drop_legacy_module_tables($conn)
 
 function expense_require_admin()
 {
-    if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'AD') {
+    global $conn;
+    $ok = false;
+    if (function_exists('rbac_permission') && isset($conn)) {
+        $ok = rbac_permission($conn, 'expense_gcn_list.php', 'view')
+            || rbac_permission($conn, 'expense_general_list.php', 'view')
+            || rbac_permission($conn, 'expense_bill_list.php', 'view');
+    } elseif (function_exists('rbac_is_admin_equivalent')) {
+        $ok = rbac_is_admin_equivalent();
+    } else {
+        $role = isset($_SESSION['role']) ? strtoupper((string) $_SESSION['role']) : '';
+        $ok = ($role === 'AD' || $role === 'SA');
+    }
+    if (!$ok) {
         header('Location: dashboard.php');
         exit;
     }

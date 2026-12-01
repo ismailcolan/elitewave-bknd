@@ -38,8 +38,10 @@ $page_module_map = array(
   'expense_group_master.php' => 'setup',
   'expense_gcn.php' => 'expense', 'expense_gcn_list.php' => 'expense',
   'expense_general.php' => 'expense', 'expense_general_list.php' => 'expense',
+  'expense_bill.php' => 'expense', 'expense_bill_list.php' => 'expense',
   'qrcode_master.php' => 'tools', 'bulkmail.php' => 'tools', 'users.php' => 'tools', 'user_list.php' => 'tools',
   'database_backup.php' => 'tools',
+  'role_permissions.php' => 'tools', 'rbac_install.php' => 'tools',
   'pod_list.php' => 'portal', 'pod_master.php' => 'portal', 'edit_pod_list.php' => 'portal',
   'user-draftconsignment.php' => 'portal', 'user-inquiry.php' => 'portal',
   'user-approval.php' => 'portal', 'user-requestpickup-list.php' => 'portal',
@@ -56,8 +58,13 @@ $page_module_map = array(
   'credit_note_list.php' => 'invoice', 'create_credit_note.php' => 'invoice',
   'receipt_list.php' => 'invoice', 'create_receipt.php' => 'invoice',
   'consignment_report.php' => 'mis', 'client_arrival_report.php' => 'mis',
-  'cargo_booking_report.php' => 'mis', 'gst_tax_report.php' => 'mis',
+  'cargo_booking_report.php' => 'mis', 'pending_delivery_report.php' => 'mis',
+  'gst_tax_report.php' => 'mis',
   'invoice_register.php' => 'mis',
+  'proforma_invoice_register.php' => 'mis',
+  'pending_invoice_ageing.php' => 'mis',
+  'receipt_register.php' => 'mis',
+  'pending_receipt_ageing.php' => 'mis',
   'pending_payments.php' => 'invoice',
   'pending_payments_ledger_pdf.php' => 'invoice',
   'client_payment_transactions.php' => 'mis',
@@ -65,8 +72,9 @@ $page_module_map = array(
   'customer_mapping_form.php' => 'party',
 );
 
+// POD upload lives under Bookings in the menu for all roles that can see it.
 if ($current_page === 'pod_master.php') {
-  $active_module = ($_SESSION['role'] == 'DR') ? 'consignment' : 'portal';
+  $active_module = 'consignment';
 } elseif (isset($page_module_map[$current_page])) {
   $active_module = $page_module_map[$current_page];
 } else {
@@ -91,6 +99,18 @@ function ew_menu_active_scope($page, $scope, $current_page) {
 
 function ew_module_active($module, $active_module) {
   return ($module === $active_module) ? ' active' : '';
+}
+
+// Menu visibility is 100% RBAC matrix — no legacy role ifs / SA→AD alias.
+if (function_exists('rbac_ensure_session')) {
+  rbac_ensure_session($conn);
+}
+$ew_rbac_can_manage = function_exists('rbac_can_manage_matrix') && rbac_can_manage_matrix($conn);
+if (!function_exists('ew_rbac_show')) {
+  function ew_rbac_show($page) { return true; }
+}
+if (!function_exists('ew_rbac_mod')) {
+  function ew_rbac_mod($module) { return true; }
 }
 
 function ew_rail_icon($name) {
@@ -616,52 +636,62 @@ function ew_panel_head($title) {
 <div class="dual-sidebar" id="sidebar">
   <nav class="icon-rail" id="iconRail">
 
+    <?php if (ew_rbac_mod('dashboard')): ?>
     <a class="rail-item<?php echo ew_module_active('dashboard', $active_module); ?>" href="dashboard.php" data-module="dashboard" data-tooltip="Dashboard" title="Dashboard">
       <?php echo ew_rail_icon('dashboard'); ?>
       <span class="rail-label">Dashboard</span>
     </a>
-    <?php if ($_SESSION['role'] == 'AD' || $_SESSION['role'] == 'USER'): ?>
+    <?php endif; ?>
+    <?php if (ew_rbac_mod('marketing')): ?>
     <button type="button" class="rail-item<?php echo ew_module_active('marketing', $active_module); ?>" data-module="marketing" data-tooltip="Marketing" title="Marketing">
       <?php echo ew_rail_icon('marketing'); ?>
       <span class="rail-label">Marketing</span>
     </button>
     <?php endif; ?>
+    <?php if (ew_rbac_mod('consignment')): ?>
     <button type="button" class="rail-item<?php echo ew_module_active('consignment', $active_module); ?>" data-module="consignment" data-tooltip="Consignment" title="Consignment">
       <?php echo ew_rail_icon('bookings'); ?>
       <span class="rail-label">Bookings</span>
     </button>
-    <?php if ($_SESSION['role'] == 'AD'): ?>
+    <?php endif; ?>
+    <?php if (ew_rbac_mod('expense')): ?>
     <button type="button" class="rail-item<?php echo ew_module_active('expense', $active_module); ?>" data-module="expense" data-tooltip="Expense" title="Expense">
       <?php echo ew_rail_icon('expense'); ?>
       <span class="rail-label">Expense</span>
     </button>
     <?php endif; ?>
-    <?php if ($_SESSION['role'] != 'DR'): ?>
-    <button type="button" class="rail-item<?php echo ew_module_active('mis', $active_module); ?>" data-module="mis" data-tooltip="MIS Report" title="MIS Report">
+    <?php if (ew_rbac_mod('mis')): ?>
+    <button type="button" class="rail-item<?php echo ew_module_active('mis', $active_module); ?>" data-module="mis" data-tooltip="MIS" title="MIS">
       <?php echo ew_rail_icon('mis'); ?>
       <span class="rail-label">MIS</span>
     </button>
     <?php endif; ?>
-    <?php if ($_SESSION['role'] == 'AD' || $_SESSION['role'] == 'USER'): ?>
+    <?php if (ew_rbac_mod('invoice')): ?>
     <button type="button" class="rail-item<?php echo ew_module_active('invoice', $active_module); ?>" data-module="invoice" data-tooltip="Invoice" title="Invoice">
       <?php echo ew_rail_icon('invoicing'); ?>
       <span class="rail-label">Invoicing</span>
     </button>
+    <?php endif; ?>
+    <?php if (ew_rbac_mod('party')): ?>
     <button type="button" class="rail-item<?php echo ew_module_active('party', $active_module); ?>" data-module="party" data-tooltip="Customer Masters" title="Customer Masters">
       <?php echo ew_rail_icon('customers'); ?>
       <span class="rail-label">Customers</span>
     </button>
     <?php endif; ?>
-    <?php if ($_SESSION['role'] == 'AD'): ?>
+    <?php if (ew_rbac_mod('portal')): ?>
     <button type="button" class="rail-item<?php echo ew_module_active('portal', $active_module); ?>" data-module="portal" data-tooltip="User Portal" title="User Portal">
       <?php echo ew_rail_icon('portal'); ?>
       <span class="rail-label">Portal</span>
       <?php if ($count_read > 0): ?><span class="rail-badge"><?php echo $count_read; ?></span><?php endif; ?>
     </button>
+    <?php endif; ?>
+    <?php if (ew_rbac_mod('tools')): ?>
     <button type="button" class="rail-item<?php echo ew_module_active('tools', $active_module); ?>" data-module="tools" data-tooltip="Tools &amp; Users" title="Tools &amp; Users">
       <?php echo ew_rail_icon('tools'); ?>
       <span class="rail-label">Tools</span>
     </button>
+    <?php endif; ?>
+    <?php if (ew_rbac_mod('setup')): ?>
     <button type="button" class="rail-item<?php echo ew_module_active('setup', $active_module); ?>" data-module="setup" data-tooltip="General" title="General">
       <?php echo ew_rail_icon('general'); ?>
       <span class="rail-label">General</span>
@@ -671,191 +701,366 @@ function ew_panel_head($title) {
   </nav>
 
   <div class="sub-panel" id="subPanel">
+    <?php if (ew_rbac_mod('dashboard')): ?>
     <div class="panel-module<?php echo ew_module_active('dashboard', $active_module); ?>" data-module="dashboard">
       <?php ew_panel_head('Dashboard'); ?>
       <div class="panel-scroll">
+        <?php if (ew_rbac_show('dashboard.php')): ?>
         <a class="panel-link<?php echo ew_menu_active('dashboard.php', $current_page); ?>" href="dashboard.php">Operations Dashboard</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('dashboard_booking.php')): ?>
         <a class="panel-link<?php echo ew_menu_active('dashboard_booking.php', $current_page); ?>" href="dashboard_booking.php">Consignment Bookings</a>
-        <?php if (EW_INVOICE_DASHBOARD_LIVE): ?>
+        <?php endif; ?>
+        <?php if (EW_INVOICE_DASHBOARD_LIVE && ew_rbac_show('dashboard_invoice.php')): ?>
         <a class="panel-link<?php echo ew_menu_active('dashboard_invoice.php', $current_page); ?>" href="dashboard_invoice.php">Invoice Dashboard</a>
         <?php endif; ?>
-        <?php if (defined('EW_PAYMENTS_DASHBOARD_LIVE') && EW_PAYMENTS_DASHBOARD_LIVE): ?>
+        <?php if (defined('EW_PAYMENTS_DASHBOARD_LIVE') && EW_PAYMENTS_DASHBOARD_LIVE && ew_rbac_show('dashboard_payments.php')): ?>
         <a class="panel-link<?php echo ew_menu_active('dashboard_payments.php', $current_page); ?>" href="dashboard_payments.php">Payments Dashboard</a>
         <?php endif; ?>
-        <?php if (defined('EW_PL_DASHBOARD_LIVE') && EW_PL_DASHBOARD_LIVE): ?>
+        <?php if (defined('EW_PL_DASHBOARD_LIVE') && EW_PL_DASHBOARD_LIVE && ew_rbac_show('dashboard_pl.php')): ?>
         <a class="panel-link<?php echo ew_menu_active('dashboard_pl.php', $current_page); ?>" href="dashboard_pl.php">Expenses &amp; P&amp;L Dashboard</a>
         <?php endif; ?>
       </div>
     </div>
+    <?php endif; ?>
 
-    <?php if ($_SESSION['role'] == 'AD'): ?>
+    <?php if (ew_rbac_mod('setup')): ?>
     <div class="panel-module<?php echo ew_module_active('setup', $active_module); ?>" data-module="setup">
       <?php ew_panel_head('General'); ?>
       <div class="panel-scroll">
         <?php $ew360_details_open = in_array($current_page, array('company.php', 'company_bank.php', 'company_bank_form.php', 'hub.php'), true); ?>
+        <?php if (ew_rbac_show('company.php') || ew_rbac_show('company_bank.php') || ew_rbac_show('hub.php')): ?>
         <div class="panel-accordion<?php echo $ew360_details_open ? ' is-open' : ''; ?>" data-accordion-id="general-ew360-details" data-accordion-label="EW360 Details">
           <button type="button" class="panel-accordion-toggle" aria-expanded="<?php echo $ew360_details_open ? 'true' : 'false'; ?>">
             <span>EW360 Details</span>
             <i class="fa fa-chevron-down panel-accordion-chevron" aria-hidden="true"></i>
           </button>
           <div class="panel-accordion-body">
+            <?php if (ew_rbac_show('company.php')): ?>
             <a class="panel-link panel-link--nested<?php echo ew_menu_active('company.php', $current_page); ?>" href="company.php">Company Details</a>
+            <?php endif; ?>
+            <?php if (ew_rbac_show('company_bank.php')): ?>
             <a class="panel-link panel-link--nested<?php echo ew_menu_active_any(array('company_bank.php', 'company_bank_form.php'), $current_page); ?>" href="company_bank.php">Bank Details</a>
-            
+            <?php endif; ?>
           </div>
         </div>
+        <?php endif; ?>
         <?php $area_master_open = in_array($current_page, array('state.php', 'city.php', 'branch.php', 'cfs_master.php', 'cfs.php'), true); ?>
+        <?php if (ew_rbac_show('state.php') || ew_rbac_show('city.php') || ew_rbac_show('branch.php') || ew_rbac_show('cfs_master.php') || ew_rbac_show('hub.php')): ?>
         <div class="panel-accordion<?php echo $area_master_open ? ' is-open' : ''; ?>" data-accordion-id="general-area-master" data-accordion-label="Area Master">
           <button type="button" class="panel-accordion-toggle" aria-expanded="<?php echo $area_master_open ? 'true' : 'false'; ?>">
             <span>Area Master</span>
             <i class="fa fa-chevron-down panel-accordion-chevron" aria-hidden="true"></i>
           </button>
           <div class="panel-accordion-body">
+            <?php if (ew_rbac_show('state.php')): ?>
             <a class="panel-link panel-link--nested<?php echo ew_menu_active_scope('state.php', 'domestic', $current_page); ?>" href="state.php?scope=domestic">State Master</a>
+            <?php endif; ?>
+            <?php if (ew_rbac_show('city.php')): ?>
             <a class="panel-link panel-link--nested<?php echo ew_menu_active_scope('city.php', 'domestic', $current_page); ?>" href="city.php?scope=domestic">City Master</a>
+            <?php endif; ?>
+            <?php if (ew_rbac_show('branch.php')): ?>
             <a class="panel-link panel-link--nested<?php echo ew_menu_active_scope('branch.php', 'domestic', $current_page); ?>" href="branch.php?scope=domestic">Branch Master</a>
+            <?php endif; ?>
+            <?php if (ew_rbac_show('cfs_master.php')): ?>
             <a class="panel-link panel-link--nested<?php echo ew_menu_active_any(array('cfs_master.php', 'cfs.php'), $current_page); ?>" href="cfs_master.php">CFS Master</a>
+            <?php endif; ?>
+            <?php if (ew_rbac_show('hub.php')): ?>
             <a class="panel-link panel-link--nested<?php echo ew_menu_active('hub.php', $current_page); ?>" href="hub.php">Warehouse Details</a>
+            <?php endif; ?>
           </div>
         </div>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('package_type.php')): ?>
         <a class="panel-link<?php echo ew_menu_active('package_type.php', $current_page); ?>" href="package_type.php">Package Type Master</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('mode_of_transportation.php')): ?>
         <a class="panel-link<?php echo ew_menu_active('mode_of_transportation.php', $current_page); ?>" href="mode_of_transportation.php">Mode of Transport Master</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('consignment_mode.php')): ?>
         <a class="panel-link<?php echo ew_menu_active('consignment_mode.php', $current_page); ?>" href="consignment_mode.php">Consignment Mode Master</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('vehicle_list.php')): ?>
         <a class="panel-link<?php echo ew_menu_active_any(array('vehicle_list.php', 'vehicle.php'), $current_page); ?>" href="vehicle_list.php">EW360 Vehicles</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('vehicle_type_master.php')): ?>
         <a class="panel-link<?php echo ew_menu_active_any(array('vehicle_type_master.php', 'vehicle_type.php'), $current_page); ?>" href="vehicle_type_master.php">Vehicle Type Master</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('train.php')): ?>
         <a class="panel-link<?php echo ew_menu_active('train.php', $current_page); ?>" href="train.php">Train Master</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('flight.php')): ?>
         <a class="panel-link<?php echo ew_menu_active('flight.php', $current_page); ?>" href="flight.php">Airlines Master</a>
+        <?php endif; ?>
         <?php $expense_group_masters_open = in_array($current_page, array('expense_group_master.php', 'expense_type_master.php', 'expense_type_form.php'), true); ?>
+        <?php if (ew_rbac_show('expense_group_master.php') || ew_rbac_show('expense_type_master.php')): ?>
         <div class="panel-accordion<?php echo $expense_group_masters_open ? ' is-open' : ''; ?>" data-accordion-id="general-expense-group-masters" data-accordion-label="Expense Group Masters">
           <button type="button" class="panel-accordion-toggle" aria-expanded="<?php echo $expense_group_masters_open ? 'true' : 'false'; ?>">
             <span>Expense Group Masters</span>
             <i class="fa fa-chevron-down panel-accordion-chevron" aria-hidden="true"></i>
           </button>
           <div class="panel-accordion-body">
+            <?php if (ew_rbac_show('expense_group_master.php')): ?>
             <a class="panel-link panel-link--nested<?php echo ew_menu_active('expense_group_master.php', $current_page); ?>" href="expense_group_master.php">Expense Group GCN Master</a>
+            <?php endif; ?>
+            <?php if (ew_rbac_show('expense_type_master.php')): ?>
             <a class="panel-link panel-link--nested<?php echo ew_menu_active_any(array('expense_type_master.php', 'expense_type_form.php'), $current_page); ?>" href="expense_type_master.php">Expense Type GCN Master</a>
+            <?php endif; ?>
           </div>
         </div>
-      </div>
-    </div>
-
-    <div class="panel-module<?php echo ew_module_active('expense', $active_module); ?>" data-module="expense">
-      <?php ew_panel_head('Expense'); ?>
-      <div class="panel-scroll">
-        <a class="panel-link<?php echo ew_menu_active_any(array('expense_gcn_list.php', 'expense_gcn.php'), $current_page); ?>" href="expense_gcn_list.php">Expense against GCN</a>
-        <a class="panel-link<?php echo ew_menu_active_any(array('expense_general_list.php', 'expense_general.php'), $current_page); ?>" href="expense_general_list.php">General Expense</a>
-      </div>
-    </div>
-
-    <div class="panel-module<?php echo ew_module_active('tools', $active_module); ?>" data-module="tools">
-      <?php ew_panel_head('Tools &amp; Users'); ?>
-      <div class="panel-scroll">
-        <a class="panel-link<?php echo ew_menu_active('qrcode_master.php', $current_page); ?>" href="qrcode_master.php">Print QR Code</a>
-        <a class="panel-link<?php echo ew_menu_active('bulkmail.php', $current_page); ?>" href="bulkmail.php">Bulk Email</a>
-        <a class="panel-link<?php echo ew_menu_active('user_list.php', $current_page); ?>" href="user_list.php">Users</a>
-        <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'AD') { ?>
-        <a class="panel-link<?php echo ew_menu_active('database_backup.php', $current_page); ?>" href="database_backup.php">Database Backup</a>
-        <?php } ?>
-      </div>
-    </div>
-
-    <div class="panel-module<?php echo ew_module_active('portal', $active_module); ?>" data-module="portal">
-      <?php ew_panel_head('User Portal'); ?>
-      <div class="panel-scroll">
-        <a class="panel-link<?php echo ew_menu_active('user-draftconsignment.php', $current_page); ?>" href="user-draftconsignment.php">Draft Consignment List</a>
-        <a class="panel-link<?php echo ew_menu_active('user-inquiry.php', $current_page); ?>" href="user-inquiry.php">User Inquiry List</a>
-        <a class="panel-link<?php echo ew_menu_active('user-approval.php', $current_page); ?>" href="user-approval.php">User Approval</a>
-        <a class="panel-link<?php echo ew_menu_active('user-requestpickup-list.php', $current_page); ?>" href="user-requestpickup-list.php">Request For Pickup List</a>
-        <a class="panel-link<?php echo ew_menu_active('user_ftl_list.php', $current_page); ?>" href="user_ftl_list.php">Pending FTL Quotation</a>
-        <a class="panel-link<?php echo ew_menu_active('pod_list.php', $current_page); ?>" href="pod_list.php">Proof of Delivery</a>
-        <a class="panel-link<?php echo ew_menu_active('user_registration_request.php', $current_page); ?>" href="user_registration_request.php">
-          Registration Request
-          <?php if ($count_read > 0): ?><span class="panel-badge"><?php echo $count_read; ?></span><?php endif; ?>
-        </a>
-        <a class="panel-link<?php echo ew_menu_active_any(array('consigner_payment_list.php', 'consigner_payment_form.php'), $current_page); ?>" href="consigner_payment_list.php">Client Charges</a>
-        <a class="panel-link<?php echo ew_menu_active_any(array('rate_calc_list.php', 'rate_calculator_form.php'), $current_page); ?>" href="rate_calc_list.php">Rate List</a>
-        <a class="panel-link<?php echo ew_menu_active_any(array('expected_delivery_list.php', 'expected_delivery_form.php'), $current_page); ?>" href="expected_delivery_list.php">Expected Delivery</a>
-        <a class="panel-link<?php echo ew_menu_active('request_for_new_pickup.php', $current_page); ?>" href="request_for_new_pickup.php">Request For Pickup</a>
+        <?php endif; ?>
       </div>
     </div>
     <?php endif; ?>
 
-    <?php if ($_SESSION['role'] == 'AD' || $_SESSION['role'] == 'USER'): ?>
+    <?php if (ew_rbac_mod('expense')): ?>
+    <div class="panel-module<?php echo ew_module_active('expense', $active_module); ?>" data-module="expense">
+      <?php ew_panel_head('Expense'); ?>
+      <div class="panel-scroll">
+        <?php if (ew_rbac_show('expense_gcn_list.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active_any(array('expense_gcn_list.php', 'expense_gcn.php'), $current_page); ?>" href="expense_gcn_list.php">GCN Profit &amp; Loss</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('expense_general_list.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active_any(array('expense_general_list.php', 'expense_general.php'), $current_page); ?>" href="expense_general_list.php">Payment Voucher</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('expense_bill_list.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active_any(array('expense_bill_list.php', 'expense_bill.php'), $current_page); ?>" href="expense_bill_list.php">Bill Registration</a>
+        <?php endif; ?>
+      </div>
+    </div>
+    <?php endif; ?>
+
+    <?php if (ew_rbac_mod('tools')): ?>
+    <div class="panel-module<?php echo ew_module_active('tools', $active_module); ?>" data-module="tools">
+      <?php ew_panel_head('Tools &amp; Users'); ?>
+      <div class="panel-scroll">
+        <?php if (ew_rbac_show('qrcode_master.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active('qrcode_master.php', $current_page); ?>" href="qrcode_master.php">Print QR Code</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('bulkmail.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active('bulkmail.php', $current_page); ?>" href="bulkmail.php">Bulk Email</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('user_list.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active('user_list.php', $current_page); ?>" href="user_list.php">Users</a>
+        <?php endif; ?>
+        <?php if (!empty($ew_rbac_can_manage)): ?>
+        <a class="panel-link<?php echo ew_menu_active_any(array('role_permissions.php', 'rbac_install.php'), $current_page); ?>" href="role_permissions.php">Role Permissions</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('database_backup.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active('database_backup.php', $current_page); ?>" href="database_backup.php">Database Backup</a>
+        <?php endif; ?>
+      </div>
+    </div>
+    <?php endif; ?>
+
+    <?php if (ew_rbac_mod('portal')): ?>
+    <div class="panel-module<?php echo ew_module_active('portal', $active_module); ?>" data-module="portal">
+      <?php ew_panel_head('User Portal'); ?>
+      <div class="panel-scroll">
+        <?php if (ew_rbac_show('user-draftconsignment.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active('user-draftconsignment.php', $current_page); ?>" href="user-draftconsignment.php">Draft Consignment List</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('user-inquiry.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active('user-inquiry.php', $current_page); ?>" href="user-inquiry.php">User Inquiry List</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('user-approval.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active('user-approval.php', $current_page); ?>" href="user-approval.php">User Approval</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('user-requestpickup-list.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active('user-requestpickup-list.php', $current_page); ?>" href="user-requestpickup-list.php">Request For Pickup List</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('user_ftl_list.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active('user_ftl_list.php', $current_page); ?>" href="user_ftl_list.php">Pending FTL Quotation</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('pod_list.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active('pod_list.php', $current_page); ?>" href="pod_list.php">Proof of Delivery</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('user_registration_request.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active('user_registration_request.php', $current_page); ?>" href="user_registration_request.php">
+          Registration Request
+          <?php if ($count_read > 0): ?><span class="panel-badge"><?php echo $count_read; ?></span><?php endif; ?>
+        </a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('consigner_payment_list.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active_any(array('consigner_payment_list.php', 'consigner_payment_form.php'), $current_page); ?>" href="consigner_payment_list.php">Client Charges</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('rate_calc_list.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active_any(array('rate_calc_list.php', 'rate_calculator_form.php'), $current_page); ?>" href="rate_calc_list.php">Rate List</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('expected_delivery_list.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active_any(array('expected_delivery_list.php', 'expected_delivery_form.php'), $current_page); ?>" href="expected_delivery_list.php">Expected Delivery</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('request_for_new_pickup.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active('request_for_new_pickup.php', $current_page); ?>" href="request_for_new_pickup.php">Request For Pickup</a>
+        <?php endif; ?>
+      </div>
+    </div>
+    <?php endif; ?>
+
+    <?php if (ew_rbac_mod('party')): ?>
     <div class="panel-module<?php echo ew_module_active('party', $active_module); ?>" data-module="party">
       <?php ew_panel_head('Customer Masters'); ?>
       <div class="panel-scroll">
-        <?php if ($_SESSION['role'] == 'AD'): ?>
+        <?php if (ew_rbac_show('client_list.php')): ?>
         <a class="panel-link<?php echo ew_menu_active_any(array('client_list.php', 'client.php'), $current_page); ?>" href="client_list.php">Customer</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('client_branch_list.php')): ?>
         <a class="panel-link<?php echo ew_menu_active_any(array('client_branch_list.php', 'client_branch.php'), $current_page); ?>" href="client_branch_list.php">Customer Branch</a>
-        
+        <?php endif; ?>
+        <?php if (ew_rbac_show('customer_mapping.php')): ?>
         <a class="panel-link<?php echo ew_menu_active_any(array('customer_mapping.php', 'customer_mapping_form.php'), $current_page); ?>" href="customer_mapping.php">Customer Mapping</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('vendor_list.php')): ?>
         <a class="panel-link<?php echo ew_menu_active_any(array('vendor_list.php', 'vendor.php'), $current_page); ?>" href="vendor_list.php">Vendor</a>
         <?php endif; ?>
       </div>
     </div>
     <?php endif; ?>
 
+    <?php if (ew_rbac_mod('consignment')): ?>
     <div class="panel-module<?php echo ew_module_active('consignment', $active_module); ?>" data-module="consignment">
       <?php ew_panel_head('Consignment'); ?>
       <div class="panel-scroll">
-        <?php if ($_SESSION['role'] != 'DR'): ?>
-          <a class="panel-link<?php echo ew_menu_active('transactions.php', $current_page); ?>" href="transactions.php">Book a Consignment</a>
-          <a class="panel-link<?php echo ew_menu_active('transaction_list.php', $current_page); ?>" href="transaction_list.php">List of Consignments</a>
-         
+        <?php if (ew_rbac_show('transactions.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active('transactions.php', $current_page); ?>" href="transactions.php">Book a Consignment</a>
         <?php endif; ?>
+        <?php if (ew_rbac_show('transaction_list.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active('transaction_list.php', $current_page); ?>" href="transaction_list.php"><?php echo (function_exists('ew_is_customer_login_role') && ew_is_customer_login_role()) ? 'My Bookings' : 'List of Consignments'; ?></a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('track_consignment.php')): ?>
         <a class="panel-link<?php echo ew_menu_active('track_consignment.php', $current_page); ?>" href="track_consignment.php">Track Consignment</a>
-        <?php if ($_SESSION['role'] == 'AD' || $_SESSION['role'] == 'USER'): ?>
-          <a class="panel-link<?php echo ew_menu_active_any(array('status_sheet_list.php', 'status_sheet.php', 'edit_status_sheet.php'), $current_page); ?>" href="status_sheet_list.php">Consignment Status Sheet</a>
-          <a class="panel-link<?php echo ew_menu_active_any(array('trip_summary_list.php', 'trip_summary.php', 'trip_summary_print.php'), $current_page); ?>" href="trip_summary_list.php">Trip Summary Sheet</a>
-          <a class="panel-link<?php echo ew_menu_active('transaction_status.php', $current_page); ?>" href="transaction_status.php">GCN Transit Update</a>
         <?php endif; ?>
-        <?php if ($_SESSION['role'] == 'AD'): ?>
-          <a class="panel-link<?php echo ew_menu_active('transactions_manual.php', $current_page); ?>" href="transactions_manual.php">Book Manual Consignment</a>
+        <?php if (ew_rbac_show('status_sheet_list.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active_any(array('status_sheet_list.php', 'status_sheet.php', 'edit_status_sheet.php'), $current_page); ?>" href="status_sheet_list.php">Consignment Status Sheet</a>
         <?php endif; ?>
-        <?php if ($_SESSION['role'] == 'DR'): ?>
-          <a class="panel-link<?php echo ew_menu_active('pod_master.php', $current_page); ?>" href="pod_master.php">Upload Proof of Delivery</a>
+        <?php if (ew_rbac_show('trip_summary_list.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active_any(array('trip_summary_list.php', 'trip_summary.php', 'trip_summary_print.php'), $current_page); ?>" href="trip_summary_list.php">Trip Summary Sheet</a>
         <?php endif; ?>
-      </div>
-    </div>
-
-    <?php if ($_SESSION['role'] == 'AD' || $_SESSION['role'] == 'USER'): ?>
-    <div class="panel-module<?php echo ew_module_active('marketing', $active_module); ?>" data-module="marketing">
-      <?php ew_panel_head('Marketing'); ?>
-      <div class="panel-scroll">
-        <a class="panel-link<?php echo ew_menu_active_any(array('quotation_list.php', 'quotation.php'), $current_page); ?>" href="quotation_list.php">Single Quotation</a>
-        <a class="panel-link<?php echo ew_menu_active_any(array('quotation_all_modes_list.php', 'quotation_all_modes.php'), $current_page); ?>" href="quotation_all_modes_list.php">Multi Mode Quotation</a>
-        <a class="panel-link<?php echo ew_menu_active_any(array('quotation_consignor_multi_dest_list.php', 'quotation_consignor_multi_dest.php'), $current_page); ?>" href="quotation_consignor_multi_dest_list.php">Multi Destination Quotation</a>
-        <a class="panel-link<?php echo ew_menu_active_any(array('quotation_destination_master_list.php', 'quotation_destination_master.php'), $current_page); ?>" href="quotation_destination_master.php">Master Quotation</a>
-        <a class="panel-link<?php echo ew_menu_active_any(array('marketing_bulk_email_list.php', 'marketing_bulk_email.php'), $current_page); ?>" href="marketing_bulk_email_list.php">Bulk Email</a>
-      </div>
-    </div>
-    <div class="panel-module<?php echo ew_module_active('invoice', $active_module); ?>" data-module="invoice">
-      <?php ew_panel_head('Invoicing'); ?>
-      <div class="panel-scroll">
-        <a class="panel-link<?php echo ew_menu_active_any(array('proforma_invoice_list.php', 'create_proforma_invoice.php'), $current_page); ?>" href="proforma_invoice_list.php">Proforma Invoice</a>
-        <a class="panel-link<?php echo ew_menu_active_any(array('invoice_list.php', 'create_invoice.php'), $current_page); ?>" href="invoice_list.php">Tax Invoice</a>
-        <a class="panel-link<?php echo ew_menu_active_any(array('pending_payments.php', 'pending_payments_ledger_pdf.php'), $current_page); ?>" href="pending_payments.php">Bill Wise</a>
-        <a class="panel-link<?php echo ew_menu_active_any(array('credit_note_list.php', 'create_credit_note.php'), $current_page); ?>" href="credit_note_list.php">Credit Note</a>
-        <a class="panel-link<?php echo ew_menu_active_any(array('receipt_list.php', 'create_receipt.php'), $current_page); ?>" href="receipt_list.php">Payment Receipt</a>
-        <span class="panel-link" title="Screen coming soon">Payment History</span>
-        <a class="panel-link<?php echo ew_menu_active_any(array('gst_tax_master.php', 'gst_tax_form.php'), $current_page); ?>" href="gst_tax_master.php">GST Tax Master</a>
+        <?php if (ew_rbac_show('transaction_status.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active('transaction_status.php', $current_page); ?>" href="transaction_status.php">GCN Transit Update</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('transactions_manual.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active('transactions_manual.php', $current_page); ?>" href="transactions_manual.php">Book Manual Consignment</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('pod_master.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active('pod_master.php', $current_page); ?>" href="pod_master.php">Upload Proof of Delivery</a>
+        <?php endif; ?>
       </div>
     </div>
     <?php endif; ?>
 
-    <?php if ($_SESSION['role'] != 'DR'): ?>
-    <div class="panel-module<?php echo ew_module_active('mis', $active_module); ?>" data-module="mis">
-      <?php ew_panel_head('MIS Report'); ?>
+    <?php if (ew_rbac_mod('marketing')): ?>
+    <div class="panel-module<?php echo ew_module_active('marketing', $active_module); ?>" data-module="marketing">
+      <?php ew_panel_head('Marketing'); ?>
       <div class="panel-scroll">
-        <?php if ($_SESSION['role'] == 'CL'): ?>
-          <a class="panel-link<?php echo ew_menu_active('consignment_report.php', $current_page); ?>" href="consignment_report.php">My Booking Report</a>
-          <a class="panel-link<?php echo ew_menu_active('client_arrival_report.php', $current_page); ?>" href="client_arrival_report.php">My Arrival Report</a>
-        <?php else: ?>
-          <a class="panel-link<?php echo ew_menu_active('consignment_report.php', $current_page); ?>" href="consignment_report.php">Booking Status Report</a>
-          <a class="panel-link<?php echo ew_menu_active('cargo_booking_report.php', $current_page); ?>" href="cargo_booking_report.php">Cargo Booking Report</a>
-          <a class="panel-link<?php echo ew_menu_active('gst_tax_report.php', $current_page); ?>" href="gst_tax_report.php">GST Tax Report</a>
-          <a class="panel-link<?php echo ew_menu_active('invoice_register.php', $current_page); ?>" href="invoice_register.php">Invoice Register</a>
-          <a class="panel-link<?php echo ew_menu_active('client_payment_transactions.php', $current_page); ?>" href="client_payment_transactions.php">Payment History</a>
+        <?php if (ew_rbac_show('quotation_list.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active_any(array('quotation_list.php', 'quotation.php'), $current_page); ?>" href="quotation_list.php">Single Quotation</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('quotation_all_modes_list.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active_any(array('quotation_all_modes_list.php', 'quotation_all_modes.php'), $current_page); ?>" href="quotation_all_modes_list.php">Multi Mode Quotation</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('quotation_consignor_multi_dest_list.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active_any(array('quotation_consignor_multi_dest_list.php', 'quotation_consignor_multi_dest.php'), $current_page); ?>" href="quotation_consignor_multi_dest_list.php">Multi Destination Quotation</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('quotation_destination_master.php') || ew_rbac_show('quotation_destination_master_list.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active_any(array('quotation_destination_master_list.php', 'quotation_destination_master.php'), $current_page); ?>" href="quotation_destination_master.php">Master Quotation</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('marketing_bulk_email_list.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active_any(array('marketing_bulk_email_list.php', 'marketing_bulk_email.php'), $current_page); ?>" href="marketing_bulk_email_list.php">Bulk Email</a>
+        <?php endif; ?>
+      </div>
+    </div>
+    <?php endif; ?>
+
+    <?php if (ew_rbac_mod('invoice')): ?>
+    <div class="panel-module<?php echo ew_module_active('invoice', $active_module); ?>" data-module="invoice">
+      <?php ew_panel_head('Invoicing'); ?>
+      <div class="panel-scroll">
+        <?php if (ew_rbac_show('proforma_invoice_list.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active_any(array('proforma_invoice_list.php', 'create_proforma_invoice.php'), $current_page); ?>" href="proforma_invoice_list.php">Proforma Invoice</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('invoice_list.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active_any(array('invoice_list.php', 'create_invoice.php'), $current_page); ?>" href="invoice_list.php">Tax Invoice</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('pending_payments.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active_any(array('pending_payments.php', 'pending_payments_ledger_pdf.php'), $current_page); ?>" href="pending_payments.php">Bill Wise</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('credit_note_list.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active_any(array('credit_note_list.php', 'create_credit_note.php'), $current_page); ?>" href="credit_note_list.php">Credit Note</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('receipt_list.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active_any(array('receipt_list.php', 'create_receipt.php'), $current_page); ?>" href="receipt_list.php">Payment Receipt</a>
+        <?php endif; ?>
+        <span class="panel-link" title="Screen coming soon">Payment History</span>
+        <?php if (ew_rbac_show('gst_tax_master.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active_any(array('gst_tax_master.php', 'gst_tax_form.php'), $current_page); ?>" href="gst_tax_master.php">GST Tax Master</a>
+        <?php endif; ?>
+      </div>
+    </div>
+    <?php endif; ?>
+
+    <?php if (ew_rbac_mod('mis')): ?>
+    <div class="panel-module<?php echo ew_module_active('mis', $active_module); ?>" data-module="mis">
+      <?php ew_panel_head('MIS'); ?>
+      <div class="panel-scroll">
+        <?php if (ew_rbac_show('consignment_report.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active('consignment_report.php', $current_page); ?>" href="consignment_report.php"><?php echo (function_exists('rbac_current_role') && rbac_current_role() === 'CL') ? 'My Booking Report' : 'Booking Status Report'; ?></a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('client_arrival_report.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active('client_arrival_report.php', $current_page); ?>" href="client_arrival_report.php"><?php echo (function_exists('rbac_current_role') && rbac_current_role() === 'CL') ? 'My Arrival Report' : 'Arrival Report'; ?></a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('gst_tax_report.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active('gst_tax_report.php', $current_page); ?>" href="gst_tax_report.php">GST Tax Report</a>
+        <?php endif; ?>
+        <?php if (ew_rbac_show('client_payment_transactions.php')): ?>
+        <a class="panel-link<?php echo ew_menu_active('client_payment_transactions.php', $current_page); ?>" href="client_payment_transactions.php">Payment History</a>
+        <?php endif; ?>
+        <?php
+        $mis_new_report_pages = array(
+          'cargo_booking_report.php',
+          'pending_delivery_report.php',
+          'proforma_invoice_register.php',
+          'invoice_register.php',
+          'pending_invoice_ageing.php',
+          'receipt_register.php',
+          'pending_receipt_ageing.php',
+        );
+        $mis_reports_any = false;
+        foreach ($mis_new_report_pages as $mis_p) {
+          if (ew_rbac_show($mis_p)) { $mis_reports_any = true; break; }
+        }
+        $mis_new_reports_open = in_array($current_page, $mis_new_report_pages, true);
+        if ($mis_reports_any):
+        ?>
+        <div class="panel-accordion<?php echo $mis_new_reports_open ? ' is-open' : ''; ?>" data-accordion-id="mis-reports" data-accordion-label="Reports">
+          <button type="button" class="panel-accordion-toggle" aria-expanded="<?php echo $mis_new_reports_open ? 'true' : 'false'; ?>">
+            <span>Reports</span>
+            <i class="fa fa-chevron-down panel-accordion-chevron" aria-hidden="true"></i>
+          </button>
+          <div class="panel-accordion-body">
+            <?php if (ew_rbac_show('cargo_booking_report.php')): ?>
+            <a class="panel-link panel-link--nested<?php echo ew_menu_active('cargo_booking_report.php', $current_page); ?>" href="cargo_booking_report.php">Cargo Booking Report</a>
+            <?php endif; ?>
+            <?php if (ew_rbac_show('pending_delivery_report.php')): ?>
+            <a class="panel-link panel-link--nested<?php echo ew_menu_active('pending_delivery_report.php', $current_page); ?>" href="pending_delivery_report.php">Pending Delivery Report</a>
+            <?php endif; ?>
+            <?php if (ew_rbac_show('proforma_invoice_register.php')): ?>
+            <a class="panel-link panel-link--nested<?php echo ew_menu_active('proforma_invoice_register.php', $current_page); ?>" href="proforma_invoice_register.php">Proforma Invoice Register</a>
+            <?php endif; ?>
+            <?php if (ew_rbac_show('invoice_register.php')): ?>
+            <a class="panel-link panel-link--nested<?php echo ew_menu_active('invoice_register.php', $current_page); ?>" href="invoice_register.php">Invoice Register</a>
+            <?php endif; ?>
+            <?php if (ew_rbac_show('pending_invoice_ageing.php')): ?>
+            <a class="panel-link panel-link--nested<?php echo ew_menu_active('pending_invoice_ageing.php', $current_page); ?>" href="pending_invoice_ageing.php">Pending Invoice Register / Ageing</a>
+            <?php endif; ?>
+            <?php if (ew_rbac_show('receipt_register.php')): ?>
+            <a class="panel-link panel-link--nested<?php echo ew_menu_active('receipt_register.php', $current_page); ?>" href="receipt_register.php">Receipt Register</a>
+            <?php endif; ?>
+            <?php if (ew_rbac_show('pending_receipt_ageing.php')): ?>
+            <a class="panel-link panel-link--nested<?php echo ew_menu_active('pending_receipt_ageing.php', $current_page); ?>" href="pending_receipt_ageing.php">Pending Receipt Register / Ageing</a>
+            <?php endif; ?>
+          </div>
+        </div>
         <?php endif; ?>
       </div>
     </div>

@@ -155,6 +155,9 @@ while ($row1 = mysqli_fetch_array($result)) {
                                                     ?>
 
                                                     <div class="action-buttons">
+                                                        <?php if (function_exists('ew_rbac_show') && ew_rbac_show('user_list.php')) { ?>
+                                                            <a title="Enable customer login" href="users.php?create=1&amp;client_id=<?php echo (int) $row['client_id']; ?>" class="table-actions"><i class="fa fa-user-plus"></i></a>
+                                                        <?php } ?>
                                                         <span class="client-master-edit">
                                                             <a title="Edit" href="client.php?key=<?php echo md5($row['client_id']); ?>" class="table-actions client-edit-link"><i class="fa fa-pencil"></i></a>
                                                         </span>

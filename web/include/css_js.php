@@ -34,8 +34,8 @@
 	<!-- Modern UI Layer (loaded last to override legacy styles) -->
 	<link href="stylesheets/modern-ui.css?v=20261023list-align" media="all" rel="stylesheet" type="text/css" />
 	<link href="stylesheets/ew-datepicker.css?v=20260918datefield" media="all" rel="stylesheet" type="text/css" />
-<link href="stylesheets/ew-design-system.css?v=20261109footer1" media="all" rel="stylesheet" type="text/css" />
-<link href="stylesheets/ew-pages-v2.css?v=20261109footer1" media="all" rel="stylesheet" type="text/css" />
+<link href="stylesheets/ew-design-system.css?v=20261112stickyaction18" media="all" rel="stylesheet" type="text/css" />
+<link href="stylesheets/ew-pages-v2.css?v=20261113tfoot-right" media="all" rel="stylesheet" type="text/css" />
 <link href="stylesheets/ew-form-validation.css?v=20260911valfix" media="all" rel="stylesheet" type="text/css" />
 <link href="stylesheets/ew-skeleton.css?v=20261013loader2" media="all" rel="stylesheet" type="text/css" />
 	
@@ -98,9 +98,10 @@
 	<script src="javascripts/jquery.sparkline.min.js" type="text/javascript"></script>
 	<script src="javascripts/dropzone.js" type="text/javascript"></script>
 	<script src="javascripts/jquery.nestable.js" type="text/javascript"></script>
-	<script src="javascripts/main.js?v=20261023dbkrange" type="text/javascript"></script>
-	<script src="javascripts/ew-list-layout.js?v=20261023sno-center" type="text/javascript"></script>
-	<script src="javascripts/ew-table-drag-scroll.js?v=20260909fix" type="text/javascript"></script>
+	<script src="javascripts/main.js?v=20261111sslist1" type="text/javascript"></script>
+	<script src="javascripts/ew-list-layout.js?v=20261113mis-one-search" type="text/javascript"></script>
+	<script src="javascripts/ew-mis-report-views.js?v=20261113mis-results-view" type="text/javascript"></script>
+	<script src="javascripts/ew-table-drag-scroll.js?v=20261112stickyaction18" type="text/javascript"></script>
 	<script src="javascripts/ew-pages-v2.js?v=20260930revertmodalfoot" type="text/javascript"></script>
 	<script src="javascripts/ew-cancel-modal.js?v=20261029receiptcancel" type="text/javascript"></script>
 	<script src="javascripts/ew-master-edit.js?v=20261026master-use" type="text/javascript"></script>
@@ -303,5 +304,119 @@
 	    };
 	  }
 	  if(typeof window.show==='undefined'){ window.show=window.ewToast; }
+	})();
+	</script>
+	<?php
+	$ew_rbac_ui = function_exists('ew_rbac_flags') ? ew_rbac_flags() : array('view' => 1, 'create' => 1, 'edit' => 1, 'delete' => 1, 'page' => '');
+	$ew_rbac_ui_json = json_encode(array(
+		'view' => !empty($ew_rbac_ui['view']) ? 1 : 0,
+		'create' => !empty($ew_rbac_ui['create']) ? 1 : 0,
+		'edit' => !empty($ew_rbac_ui['edit']) ? 1 : 0,
+		'delete' => !empty($ew_rbac_ui['delete']) ? 1 : 0,
+		'page' => isset($ew_rbac_ui['page']) ? $ew_rbac_ui['page'] : '',
+	));
+	?>
+	<style id="ew-rbac-ui-css">
+		/* Beat #dataTable1 .table-actions { display:inline-flex !important } */
+		html body.ew-rbac-no-delete #dataTable1 a.table-actions.btn-trash,
+		html body.ew-rbac-no-delete #dataTable1 .table-actions.btn-trash,
+		html body.ew-rbac-no-delete .widget-container #dataTable1 .table-actions.btn-trash,
+		html body.ew-rbac-no-delete a.table-actions.btn-trash,
+		html body.ew-rbac-no-delete .btn-trash,
+		html body.ew-rbac-no-delete a.btn-trash,
+		html body.ew-rbac-no-delete .btn-delete-quotation,
+		html body.ew-rbac-no-delete .btn-delete-expense-type,
+		html body.ew-rbac-no-delete .btn-delete-expense-group,
+		html body.ew-rbac-no-delete .btn-delete-vehicle-type,
+		html body.ew-rbac-no-delete .btn-delete-bank,
+		html body.ew-rbac-no-delete .btn-delete-credit-note,
+		html body.ew-rbac-no-delete .act-delete,
+		html body.ew-rbac-no-delete a.act-delete,
+		html body.ew-rbac-no-delete button.act-delete,
+		html body.ew-rbac-no-delete .act-btn-delete,
+		html body.ew-rbac-no-delete .btn-delete-general-expense,
+		html body.ew-rbac-no-delete .btn-delete-bill,
+		html body.ew-rbac-no-delete .btn-delete-gcn-voucher,
+		html body.ew-rbac-no-delete .ew-vt-del-btn,
+		html body.ew-rbac-no-delete .btn-remove-line,
+		html body.ew-rbac-no-delete a[title="Delete"],
+		html body.ew-rbac-no-delete button[title="Delete"],
+		html body.ew-rbac-no-delete #dataTable1 .act-delete {
+			display: none !important;
+			visibility: hidden !important;
+			pointer-events: none !important;
+			width: 0 !important;
+			min-width: 0 !important;
+			height: 0 !important;
+			padding: 0 !important;
+			margin: 0 !important;
+			overflow: hidden !important;
+			border: 0 !important;
+		}
+		html body.ew-rbac-no-edit #dataTable1 a.table-actions.btn-edit,
+		html body.ew-rbac-no-edit #dataTable1 .table-actions.btn-edit,
+		html body.ew-rbac-no-edit #dataTable1 .table-actions.btn-active,
+		html body.ew-rbac-no-edit a.table-actions.btn-edit,
+		html body.ew-rbac-no-edit .btn-edit,
+		html body.ew-rbac-no-edit a.btn-edit,
+		html body.ew-rbac-no-edit .btn-active,
+		html body.ew-rbac-no-edit .ew-master-edit-locked,
+		html body.ew-rbac-no-edit .act-edit,
+		html body.ew-rbac-no-edit a.act-edit,
+		html body.ew-rbac-no-edit #dataTable1 .act-edit,
+		html body.ew-rbac-no-edit #dataTable1 a.act-edit {
+			display: none !important;
+			visibility: hidden !important;
+			pointer-events: none !important;
+			width: 0 !important;
+			min-width: 0 !important;
+			height: 0 !important;
+			padding: 0 !important;
+			margin: 0 !important;
+			overflow: hidden !important;
+			border: 0 !important;
+		}
+		html body.ew-rbac-no-create .ew-rbac-create,
+		html body.ew-rbac-no-create #openCreateMode,
+		html body.ew-rbac-no-create [id^="openCreate"],
+		html body.ew-rbac-no-create .ew-toolbar-right > .ew-btn-v2-primary,
+		html body.ew-rbac-no-create .ew-toolbar-right a.ew-btn-v2-primary,
+		html body.ew-rbac-no-create .egen-empty a.ew-btn-v2-primary,
+		html body.ew-rbac-no-create .ebill-empty a.ew-btn-v2-primary {
+			display: none !important;
+		}
+	</style>
+	<script>
+	window.EW_RBAC = <?php echo $ew_rbac_ui_json; ?>;
+	(function () {
+		function applyRbacUi() {
+			var f = window.EW_RBAC || {};
+			var b = document.body;
+			if (!b) return;
+			b.classList.add('ew-rbac');
+			if (!f.create) b.classList.add('ew-rbac-no-create');
+			if (!f.edit) b.classList.add('ew-rbac-no-edit');
+			if (!f.delete) b.classList.add('ew-rbac-no-delete');
+			if (!f.create) {
+				var nodes = document.querySelectorAll('a.ew-btn-v2-primary, button.ew-btn-v2-primary, a.btn-primary, button.btn-primary');
+				for (var i = 0; i < nodes.length; i++) {
+					var t = (nodes[i].textContent || '').replace(/\s+/g, ' ').trim();
+					if (/^create\b/i.test(t) || /\+\s*$/.test(t) && /create/i.test(t)) {
+						nodes[i].style.display = 'none';
+					}
+				}
+			}
+		}
+		if (document.body) applyRbacUi();
+		else document.addEventListener('DOMContentLoaded', applyRbacUi);
+		document.addEventListener('DOMContentLoaded', function () {
+			if (window.jQuery) {
+				jQuery(document).ajaxComplete(function (_e, xhr) {
+					if (xhr && String(xhr.responseText || '') === '403-rbac' && window.ewToast) {
+						window.ewToast('You do not have permission for this action.', 'error');
+					}
+				});
+			}
+		});
 	})();
 	</script>

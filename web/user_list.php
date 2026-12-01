@@ -1,6 +1,17 @@
 <?php
 require_once("include/connect.php");
-require_once("include/function.php"); 
+require_once("include/function.php");
+if (file_exists(__DIR__ . '/include/rbac_config.php')) {
+	require_once __DIR__ . '/include/rbac_config.php';
+}
+$ew_role_labels = function_exists('rbac_role_labels') ? rbac_role_labels() : array(
+	'SA' => 'Super Admin',
+	'AD' => 'Admin',
+	'EX' => 'Executive',
+	'DR' => 'Driver',
+	'CL' => 'Customer',
+);
+$ew_role_labels['USER'] = 'Executive (legacy USER)';
 ?>
 <!DOCTYPE html>
 <html>
@@ -54,12 +65,13 @@ require_once("include/function.php");
 						<table class="table table-bordered table-striped us_list_tbl" id="dataTable1">
 							<thead>
 								<tr>
-									<th class="table-title" style="width:8%">S.No</th>
-									<th class="table-title" style="width:20%">Company Name</th>
-									<th class="table-title" style="width:18%">Branch Name</th>
-									<th class="table-title" style="width:22%">Email</th>
-									<th class="table-title" style="width:20%">Contact Person</th>
-									<th class="table-title sorting_disabled" style="width:12%">Action</th>
+									<th class="table-title" style="width:6%">S.No</th>
+									<th class="table-title" style="width:16%">Company Name</th>
+									<th class="table-title" style="width:14%">Branch Name</th>
+									<th class="table-title" style="width:20%">Email</th>
+									<th class="table-title" style="width:16%">Contact Person</th>
+									<th class="table-title" style="width:14%">Role</th>
+									<th class="table-title sorting_disabled" style="width:14%">Action</th>
 								</tr>
 							</thead>
 							<tbody>
@@ -76,9 +88,12 @@ require_once("include/function.php");
 									<td class="text-center"><?php echo $i; ?></td>
 									<td><?php echo get_user_company_name($conn,$row['company_name']); ?></td>
 									<td><?php echo get_user_branch_name($conn,$row['company_name'],$row['branch_name']); ?></td>
-									<td><?php echo $row['email'] ?></td>
-									<td><?php echo $row['user_name'] ?></td>
-									
+									<td><?php echo htmlspecialchars($row['email']); ?></td>
+									<td><?php echo htmlspecialchars($row['user_name']); ?></td>
+									<td><?php
+										$role_code = strtoupper(trim((string) ($row['role'] ?? '')));
+										echo htmlspecialchars(isset($ew_role_labels[$role_code]) ? $ew_role_labels[$role_code] : $role_code);
+									?></td>
 									<td class="actions center-content ">
 										<div class="action-buttons">
 											<a title="Edit" href="users.php?key=<?php echo md5($row['user_id']); ?>" class="table-actions btn-edit" id="<?php echo $row['user_id']; ?>"><i class="fa fa-pencil"></i></a>

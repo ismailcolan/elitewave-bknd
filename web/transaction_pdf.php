@@ -26,6 +26,14 @@ ew_transaction_ensure_party_branch_columns($conn, 'transaction_' . $month . '_' 
 $query  = "SELECT * FROM transaction_" . $month . "_" . $year . " WHERE transaction_id='" . $transaction_id . "'";
 $result = mysqli_query($conn, $query);
 $row    = mysqli_fetch_assoc($result);
+if (!$row) {
+	http_response_code(404);
+	echo 'Consignment not found.';
+	exit;
+}
+if (function_exists('ew_client_deny_unless_owns_booking')) {
+	ew_client_deny_unless_owns_booking($row);
+}
 extract($row);
 
 // ─── Copy label ───────────────────────────────────────────────────────────────

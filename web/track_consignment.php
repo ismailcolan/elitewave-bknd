@@ -38,7 +38,7 @@ $tracking_code = $grn_no;
                     <div class="ew-page-v2 ew-page-v2--track">
                         <div class="ew-page-head ew-page-head--center">
                             <div class="ew-page-head-left">
-                                <h1 class="ew-page-title">Track Consignment</h1>
+                                <h1 class="ew-page-title"><?php echo (function_exists('ew_is_customer_login_role') && ew_is_customer_login_role()) ? 'Track Shipment' : 'Track Consignment'; ?></h1>
                             </div>
                         </div>
                         <div class="ew-card ew-track-search-card">
@@ -63,14 +63,7 @@ $tracking_code = $grn_no;
                                     require_once 'include/connect.php';
                                     require_once 'include/function.php';
 
-                                    $add_on = '';
-                                    if ($_SESSION['role'] == 'CL') {
-                                        $query22 = 'select  * from users  where user_id=' . $_SESSION['user_id'];
-                                        $result22 = mysqli_query($conn, $query22) or die(mysqli_error($conn));
-                                        $row22 = mysqli_fetch_assoc($result22);
-
-                                        $add_on = ' and (consignee=' . $row22['company_name'] . ' or consigner=' . $row22['company_name'] . ')';
-                                    }
+                                    $add_on = function_exists('ew_client_booking_scope_sql') ? ew_client_booking_scope_sql($conn, '') : '';
 
                                     if ($grn_no != '') {
                                         $log_check_query = "SELECT * FROM transaction_log
