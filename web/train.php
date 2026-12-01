@@ -86,6 +86,9 @@ th.table-title.sorting_disabled {
 				<div class="ew-card-toolbar">
 				  <h2>Train List</h2>
 				  <div class="ew-toolbar-right">
+					<a href="train_export.php" class="ew-btn-v2 ew-btn-v2-outline btn-export-excel" title="Download Excel copy">
+						<span class="ew-icon-excel" aria-hidden="true"></span> Export Excel
+					</a>
 					<button type="button" class="ew-btn-v2 ew-btn-v2-primary" id="openCreateTrain">
 					  Create <i class="fa fa-plus"></i>
 					</button>

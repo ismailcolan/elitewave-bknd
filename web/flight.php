@@ -94,6 +94,9 @@ th.table-title.sorting_disabled {
                             <div class="ew-card-toolbar">
                                 <h2>Flight List</h2>
                                 <div class="ew-toolbar-right">
+                                    <a href="flight_export.php?scope=<?php echo htmlspecialchars(ew_geo_scope_from_request(), ENT_QUOTES, 'UTF-8'); ?>" class="ew-btn-v2 ew-btn-v2-outline btn-export-excel" title="Download Excel copy">
+                                        <span class="ew-icon-excel" aria-hidden="true"></span> Export Excel
+                                    </a>
                                     <button type="button" class="ew-btn-v2 ew-btn-v2-primary" id="openCreateFlight">
                                         Create <i class="fa fa-plus"></i>
                                     </button>
