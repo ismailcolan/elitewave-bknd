@@ -19,6 +19,13 @@ function gstr1_shared_styles()
 		.gstr1-status-chip.is-filed { background:var(--ewd-success-soft, #dcfce7); color:var(--ewd-success, #166534); }
 		.gstr1-status-chip.is-not-filed { background:var(--ewd-warning-soft, #fef3c7); color:var(--ewd-warning, #92400e); }
 		.gstr1-header-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px 16px; }
+		.gstr1-filing-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px 16px; margin:0 0 12px; }
+		@media (max-width:900px) { .gstr1-filing-grid { grid-template-columns:1fr; } }
+		.gstr1-filing-msg { font-size:13px; margin:0 0 8px; padding:8px 10px; border-radius:6px; list-style:none; }
+		.gstr1-filing-msg.is-error { background:#fee2e2; color:#991b1b; }
+		.gstr1-filing-msg.is-warn { background:#fef3c7; color:#92400e; }
+		.gstr1-filing-msg.is-ok { background:#dcfce7; color:#166534; }
+		.gstr1-filing-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px; }
 		@media (max-width:900px) { .gstr1-header-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 		.gstr1-metric-list { margin:0; padding:0; list-style:none; }
 		.gstr1-metric-list--bordered { border:none; background:transparent; }
