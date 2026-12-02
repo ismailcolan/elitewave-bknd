@@ -29,12 +29,12 @@ if ($cities_q) {
 			font-weight: 600;
 			font-size: 13px;
 			margin-bottom: 6px;
-			color: #333;
+			color: var(--ewd-text, #333);
 		}
-		.required-star { color: #DD111E; font-weight: bold; }
+		.required-star { color: var(--ewd-danger, #DD111E); font-weight: bold; }
 		.filter-section {
 			padding: 24px 20px 20px;
-			border: 1px solid #e9ecef;
+			border: 1px solid var(--ewd-border, #e9ecef);
 			border-top: none;
 		}
 		.filter-form-wrap {
@@ -50,9 +50,9 @@ if ($cities_q) {
 			width: 100% !important;
 			height: 38px !important;
 			min-height: 38px;
-			border: 1px solid #D8DDE5;
+			border: 1px solid var(--ewd-border, #D8DDE5);
 			border-radius: 8px;
-			background: #fff;
+			background: var(--ewd-card, #fff);
 			padding: 4px 8px;
 		}
 		.table-scroll-wrapper {
@@ -64,8 +64,8 @@ if ($cities_q) {
 		#report_table th {
 			position: sticky;
 			top: 0;
-			background: var(--rail-bg, #DDE7F0);
-			color: var(--ew-text, #1A2332);
+			background: var(--rail-bg, var(--ewd-surface, #DDE7F0));
+			color: var(--ew-text, var(--ewd-text, #1A2332));
 			font-size: 11px;
 			font-weight: 700;
 			white-space: nowrap;
@@ -86,12 +86,12 @@ if ($cities_q) {
 		#report_table tbody td:first-child {
 			position: sticky;
 			left: 0;
-			background: #fff;
+			background: var(--ewd-card, #fff);
 			z-index: 5;
 			font-weight: 600;
 		}
-		#report_table tbody tr:hover td:first-child { background: #f0f4f8; }
-		#report_table tbody tr:nth-child(even) td:first-child { background: #f9fafb; }
+		#report_table tbody tr:hover td:first-child { background: var(--ewd-surface, #f0f4f8); }
+		#report_table tbody tr:nth-child(even) td:first-child { background: var(--ewd-surface, #f9fafb); }
 		.btn-export-excel.ew-btn-v2 {
 			margin-left: 8px;
 		}
@@ -102,7 +102,7 @@ if ($cities_q) {
 		.ew-page-v2 .report-count {
 			font-size: 13px;
 			font-weight: 600;
-			color: #64748B;
+			color: var(--ewd-muted, #64748B);
 		}
 		.ew-page-v2 .filter-section {
 			border: none;

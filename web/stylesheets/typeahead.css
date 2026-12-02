@@ -12,7 +12,7 @@
 }
 
 .tt-hint {
-  color: #999;
+  color: var(--ewd-muted, #999);
   padding: 0px 0 0 11px;
 }
 
@@ -21,9 +21,9 @@
   margin-top: 4px;
   padding: 6px 0;
   box-shadow: 0 1px 2px rgba(0,0,0,.2);
-  background: #FFF;
-  background: rgba(255,255,255,.98);
-  border: 1px solid #DDD;
+  background: var(--ewd-card, #FFF);
+  background: var(--ewd-card, rgba(255,255,255,.98));
+  border: 1px solid var(--ewd-border, #DDD);
   border-radius: 4px;
   z-index: 1000 !important;
 }

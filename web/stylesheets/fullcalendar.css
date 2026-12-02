@@ -119,15 +119,15 @@ html .fc,
 
 .fc-widget-header,    /* <th>, usually */
 .fc-widget-content {  /* <td>, usually */
-	border: 1px solid #e2e2e2;
+	border: 1px solid var(--ewd-border, #e2e2e2);
 	}
 	
 .fc-state-highlight { /* <td> today cell */ /* TODO: add .fc-today to <th> */
-	background: #fcf8e3;
+	background: var(--ewd-warning-soft, #fcf8e3);
 	}
 	
 .fc-cell-overlay { /* semi-transparent rectangle while dragging */
-	background: #bce8f1;
+	background: var(--ewd-info-soft, #bce8f1);
 	opacity: .3;
 	filter: alpha(opacity=30); /* for IE */
 	}
@@ -202,7 +202,7 @@ html .fc,
 */
 
 .fc-state-default {
-	color: #BBB;
+	color: var(--ewd-muted, #BBB);
 	background: none;
 	border: 1px solid #BBB;
 	font-weight:200;
@@ -213,8 +213,8 @@ html .fc,
 .fc-state-down,
 .fc-state-active,
 .fc-state-disabled {
-	color: #333;
-	background-color: #fafafa;
+	color: var(--ewd-text, #333);
+	background-color: var(--ewd-surface, #fafafa);
 	border-color: #BBB;
 	font-weight:200;
 	}
@@ -479,7 +479,7 @@ table.fc-border-separate {
 	}
 	
 .fc-widget-header .fc-agenda-divider-inner {
-	background: #eee;
+	background: var(--ewd-surface, #eee);
 	}
 	
 /* slot rows */
@@ -549,7 +549,7 @@ table.fc-border-separate {
 	left: 0;
 	width: 100%;
 	height: 100%;
-	background: #fff;
+	background: var(--ewd-card, #fff);
 	opacity: .25;
 	filter: alpha(opacity=25);
 	}

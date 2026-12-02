@@ -34,8 +34,8 @@ $list_q = mysqli_query($conn, "SELECT m.*, c.client_company_name
 		}
 		#invoice_list_table { font-size: 13px; margin-bottom: 0; border-collapse: collapse; width: 100% !important; }
 		#invoice_list_table th {
-			background: var(--rail-bg, #DDE7F0) !important;
-			color: var(--ew-text, #1A2332) !important;
+			background: var(--rail-bg, var(--ewd-surface, #DDE7F0)) !important;
+			color: var(--ew-text, var(--ewd-text, #1A2332)) !important;
 			font-size: 11px;
 			font-weight: 700;
 			white-space: nowrap;
@@ -46,10 +46,10 @@ $list_q = mysqli_query($conn, "SELECT m.*, c.client_company_name
 		#invoice_list_table td {
 			vertical-align: middle;
 			border: none !important;
-			border-bottom: 1px solid #e9ecef !important;
-			background: #fff;
+			border-bottom: 1px solid var(--ewd-border, #e9ecef) !important;
+			background: var(--ewd-card, #fff);
 		}
-		#invoice_list_table tbody tr:nth-child(even) td { background: #f9fafb; }
+		#invoice_list_table tbody tr:nth-child(even) td { background: var(--ewd-surface, #f9fafb); }
 		#invoice_list_table tbody td.col-amount { white-space: nowrap; }
 		#invoice_list_table th.col-actions,
 		#invoice_list_table td.col-actions {
@@ -70,19 +70,19 @@ $list_q = mysqli_query($conn, "SELECT m.*, c.client_company_name
 			text-decoration: none !important;
 			cursor: pointer;
 		}
-		#invoice_list_table .col-actions .act-view { background: #e8edf3; color: #0A1E3D; }
-		#invoice_list_table .col-actions .act-view:hover { background: #d5dde8; color: #0A1E3D; }
-		#invoice_list_table .col-actions .act-dl { background: #dcfce7; color: #16a34a; }
-		#invoice_list_table .col-actions .act-dl:hover { background: #bbf7d0; color: #15803d; }
-		#invoice_list_table .col-actions .act-edit { background: #fef3c7; color: #d97706; }
-		#invoice_list_table .col-actions .act-edit:hover { background: #fde68a; color: #b45309; }
-		#invoice_list_table .col-actions .act-cancel { background: #fee2e2; color: #dc2626; border: none; padding: 0; }
-		#invoice_list_table .col-actions .act-cancel:hover { background: #fecaca; color: #b91c1c; }
+		#invoice_list_table .col-actions .act-view { background: var(--ewd-surface, #e8edf3); color: var(--ewd-text, #0A1E3D); }
+		#invoice_list_table .col-actions .act-view:hover { background: var(--ewd-surface3, #d5dde8); color: var(--ewd-text, #0A1E3D); }
+		#invoice_list_table .col-actions .act-dl { background: var(--ewd-success-soft, #dcfce7); color: var(--ewd-success, #16a34a); }
+		#invoice_list_table .col-actions .act-dl:hover { background: var(--ewd-success-soft, #bbf7d0); color: var(--ewd-success, #15803d); }
+		#invoice_list_table .col-actions .act-edit { background: var(--ewd-warning-soft, #fef3c7); color: var(--ewd-warning, #d97706); }
+		#invoice_list_table .col-actions .act-edit:hover { background: var(--ewd-warning-soft, #fde68a); color: var(--ewd-warning, #b45309); }
+		#invoice_list_table .col-actions .act-cancel { background: var(--ewd-danger-soft, #fee2e2); color: var(--ewd-danger, #dc2626); border: none; padding: 0; }
+		#invoice_list_table .col-actions .act-cancel:hover { background: var(--ewd-danger-soft, #fecaca); color: var(--ewd-danger, #b91c1c); }
 		/* Kill DataTables sort arrows / black borders on actions header */
 		table.dataTable#invoice_list_table thead th,
 		table.dataTable#invoice_list_table thead td {
-			background: var(--rail-bg, #DDE7F0) !important;
-			color: var(--ew-text, #1A2332) !important;
+			background: var(--rail-bg, var(--ewd-surface, #DDE7F0)) !important;
+			color: var(--ew-text, var(--ewd-text, #1A2332)) !important;
 			border: none !important;
 			border-bottom: 2px solid var(--panel-border, #C5D3E0) !important;
 		}
@@ -119,7 +119,7 @@ $list_q = mysqli_query($conn, "SELECT m.*, c.client_company_name
 			top: 50%;
 			transform: translateY(-50%);
 			font-size: 12px;
-			color: var(--ew-text-muted, #6B7A8D);
+			color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D));
 			pointer-events: none;
 			z-index: 1;
 		}
@@ -131,11 +131,11 @@ $list_q = mysqli_query($conn, "SELECT m.*, c.client_company_name
 			margin: 0;
 			font-size: 13px;
 			font-weight: 600;
-			color: var(--ew-navy, #06416F);
+			color: var(--ew-navy, var(--ewd-link, #06416F));
 			line-height: normal;
 			border-radius: 6px;
 			border: 1px solid var(--panel-border, #C5D3E0);
-			background-color: #fff;
+			background-color: var(--ewd-card, #fff);
 			box-sizing: border-box;
 			cursor: pointer;
 			-webkit-appearance: none;

@@ -21,9 +21,9 @@ $entry_types = petty_cash_register_entry_type_options();
 			font-weight: 600;
 			font-size: 13px;
 			margin-bottom: 6px;
-			color: #333;
+			color: var(--ewd-text, #333);
 		}
-		.required-star { color: #DD111E; font-weight: bold; }
+		.required-star { color: var(--ewd-danger, #DD111E); font-weight: bold; }
 		.table-scroll-wrapper {
 			overflow-x: auto;
 			overflow-y: visible;
@@ -31,8 +31,8 @@ $entry_types = petty_cash_register_entry_type_options();
 		}
 		#petty_cash_register_table { min-width: 1200px; }
 		#petty_cash_register_table th {
-			background: var(--rail-bg, #DDE7F0);
-			color: var(--ew-text, #1A2332);
+			background: var(--rail-bg, var(--ewd-surface, #DDE7F0));
+			color: var(--ew-text, var(--ewd-text, #1A2332));
 			font-size: 11px;
 			font-weight: 700;
 			white-space: nowrap;
@@ -47,7 +47,7 @@ $entry_types = petty_cash_register_entry_type_options();
 		#petty_cash_register_table .num { text-align: right !important; }
 		#petty_cash_register_table tfoot td.num { text-align: right !important; }
 		#petty_cash_register_table tfoot td {
-			background: #F4F7FB;
+			background: var(--ewd-surface, #F4F7FB);
 			border-top: 2px solid var(--panel-border, #C5D3E0);
 			font-weight: 700;
 		}
@@ -58,8 +58,8 @@ $entry_types = petty_cash_register_entry_type_options();
 			padding: 0 0 14px;
 		}
 		.pc-reg-summary .kpi {
-			background: #f8fafc;
-			border: 1px solid #e2e8f0;
+			background: var(--ewd-surface, #f8fafc);
+			border: 1px solid var(--ewd-border, #e2e8f0);
 			border-radius: 8px;
 			padding: 10px 12px;
 		}
@@ -68,17 +68,17 @@ $entry_types = petty_cash_register_entry_type_options();
 			font-weight: 700;
 			text-transform: uppercase;
 			letter-spacing: .04em;
-			color: #64748b;
+			color: var(--ewd-muted, #64748b);
 			margin-bottom: 2px;
 		}
 		.pc-reg-summary .kpi-value {
 			font-size: 15px;
 			font-weight: 800;
-			color: #0A1E3D;
+			color: var(--ewd-text, #0A1E3D);
 		}
-		.pc-reg-summary .kpi-receipt .kpi-value { color: #15803d; }
-		.pc-reg-summary .kpi-payment .kpi-value { color: #b91c1c; }
-		.pc-reg-summary .kpi-close .kpi-value { color: #1d4ed8; }
+		.pc-reg-summary .kpi-receipt .kpi-value { color: var(--ewd-success, #15803d); }
+		.pc-reg-summary .kpi-payment .kpi-value { color: var(--ewd-danger, #b91c1c); }
+		.pc-reg-summary .kpi-close .kpi-value { color: var(--ewd-info, #1d4ed8); }
 		@media (max-width: 900px) {
 			.pc-reg-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 		}
@@ -90,7 +90,7 @@ $entry_types = petty_cash_register_entry_type_options();
 		.ew-page-v2 .report-count {
 			font-size: 13px;
 			font-weight: 600;
-			color: #64748B;
+			color: var(--ewd-muted, #64748B);
 		}
 		.ew-page-v2--mis-report .ew-mis-filter-grid.pcreg-filter-grid {
 			grid-template-columns: minmax(140px, 1fr) minmax(140px, 1fr) minmax(180px, 1.2fr);
@@ -102,13 +102,13 @@ $entry_types = petty_cash_register_entry_type_options();
 			}
 		}
 		.badge-receipt {
-			background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;
+			background: var(--ewd-success-soft, #dcfce7); color: var(--ewd-success, #166534); padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;
 		}
 		.badge-payment {
-			background: #fee2e2; color: #991b1b; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;
+			background: var(--ewd-danger-soft, #fee2e2); color: var(--ewd-danger, #991b1b); padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;
 		}
-		#petty_cash_register_table .amt-in { color: #15803d; font-weight: 700; }
-		#petty_cash_register_table .amt-out { color: #dc2626; font-weight: 700; }
+		#petty_cash_register_table .amt-in { color: var(--ewd-success, #15803d); font-weight: 700; }
+		#petty_cash_register_table .amt-out { color: var(--ewd-danger, #dc2626); font-weight: 700; }
 	</style>
 </head>
 <body class="page-header-fixed bg-1">

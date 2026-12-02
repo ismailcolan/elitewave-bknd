@@ -16,7 +16,7 @@ $backupCount = count($backups);
 <head>
     <?php include __DIR__ . '/include/title.php'; ?>
     <?php include __DIR__ . '/include/css_js.php'; ?>
-    <link href="stylesheets/ew-pages-v2.css?v=20261005dbbackup" rel="stylesheet" type="text/css" />
+    <link href="stylesheets/ew-pages-v2.css?v=20261201t" rel="stylesheet" type="text/css" />
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
 </head>
 <body class="page-header-fixed bg-1">

@@ -52,7 +52,7 @@ th.table-title.sorting {
     width: 56%;
     float: right;
     text-align: right;
-    color: #5f5f5f;
+    color: var(--ewd-text2, #5f5f5f);
 }
 }
 </style>

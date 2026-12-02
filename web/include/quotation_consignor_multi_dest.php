@@ -3,6 +3,19 @@
 require_once __DIR__ . '/vehicle_type_helpers.php';
 require_once __DIR__ . '/quotation_multi_mode.php';
 
+/** Cap destination rows on Master Quotation + Multi Destination Quotation (server + UI). */
+if (!defined('QUOTATION_DESTINATION_MAX_ROWS')) {
+	define('QUOTATION_DESTINATION_MAX_ROWS', 2000);
+}
+if (!defined('QUOTATION_DEST_MASTER_MAX_ROWS')) {
+	define('QUOTATION_DEST_MASTER_MAX_ROWS', QUOTATION_DESTINATION_MAX_ROWS);
+}
+
+function quotation_destination_max_rows()
+{
+	return (int) (defined('QUOTATION_DESTINATION_MAX_ROWS') ? QUOTATION_DESTINATION_MAX_ROWS : 2000);
+}
+
 function quotation_consignor_multi_dest_quote_types()
 {
 	return array(
@@ -324,6 +337,10 @@ function quotation_parse_destination_rows_from_post($conn, $payload)
 	}
 	if ($rows === array()) {
 		return array('ok' => false, 'message' => 'Add at least one complete destination row.');
+	}
+	$max_rows = quotation_destination_max_rows();
+	if (count($rows) > $max_rows) {
+		return array('ok' => false, 'message' => 'Maximum ' . $max_rows . ' destination rows allowed.');
 	}
 	return array('ok' => true, 'rows' => $rows);
 }

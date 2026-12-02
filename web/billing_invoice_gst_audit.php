@@ -32,9 +32,9 @@ $rows = billing_invoice_gst_audit_mismatch_rows($conn, $filters);
     <style>
         body { font-family: sans-serif; margin: 24px; }
         table { border-collapse: collapse; width: 100%; margin-top: 16px; }
-        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; font-size: 14px; }
-        th { background: #f4f4f4; }
-        .note { max-width: 720px; color: #444; line-height: 1.5; }
+        th, td { border: 1px solid var(--ewd-border, #ccc); padding: 8px; text-align: left; font-size: 14px; }
+        th { background: var(--ewd-surface, #f4f4f4); }
+        .note { max-width: 720px; color: var(--ewd-text2, #444); line-height: 1.5; }
     </style>
 </head>
 <body>

@@ -81,7 +81,7 @@ mysqli_query($conn, 'UPDATE user_registrations SET read_status = 1 WHERE read_st
                 width: 56%;
                 float: right;
                 text-align: right;
-                color: #5f5f5f;
+                color: var(--ewd-text2, #5f5f5f);
             }
         }
     </style>

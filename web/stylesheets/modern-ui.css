@@ -21,15 +21,15 @@
   --ew-teal-dark:   #0E7490;
   --ew-orange:      #EA580C;
   --ew-green:       #16A34A;
-  --ew-page-bg:     #F1F3F7;
-  --ew-card-bg:     #ffffff;
-  --ew-text:        #1A2332;
-  --ew-text-secondary:#475569;
-  --ew-text-muted:  #6B7A8D;
-  --ew-border:      #D8DDE5;
-  --ew-border-light:#E9ECF0;
-  --rail-bg:        #DDE7F0;
-  --panel-border:   #C5D3E0;
+  --ew-page-bg:     var(--ewd-surface, #F1F3F7);
+  --ew-card-bg:     var(--ewd-card, #ffffff);
+  --ew-text:        var(--ewd-text, #1A2332);
+  --ew-text-secondary:var(--ewd-text2, #475569);
+  --ew-text-muted:  var(--ewd-muted, #6B7A8D);
+  --ew-border:      var(--ewd-border, #D8DDE5);
+  --ew-border-light:var(--ewd-border, #E9ECF0);
+  --rail-bg:        var(--ewd-surface, #DDE7F0);
+  --panel-border:   var(--ewd-info-soft, #C5D3E0);
   --ew-radius-sm:   8px;
   --ew-radius:      12px;
   --ew-radius-lg:   16px;
@@ -126,13 +126,13 @@ table.dataTable thead th,
 table.dataTable thead td,
 .dataTable thead th,
 .dataTable thead td {
-  background: var(--rail-bg, #DDE7F0) !important;
+  background: var(--rail-bg, var(--ewd-surface, #DDE7F0)) !important;
   border-bottom: none !important;
   font-weight: 700 !important;
   font-size: 11px !important;
   text-transform: uppercase !important;
   letter-spacing: 0.04em !important;
-  color: var(--ew-text, #1A2332) !important;
+  color: var(--ew-text, var(--ewd-text, #1A2332)) !important;
   padding: 8px 8px !important;
   white-space: nowrap;
   vertical-align: middle;
@@ -145,7 +145,7 @@ table.dataTable thead td,
   background: transparent !important;
 }
 .table > tbody > tr:hover > td {
-  background: #F7F9FC !important;
+  background: var(--ewd-surface, #F7F9FC) !important;
 }
 .table > tbody > tr:last-child > td { border-bottom: none !important; }
 
@@ -181,7 +181,7 @@ table.dataTable tbody th,
   border-top: none !important;
   border-left: none !important;
   border-right: none !important;
-  border-bottom: 1px solid var(--ew-border-light, #E9ECF0) !important;
+  border-bottom: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0)) !important;
 }
 
 table.dataTable tbody tr:last-child td,
@@ -236,8 +236,8 @@ table.dataTable thead th,
 table.dataTable thead td,
 .dataTable thead th,
 .dataTable thead td {
-  background: var(--rail-bg, #DDE7F0) !important;
-  color: var(--ew-navy, #0A1E3D) !important;
+  background: var(--rail-bg, var(--ewd-surface, #DDE7F0)) !important;
+  color: var(--ew-navy, var(--ewd-text, #0A1E3D)) !important;
   font-weight: 700 !important;
   border-bottom: none !important;
 }
@@ -253,8 +253,8 @@ table.dataTable tbody td,
 th.table-title,
 .widget-container table thead th,
 .widget-container .dataTable thead th {
-  background: var(--rail-bg, #DDE7F0) !important;
-  color:  var(--ew-navy, #0A1E3D) !important;
+  background: var(--rail-bg, var(--ewd-surface, #DDE7F0)) !important;
+  color:  var(--ew-navy, var(--ewd-text, #0A1E3D)) !important;
   font-weight: 700 !important;
   font-size: 11px !important;
   text-transform: uppercase !important;
@@ -357,7 +357,7 @@ table.dataTable tbody td .form-control.text-right,
   font-size: 0.85rem !important;
   font-family: var(--ew-font) !important;
   color: var(--ew-text) !important;
-  background: #fff !important;
+  background: var(--ewd-card, #fff) !important;
   transition: border-color var(--ew-transition), box-shadow var(--ew-transition);
   box-shadow: none !important;
   height: 34px !important;
@@ -371,7 +371,7 @@ table.dataTable tbody td .form-control.text-right,
 .form-control[disabled],
 .form-control[readonly]:not(.ew-date-field):not([data-ew-datepicker]),
 fieldset[disabled] .form-control {
-  background: #F5F6F8 !important;
+  background: var(--ewd-surface, #F5F6F8) !important;
   cursor: not-allowed;
   color: var(--ew-text-muted) !important;
 }
@@ -417,7 +417,7 @@ select.select2-offscreen {
 .select2-container-multi .select2-choices {
   border: 1.5px solid var(--ew-border) !important;
   border-radius: var(--ew-radius-sm) !important;
-  background: #fff !important;
+  background: var(--ewd-card, #fff) !important;
   box-shadow: none !important;
 }
 .select2-container .select2-choice {
@@ -463,13 +463,13 @@ p.error {
 
 label.error,
 label.field-inline-error {
-  color: var(--ew-validation, #DD111E) !important;
+  color: var(--ew-validation, var(--ewd-danger, #DD111E)) !important;
 }
 
 /* ── Input Group / Datepicker Icon Fix ───────────────────── */
 .input-group .form-control { border-radius: 0 !important; }
 .input-group-addon {
-  background: #F5F6F8 !important;
+  background: var(--ewd-surface, #F5F6F8) !important;
   border: 1.5px solid var(--ew-border) !important;
   color: var(--ew-text-muted) !important;
   display: table-cell !important;
@@ -518,7 +518,7 @@ label.field-inline-error {
   width: 1% !important;
   cursor: pointer;
   border-left: 1.5px solid var(--ew-border) !important;
-  background: #F5F6F8 !important;
+  background: var(--ewd-surface, #F5F6F8) !important;
   padding: 0 10px !important;
   vertical-align: middle !important;
   position: relative !important;
@@ -586,10 +586,10 @@ label.field-inline-error {
   width: 32px;
 }
 .datepicker-dropdown .datepicker-days thead tr:nth-child(2) th {
-  background: #f8fafc !important;
-  color: #64748b !important;
+  background: var(--ewd-surface, #f8fafc) !important;
+  color: var(--ewd-muted, #64748b) !important;
   border: none !important;
-  border-bottom: 1px solid #e2e8f0 !important;
+  border-bottom: 1px solid var(--ewd-border, #e2e8f0) !important;
   padding: 8px 4px !important;
   font-weight: 600 !important;
   font-size: 11px !important;
@@ -654,11 +654,11 @@ label.field-inline-error {
 .btn-info:hover { background: var(--ew-teal-dark) !important; color: #fff !important; }
 
 .btn-default {
-  background: #F1F3F7 !important;
+  background: var(--ewd-surface, #F1F3F7) !important;
   color: var(--ew-text) !important;
   border: 1px solid var(--ew-border) !important;
 }
-.btn-default:hover { background: #E2E5EB !important; color: var(--ew-text) !important; }
+.btn-default:hover { background: var(--ewd-surface, #E2E5EB) !important; color: var(--ew-text) !important; }
 
 .btn-sm { padding: 4px 10px !important; font-size: 0.78rem !important; border-radius: 6px !important; }
 .btn-lg { padding: 10px 20px !important; font-size: 0.9rem !important; }
@@ -685,7 +685,7 @@ div.dataTables_wrapper .dataTables_filter input {
   font-family: var(--ew-font);
   font-size: 0.85rem;
   color: var(--ew-text) !important;
-  background: #fff !important;
+  background: var(--ewd-card, #fff) !important;
 }
 .dataTables_wrapper .dataTables_info {
   padding: 12px 0;
@@ -703,7 +703,7 @@ div.dt-buttons .dt-button {
   padding: 6px 14px;
   margin-right: 6px;
   color: var(--ew-text) !important;
-  background: #fff !important;
+  background: var(--ewd-card, #fff) !important;
 }
 div.dt-buttons .dt-button:hover {
   background: var(--ew-navy) !important;
@@ -739,7 +739,7 @@ div.dt-buttons .dt-button:hover {
 .modal-body { padding: 18px 20px; color: var(--ew-text) !important; }
 
 .modal-footer {
-  background: #F7F9FC !important;
+  background: var(--ewd-surface, #F7F9FC) !important;
   border-top: 1px solid var(--ew-border-light) !important;
   padding: 16px 24px !important;
 }
@@ -760,31 +760,31 @@ div.dt-buttons .dt-button:hover {
 
 .badge-transit {
   display: inline-block; padding: 4px 12px; border-radius: 999px;
-  background: #EFF6FF !important; color: #1E5CB3 !important;
+  background: var(--ewd-surface, #EFF6FF) !important; color: var(--ewd-info, #1E5CB3) !important;
   font-size: 0.72rem; font-weight: 600;
 }
 .badge-delivered {
   display: inline-block; padding: 4px 12px; border-radius: 999px;
-  background: #ECFDF5 !important; color: #16A34A !important;
+  background: var(--ewd-surface, #ECFDF5) !important; color: var(--ewd-success, #16A34A) !important;
   font-size: 0.72rem; font-weight: 600;
 }
 .badge-pending {
   display: inline-block; padding: 4px 12px; border-radius: 999px;
-  background: #FEF3C7 !important; color: #D97706 !important;
+  background: var(--ewd-warning-soft, #FEF3C7) !important; color: var(--ewd-warning, #D97706) !important;
   font-size: 0.72rem; font-weight: 600;
 }
 .badge-cancelled {
   display: inline-block; padding: 4px 12px; border-radius: 999px;
-  background: #FEE2E2 !important; color: var(--ew-accent) !important;
+  background: var(--ewd-danger-soft, #FEE2E2) !important; color: var(--ew-accent) !important;
   font-size: 0.72rem; font-weight: 600;
 }
 
 /* ── Alerts ───────────────────────────────────────────────── */
 .alert { border: none !important; border-radius: var(--ew-radius) !important; padding: 14px 18px !important; font-size: 0.85rem; }
-.alert-success { background: #ECFDF5 !important; color: #166534 !important; border-left: 4px solid var(--ew-green) !important; }
-.alert-danger, .alert-error { background: #FEF2F2 !important; color: #991B1B !important; border-left: 4px solid var(--ew-accent) !important; }
-.alert-warning { background: #FFFBEB !important; color: #92400E !important; border-left: 4px solid #D97706 !important; }
-.alert-info { background: #EFF6FF !important; color: #1E40AF !important; border-left: 4px solid var(--ew-teal) !important; }
+.alert-success { background: var(--ewd-surface, #ECFDF5) !important; color: var(--ewd-success, #166534) !important; border-left: 4px solid var(--ew-green) !important; }
+.alert-danger, .alert-error { background: var(--ewd-surface, #FEF2F2) !important; color: var(--ewd-danger, #991B1B) !important; border-left: 4px solid var(--ew-accent) !important; }
+.alert-warning { background: var(--ewd-surface, #FFFBEB) !important; color: var(--ewd-warning, #92400E) !important; border-left: 4px solid #D97706 !important; }
+.alert-info { background: var(--ewd-surface, #EFF6FF) !important; color: var(--ewd-info, #1E40AF) !important; border-left: 4px solid var(--ew-teal) !important; }
 
 /* ── Dropdowns ────────────────────────────────────────────── */
 .dropdown-menu {
@@ -792,7 +792,7 @@ div.dt-buttons .dt-button:hover {
   border-radius: var(--ew-radius) !important;
   box-shadow: var(--ew-shadow-lg) !important;
   padding: 6px !important;
-  background: #fff !important;
+  background: var(--ewd-card, #fff) !important;
 }
 .dropdown-menu > li > a {
   padding: 8px 14px !important;
@@ -814,7 +814,7 @@ div.dt-buttons .dt-button:hover {
   margin: 0 2px;
   color: var(--ew-text) !important;
   font-weight: 600;
-  background: #fff !important;
+  background: var(--ewd-card, #fff) !important;
 }
 .pagination > li > a:hover {
   background: var(--ew-navy) !important;
@@ -846,14 +846,14 @@ div.dt-buttons .dt-button:hover {
 .nav-tabs > li.active > a:focus {
   color: var(--ew-navy) !important;
   font-weight: 700;
-  background: #fff !important;
+  background: var(--ewd-card, #fff) !important;
   border: 1px solid var(--ew-border) !important;
-  border-bottom-color: #fff !important;
+  border-bottom-color: var(--ewd-border-light, #fff) !important;
 }
 
 /* ── Well ─────────────────────────────────────────────────── */
 .well {
-  background: #F7F9FC !important;
+  background: var(--ewd-surface, #F7F9FC) !important;
   border: 1px solid var(--ew-border-light) !important;
   border-radius: var(--ew-radius) !important;
   box-shadow: none !important;
@@ -862,7 +862,7 @@ div.dt-buttons .dt-button:hover {
 /* ── Loading Overlay ──────────────────────────────────────── */
 .loading-page {
   position: fixed; inset: 0;
-  background: rgba(255,255,255,.88) !important;
+  background: var(--ewd-card, rgba(255,255,255,.88)) !important;
   backdrop-filter: blur(4px);
   z-index: 99999;
   display: none;
@@ -882,7 +882,7 @@ div.dt-buttons .dt-button:hover {
 
 .form-data-saving {
   position: fixed; inset: 0;
-  background: rgba(255,255,255,.88) !important;
+  background: var(--ewd-card, rgba(255,255,255,.88)) !important;
   backdrop-filter: blur(4px);
   z-index: 99999;
   display: flex; align-items: center; justify-content: center;
@@ -909,7 +909,7 @@ input[type="file"] {
   font-family: var(--ew-font) !important;
   font-size: 0.85rem !important;
   color: var(--ew-text) !important;
-  background: #fff !important;
+  background: var(--ewd-card, #fff) !important;
 }
 input[type="file"]::-webkit-file-upload-button {
   font-family: var(--ew-font) !important;
@@ -985,8 +985,8 @@ input[type="file"]::file-selector-button:hover {
 .egcn-shell,
 .egen-shell,
 .tss-shell {
-  background: #fff;
-  border: 1px solid #e2e8f0;
+  background: var(--ewd-card, #fff);
+  border: 1px solid var(--ewd-border, #e2e8f0);
   border-radius: 12px;
   box-shadow: 0 4px 24px rgba(15, 23, 42, .06);
   overflow: hidden;
@@ -1035,8 +1035,8 @@ input[type="file"]::file-selector-button:hover {
 /* Transaction / status list tables — rail headers (overrides page inline light styles) */
 .trans_list_table thead th,
 #ts_status_table thead th {
-  background: var(--rail-bg, #DDE7F0) !important;
-  color: var(--ew-text, #1A2332) !important;
+  background: var(--rail-bg, var(--ewd-surface, #DDE7F0)) !important;
+  color: var(--ew-text, var(--ewd-text, #1A2332)) !important;
   border: none !important;
   border-right: 1px solid var(--panel-border, #C5D3E0) !important;
   border-bottom: none !important;
@@ -1149,7 +1149,7 @@ input[type="file"]::file-selector-button:hover {
 .tss-list-header .btn,
 .tss-list-header a.btn,
 .txn-btn-add {
-  background: #fff !important;
+  background: var(--ewd-card, #fff) !important;
   border: none !important;
   color: var(--ew-navy) !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
@@ -1161,7 +1161,7 @@ input[type="file"]::file-selector-button:hover {
 .tss-list-header .btn:hover,
 .tss-list-header a.btn:hover,
 .txn-btn-add:hover {
-  background: #f8fafc !important;
+  background: var(--ewd-surface, #f8fafc) !important;
   color: var(--ew-navy) !important;
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, .16);
@@ -1202,10 +1202,10 @@ input[type="file"]::file-selector-button:hover {
   padding: 14px 20px;
   font-size: 12px !important;
   font-weight: 700 !important;
-  color: #334155 !important;
+  color: var(--ewd-link, #334155) !important;
   text-transform: uppercase;
   letter-spacing: .05em;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--ewd-border, #e2e8f0);
   line-height: 1.4;
 }
 
@@ -1222,8 +1222,8 @@ input[type="file"]::file-selector-button:hover {
 .egcn-panel-footer,
 .egen-panel-footer,
 .tss-footer {
-  border-top: 1px solid #e2e8f0;
-  background: #f8fafc;
+  border-top: 1px solid var(--ewd-border, #e2e8f0);
+  background: var(--ewd-surface, #f8fafc);
   padding: 16px 20px;
   display: flex;
   justify-content: flex-end;
@@ -1286,8 +1286,8 @@ input[type="file"]::file-selector-button:hover {
 #trip_list_table th,
 #gcn_items_table th,
 #expense_lines_table th {
-  background: var(--rail-bg, #DDE7F0) !important;
-  color: var(--ew-text, #1A2332) !important;
+  background: var(--rail-bg, var(--ewd-surface, #DDE7F0)) !important;
+  color: var(--ew-text, var(--ewd-text, #1A2332)) !important;
   font-size: 11px !important;
   font-weight: 700 !important;
   text-transform: uppercase;
@@ -1346,8 +1346,8 @@ input[type="file"]::file-selector-button:hover {
    ============================================================ */
 
 .widget-container {
-  background: #fff !important;
-  border: 1px solid #e2e8f0 !important;
+  background: var(--ewd-card, #fff) !important;
+  border: 1px solid var(--ewd-border, #e2e8f0) !important;
   border-radius: 12px !important;
   box-shadow: 0 4px 24px rgba(15, 23, 42, .06) !important;
   overflow: hidden;
@@ -1419,7 +1419,7 @@ input[type="file"]::file-selector-button:hover {
   white-space: nowrap !important;
   box-sizing: border-box !important;
   font-family: var(--ew-font) !important;
-  background: #fff !important;
+  background: var(--ewd-card, #fff) !important;
   border: none !important;
   color: var(--ew-navy) !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, .12) !important;
@@ -1429,7 +1429,7 @@ input[type="file"]::file-selector-button:hover {
 .widget-container .heading span.align-right a:hover,
 .widget-container .heading span.align-right .btn:hover,
 .widget-container .heading .align-right a:hover {
-  background: #f8fafc !important;
+  background: var(--ewd-surface, #f8fafc) !important;
   color: var(--ew-navy) !important;
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, .16) !important;

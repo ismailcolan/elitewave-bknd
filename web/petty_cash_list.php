@@ -23,8 +23,8 @@ $list_rows = petty_cash_fetch_list($conn, true);
 
 		#petty_cash_list_table { font-size: 13px; margin-bottom: 0; width: 100% !important; }
 		#petty_cash_list_table th {
-			background: var(--rail-bg, #DDE7F0) !important;
-			color: var(--ew-text, #1A2332) !important;
+			background: var(--rail-bg, var(--ewd-surface, #DDE7F0)) !important;
+			color: var(--ew-text, var(--ewd-text, #1A2332)) !important;
 			font-size: 11px;
 			font-weight: 700;
 			white-space: nowrap;
@@ -36,24 +36,24 @@ $list_rows = petty_cash_fetch_list($conn, true);
 			vertical-align: middle;
 			padding: 6px 6px;
 			border: none !important;
-			border-bottom: 1px solid #e9ecef !important;
-			background: #fff;
+			border-bottom: 1px solid var(--ewd-border, #e9ecef) !important;
+			background: var(--ewd-card, #fff);
 		}
-		#petty_cash_list_table tbody tr:nth-child(even) td { background: #f9fafb; }
+		#petty_cash_list_table tbody tr:nth-child(even) td { background: var(--ewd-surface, #f9fafb); }
 		#petty_cash_list_table .num { text-align: right; white-space: nowrap; }
 		#petty_cash_list_table .amt-in {
-			color: #15803d;
+			color: var(--ewd-success, #15803d);
 			font-weight: 700;
 		}
 		#petty_cash_list_table .amt-out {
-			color: #dc2626;
+			color: var(--ewd-danger, #dc2626);
 			font-weight: 700;
 		}
 		#petty_cash_list_table .badge-receipt {
-			background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;
+			background: var(--ewd-success-soft, #dcfce7); color: var(--ewd-success, #166534); padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;
 		}
 		#petty_cash_list_table .badge-payment {
-			background: #fee2e2; color: #991b1b; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;
+			background: var(--ewd-danger-soft, #fee2e2); color: var(--ewd-danger, #991b1b); padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;
 		}
 		#petty_cash_list_table th.col-actions,
 		#petty_cash_list_table td.col-actions {
@@ -76,12 +76,12 @@ $list_rows = petty_cash_fetch_list($conn, true);
 			font-size: 14px;
 			line-height: 1;
 		}
-		#petty_cash_list_table .col-actions .act-edit { background: #fef3c7; color: #d97706; }
-		#petty_cash_list_table .col-actions .act-edit:hover { background: #fde68a; color: #b45309; }
-		#petty_cash_list_table .col-actions .act-view { background: #e8edf3; color: #0A1E3D; }
-		#petty_cash_list_table .col-actions .act-view:hover { background: #d5dde8; }
-		#petty_cash_list_table .col-actions .act-delete { background: #fee2e2; color: #dc2626; }
-		#petty_cash_list_table .col-actions .act-delete:hover { background: #fecaca; color: #b91c1c; }
+		#petty_cash_list_table .col-actions .act-edit { background: var(--ewd-warning-soft, #fef3c7); color: var(--ewd-warning, #d97706); }
+		#petty_cash_list_table .col-actions .act-edit:hover { background: var(--ewd-warning-soft, #fde68a); color: var(--ewd-warning, #b45309); }
+		#petty_cash_list_table .col-actions .act-view { background: var(--ewd-surface, #e8edf3); color: var(--ewd-text, #0A1E3D); }
+		#petty_cash_list_table .col-actions .act-view:hover { background: var(--ewd-surface3, #d5dde8); }
+		#petty_cash_list_table .col-actions .act-delete { background: var(--ewd-danger-soft, #fee2e2); color: var(--ewd-danger, #dc2626); }
+		#petty_cash_list_table .col-actions .act-delete:hover { background: var(--ewd-danger-soft, #fecaca); color: var(--ewd-danger, #b91c1c); }
 
 		.pc-view-meta {
 			display: grid;
@@ -94,24 +94,24 @@ $list_rows = petty_cash_fetch_list($conn, true);
 			font-weight: 700;
 			text-transform: uppercase;
 			letter-spacing: .04em;
-			color: #64748b;
+			color: var(--ewd-muted, #64748b);
 			margin: 0 0 4px;
 		}
 		.pc-view-meta dd {
 			margin: 0;
 			font-size: 14px;
 			font-weight: 600;
-			color: #0f172a;
+			color: var(--ewd-text, #0f172a);
 		}
 		.pc-view-desc {
 			margin: 0 0 16px;
 			padding: 12px 14px;
-			background: #f8fafc;
-			border: 1px solid #e2e8f0;
+			background: var(--ewd-surface, #f8fafc);
+			border: 1px solid var(--ewd-border, #e2e8f0);
 			border-radius: 8px;
 			font-size: 13px;
 			line-height: 1.5;
-			color: #334155;
+			color: var(--ewd-link, #334155);
 		}
 		@media (max-width: 640px) {
 			.pc-view-meta { grid-template-columns: 1fr; }

@@ -40,18 +40,18 @@ $status_options = array(
 			font-weight: 600;
 			font-size: 13px;
 			margin-bottom: 6px;
-			color: #333;
+			color: var(--ewd-text, #333);
 		}
-		.required-star { color: #DD111E; font-weight: bold; }
+		.required-star { color: var(--ewd-danger, #DD111E); font-weight: bold; }
 		.filter-form-wrap { width: 100%; }
 		.filter-section select.filter-select {
 			display: block;
 			width: 100% !important;
 			height: 38px !important;
 			min-height: 38px;
-			border: 1px solid #D8DDE5;
+			border: 1px solid var(--ewd-border, #D8DDE5);
 			border-radius: 8px;
-			background: #fff;
+			background: var(--ewd-card, #fff);
 			padding: 4px 8px;
 		}
 		.table-scroll-wrapper {
@@ -63,8 +63,8 @@ $status_options = array(
 		#report_table th {
 			position: sticky;
 			top: 0;
-			background: var(--rail-bg, #DDE7F0);
-			color: var(--ew-text, #1A2332);
+			background: var(--rail-bg, var(--ewd-surface, #DDE7F0));
+			color: var(--ew-text, var(--ewd-text, #1A2332));
 			font-size: 11px;
 			font-weight: 700;
 			white-space: nowrap;
@@ -85,26 +85,26 @@ $status_options = array(
 		#report_table tbody td:first-child {
 			position: sticky;
 			left: 0;
-			background: #fff;
+			background: var(--ewd-card, #fff);
 			z-index: 5;
 			font-weight: 600;
 		}
-		#report_table tbody tr:hover td:first-child { background: #f0f4f8; }
-		#report_table tbody tr:nth-child(even) td:first-child { background: #f9fafb; }
+		#report_table tbody tr:hover td:first-child { background: var(--ewd-surface, #f0f4f8); }
+		#report_table tbody tr:nth-child(even) td:first-child { background: var(--ewd-surface, #f9fafb); }
 		.btn-export-excel.ew-btn-v2 { margin-left: 8px; }
 		.ew-page-v2--mis-report .btn1 { margin-top: 0 !important; }
 		.btn-export-excel i { margin-right: 5px; }
 		.ew-page-v2 .report-count {
 			font-size: 13px;
 			font-weight: 600;
-			color: #64748B;
+			color: var(--ewd-muted, #64748B);
 		}
 		.ew-page-v2 .filter-section {
 			border: none;
 			padding: 0 24px 24px;
 		}
-		.days-pending-high { color: #B91C1C; font-weight: 700; }
-		.days-pending-mid { color: #B45309; font-weight: 600; }
+		.days-pending-high { color: var(--ewd-danger, #B91C1C); font-weight: 700; }
+		.days-pending-mid { color: var(--ewd-warning, #B45309); font-weight: 600; }
 	</style>
 </head>
 <body class="page-header-fixed bg-1">

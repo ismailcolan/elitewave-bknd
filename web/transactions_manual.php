@@ -47,18 +47,18 @@ if ($booking_clients_json === false) {
 		.save-button { font-size: 13px !important; padding: 10px 17px !important; }
 		.cancel-button { font-size: 13px !important; padding: 10px 17px !important; }
 		#grn_details .con_name_val1, #grn_details .con_name_val2 { display: none !important; }
-		.req-star { color: #DD111E; margin-left: 3px; }
+		.req-star { color: var(--ewd-danger, #DD111E); margin-left: 3px; }
 		.booking-split-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
 		.booking-split-col { min-width: 0; }
 		.booking-split-row .payment-gst-panel { display: flex; flex-direction: column; width: 100%; margin-bottom: 0; }
-		.payment-gst-panel .amount-in-words-block { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #e8ebf0; }
+		.payment-gst-panel .amount-in-words-block { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--ewd-border, #e8ebf0); }
 		.ew-field .v_label { display: block; width: 100%; margin-bottom: 8px; text-align: left; }
 		.ew-field > .df { width: 100%; padding: 0; }
 		.booking-goods-col .ew-field .form-control { margin: 0; }
 		.pkg-action-col { width: 48px; min-width: 48px; }
-		.pkg-row-action .pkg-row-btn { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; cursor: pointer; padding: 0; }
-		.pkg-row-action .pkg-row-btn.is-add { color: #059669; border-color: #86efac; }
-		.pkg-row-action .pkg-row-btn.is-remove { color: #dc2626; border-color: #fca5a5; }
+		.pkg-row-action .pkg-row-btn { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 1px solid #cbd5e1; border-radius: 6px; background: var(--ewd-card, #fff); cursor: pointer; padding: 0; }
+		.pkg-row-action .pkg-row-btn.is-add { color: var(--ewd-success, #059669); border-color: var(--ewd-border, #86efac); }
+		.pkg-row-action .pkg-row-btn.is-remove { color: var(--ewd-danger, #dc2626); border-color: #fca5a5; }
 		.payment-gst-panel .text-right, .payment-gst-panel .amt-col, .payment-gst-panel input.text-right, .payment-gst-panel th.text-right, .payment-gst-panel td.text-right { text-align: right !important; }
 		.invoice_exist {
 			border: 1px solid #e71717 !important;
@@ -257,7 +257,7 @@ if ($booking_clients_json === false) {
 
 		.attach_required:after {
 			content: "This field is required.";
-			color: #d9534f;
+			color: var(--ewd-danger, #d9534f);
 			position: relative;
 			display: block;
 			margin: 0;
@@ -270,7 +270,7 @@ if ($booking_clients_json === false) {
 
 		.con_name_val1:after {
 			content: "Select Consignor";
-			color: #d9534f;
+			color: var(--ewd-danger, #d9534f);
 			position: relative;
 			display: block;
 			margin: 0;
@@ -282,7 +282,7 @@ if ($booking_clients_json === false) {
 
 		.con_name_val2:after {
 			content: "Select Consignee";
-			color: #d9534f;
+			color: var(--ewd-danger, #d9534f);
 			position: relative;
 			display: block;
 			margin: 0;
@@ -333,8 +333,8 @@ if ($booking_clients_json === false) {
 		.payment-gst-panel .gst-config-block {
 			margin: 12px 0 0;
 			padding: 10px 12px;
-			background: #f8f9fb;
-			border: 1px solid #e8ebf0;
+			background: var(--ewd-surface, #f8f9fb);
+			border: 1px solid var(--ewd-border, #e8ebf0);
 			border-radius: 4px;
 		}
 
@@ -356,23 +356,23 @@ if ($booking_clients_json === false) {
 		.payment-gst-panel .gst-breakup-block {
 			margin-top: 12px;
 			padding-top: 10px;
-			border-top: 1px dashed #ddd;
+			border-top: 1px dashed var(--ewd-border, #ddd);
 		}
 
 		.payment-gst-panel .gst-breakup-title {
 			font-size: 13px;
 			font-weight: 600;
 			margin: 0 0 8px;
-			color: #333;
+			color: var(--ewd-text, #333);
 		}
 
 		.payment-gst-panel .gst-breakup-table tbody tr:last-child td {
-			background: #f3f6fa;
+			background: var(--ewd-surface, #f3f6fa);
 			font-weight: 600;
 		}
 
 		.payment-gst-panel .rate-empty {
-			color: #bbb;
+			color: var(--ewd-muted, #bbb);
 		}
 
 		.booking-footer-section {
@@ -386,8 +386,8 @@ if ($booking_clients_json === false) {
 		}
 
 		.booking-panel {
-			background: #fff;
-			border: 1px solid #e5e7eb;
+			background: var(--ewd-card, #fff);
+			border: 1px solid var(--ewd-border, #e5e7eb);
 			border-radius: 6px;
 			padding: 12px 14px;
 			height: 100%;
@@ -396,20 +396,20 @@ if ($booking_clients_json === false) {
 		.booking-panel-title {
 			margin: 0 0 8px;
 			font-weight: 600;
-			color: #374151;
+			color: var(--ewd-text2, #374151);
 		}
 
 		.booking-panel-hint {
 			margin: 0 0 10px;
 			font-size: 12px;
-			color: #9ca3af;
+			color: var(--ewd-muted, #9ca3af);
 			line-height: 1.4;
 		}
 
 		.signature-canvas-wrap {
-			border: 1px dashed #d1d5db;
+			border: 1px dashed var(--ewd-border, #d1d5db);
 			border-radius: 6px;
-			background: #fff;
+			background: var(--ewd-card, #fff);
 			min-height: 130px;
 			overflow: hidden;
 			position: relative;
@@ -429,7 +429,7 @@ if ($booking_clients_json === false) {
 			width: 100% !important;
 			height: 130px !important;
 			border-radius: 4px;
-			background: #fafafa !important;
+			background: var(--ewd-surface, #fafafa) !important;
 		}
 
 		#signature img {
@@ -452,9 +452,9 @@ if ($booking_clients_json === false) {
 		.signature-saved-preview img {
 			max-width: 100%;
 			max-height: 100px;
-			border: 1px solid #e5e7eb;
+			border: 1px solid var(--ewd-border, #e5e7eb);
 			border-radius: 4px;
-			background: #fff;
+			background: var(--ewd-card, #fff);
 			padding: 4px;
 		}
 
@@ -471,7 +471,7 @@ if ($booking_clients_json === false) {
 		.upload-dropzone {
 			border: 1px dashed #cbd5e1;
 			border-radius: 6px;
-			background: #fafafa;
+			background: var(--ewd-surface, #fafafa);
 			padding: 14px 12px;
 			text-align: center;
 			cursor: pointer;
@@ -481,12 +481,12 @@ if ($booking_clients_json === false) {
 		.upload-dropzone:hover,
 		.upload-dropzone.is-dragover {
 			border-color: #94a3b8;
-			background: #f4f4f5;
+			background: var(--ewd-surface, #f4f4f5);
 		}
 
 		.upload-dropzone-inner i {
 			font-size: 22px;
-			color: #64748b;
+			color: var(--ewd-muted, #64748b);
 			display: block;
 			margin-bottom: 6px;
 		}
@@ -494,14 +494,14 @@ if ($booking_clients_json === false) {
 		.upload-dropzone-inner span {
 			display: block;
 			font-size: 12px;
-			color: #475569;
+			color: var(--ewd-text2, #475569);
 		}
 
 		.upload-dropzone-inner small {
 			display: block;
 			margin-top: 3px;
 			font-size: 10px;
-			color: #94a3b8;
+			color: var(--ewd-muted, #94a3b8);
 		}
 
 		.upload-preview-list {
@@ -514,19 +514,19 @@ if ($booking_clients_json === false) {
 			gap: 10px;
 			padding: 8px;
 			margin-bottom: 6px;
-			border: 1px solid #e5e7eb;
+			border: 1px solid var(--ewd-border, #e5e7eb);
 			border-radius: 6px;
-			background: #fff;
+			background: var(--ewd-card, #fff);
 		}
 
 		.upload-item-preview {
 			width: 48px;
 			height: 48px;
 			flex-shrink: 0;
-			border: 1px solid #e5e7eb;
+			border: 1px solid var(--ewd-border, #e5e7eb);
 			border-radius: 6px;
 			overflow: hidden;
-			background: #f3f4f6;
+			background: var(--ewd-surface, #f3f4f6);
 			display: flex;
 			align-items: center;
 			justify-content: center;
@@ -554,7 +554,7 @@ if ($booking_clients_json === false) {
 			display: block;
 			font-size: 13px;
 			font-weight: 500;
-			color: #111827;
+			color: var(--ewd-text, #111827);
 			white-space: nowrap;
 			overflow: hidden;
 			text-overflow: ellipsis;
@@ -563,7 +563,7 @@ if ($booking_clients_json === false) {
 		.upload-item-sub {
 			display: block;
 			font-size: 11px;
-			color: #9ca3af;
+			color: var(--ewd-muted, #9ca3af);
 			margin-top: 2px;
 		}
 
@@ -572,7 +572,7 @@ if ($booking_clients_json === false) {
 		}
 
 		.upload-item-remove {
-			color: #dc2626 !important;
+			color: var(--ewd-danger, #dc2626) !important;
 			padding: 4px 8px;
 			opacity: 1 !important;
 			cursor: pointer;
@@ -657,7 +657,7 @@ if ($booking_clients_json === false) {
 			.ew-page-v2--consignment .tabs,
 			.widget-container .tabs {
 				background: whitesmoke;
-				border-bottom: 1px solid #dddddd;
+				border-bottom: 1px solid var(--ewd-border, #dddddd);
 				table-layout: fixed;
 				width: 153%;
 			}
@@ -672,11 +672,11 @@ if ($booking_clients_json === false) {
 			}
 		}
 
-		.payment-gst-panel .gst-config-block { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #e8ebf0; }
+		.payment-gst-panel .gst-config-block { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--ewd-border, #e8ebf0); }
 		.payment-gst-panel .gst-breakup-block { margin-top: 12px; }
-		.payment-gst-panel .gst-breakup-title { font-size: 12px; font-weight: 600; margin-bottom: 8px; color: #334155; }
-		.payment-gst-panel .gst-breakup-note { display: block; font-size: 11px; color: #64748b; margin-top: 6px; }
-		.payment-gst-panel .amount-in-words-block { margin-top: 14px; padding-top: 14px; border-top: 1px dashed #e8ebf0; }
+		.payment-gst-panel .gst-breakup-title { font-size: 12px; font-weight: 600; margin-bottom: 8px; color: var(--ewd-link, #334155); }
+		.payment-gst-panel .gst-breakup-note { display: block; font-size: 11px; color: var(--ewd-muted, #64748b); margin-top: 6px; }
+		.payment-gst-panel .amount-in-words-block { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--ewd-border, #e8ebf0); }
 
 		@media (min-width: 576px) and (max-width: 767.98px) {
 			.pak_info_tblee {
@@ -694,7 +694,7 @@ if ($booking_clients_json === false) {
 			.ew-page-v2--consignment .tabs,
 			.widget-container .tabs {
 				background: whitesmoke;
-				border-bottom: 1px solid #dddddd;
+				border-bottom: 1px solid var(--ewd-border, #dddddd);
 				table-layout: fixed;
 				width: 153%;
 			}

@@ -60,7 +60,7 @@ div#dataTable1_length {
     width: 53%;
     float: right;
     text-align: right;
-    color: #5f5f5f;
+    color: var(--ewd-text2, #5f5f5f);
 }
 .rate_cl_tab{
 	margin: 0 auto;

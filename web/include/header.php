@@ -5,6 +5,7 @@ if (empty($_SESSION['user_id']) || empty($_SESSION['LAST_ACTIVITY']) || (time() 
 }
 require_once ('include/function.php');
 require_once ('include/ew_skeleton.php');
+require_once ('include/user_profile_helpers.php');
 ?>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,9 +25,9 @@ require_once ('include/ew_skeleton.php');
   --ew-primary:        #06416F;
   --ew-accent:         #DD111E;
   --ew-accent-deep:    #A50D17;
-  --ew-border:         #D8DDE5;
-  --ew-text:           #1A2332;
-  --ew-text-muted:     #6B7A8D;
+  --ew-border:         var(--ewd-border, #D8DDE5);
+  --ew-text:           var(--ewd-text, #1A2332);
+  --ew-text-muted:     var(--ewd-muted, #6B7A8D);
   --font-display:      'Space Grotesk', sans-serif;
 }
 
@@ -37,7 +38,7 @@ require_once ('include/ew_skeleton.php');
   left: 0;
   right: 0;
   height: var(--top-bar-h);
-  background: rgba(221, 231, 240, 0.62);
+  background: var(--ewd-surface, rgba(221, 231, 240, 0.62));
   border-bottom: 1px solid rgba(184, 201, 218, 0.9);
   display: flex;
   align-items: center;
@@ -87,7 +88,7 @@ body.page-header-fixed {
   height: 36px;
   border-radius: 8px;
   border: 1px solid rgba(6, 65, 111, 0.18);
-  background: #fff;
+  background: var(--ewd-card, #fff);
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -110,7 +111,7 @@ body.page-header-fixed {
   background: var(--ew-navy);
   transition: background 0.2s ease;
 }
-.top-bar .hamburger-btn:hover .hb-line { background: #fff; }
+.top-bar .hamburger-btn:hover .hb-line { background: var(--ewd-card, #fff); }
 
 /* ---- Logo ---- */
 .top-bar .app-logo {
@@ -120,6 +121,15 @@ body.page-header-fixed {
   display: block;
   object-fit: contain;
   flex-shrink: 0;
+}
+.tb-brand .ew-header-logo--dark {
+  display: none;
+}
+html.dark-theme .tb-brand .ew-header-logo--light {
+  display: none !important;
+}
+html.dark-theme .tb-brand .ew-header-logo--dark {
+  display: block !important;
 }
 
 /* ---- Spacer ---- */
@@ -180,7 +190,7 @@ body.page-header-fixed {
   position: fixed; top: 0; right: 0; bottom: 0;
   width: min(440px, 100%);
   display: flex; flex-direction: column;
-  background: #fff;
+  background: var(--ewd-card, #fff);
   border-left: 1px solid var(--ew-border);
   box-shadow: -24px 0 50px -30px rgba(11, 27, 54, .5);
   transform: translateX(105%);
@@ -208,7 +218,7 @@ body.page-header-fixed {
   flex: 0 0 34px; width: 34px; height: 34px;
   display: inline-flex; align-items: center; justify-content: center;
   border: 1px solid var(--ew-border); border-radius: 9px;
-  background: #fff; color: var(--ew-text);
+  background: var(--ewd-card, #fff); color: var(--ew-text);
   font-size: 20px; line-height: 1; cursor: pointer; padding: 0;
 }
 .ew-notif-drawer .ew-notif-x:hover { border-color: var(--ew-navy); color: var(--ew-navy); }
@@ -226,15 +236,15 @@ body.page-header-fixed {
   white-space: normal;
   transition: background 0.15s;
 }
-.ew-notif-drawer .ew-notif-item a:hover { background: #EEF4FA; }
+.ew-notif-drawer .ew-notif-item a:hover { background: var(--ewd-surface, #EEF4FA); }
 .ew-notif-drawer .ew-notif-icon {
   flex: 0 0 36px; width: 36px; height: 36px;
   border-radius: 10px;
   display: flex; align-items: center; justify-content: center;
-  background: #E3EDF7; color: var(--ew-navy);
+  background: var(--ewd-surface, #E3EDF7); color: var(--ew-navy);
 }
-.ew-notif-drawer .ew-notif-pickup .ew-notif-icon { background: #FDECEC; color: var(--ew-accent); }
-.ew-notif-drawer .ew-notif-inquiry .ew-notif-icon { background: #E6F6EC; color: #16A34A; }
+.ew-notif-drawer .ew-notif-pickup .ew-notif-icon { background: var(--ewd-surface, #FDECEC); color: var(--ew-accent); }
+.ew-notif-drawer .ew-notif-inquiry .ew-notif-icon { background: var(--ewd-surface, #E6F6EC); color: var(--ewd-success, #16A34A); }
 .ew-notif-drawer .ew-notif-icon i { font-size: 15px; color: inherit; }
 .ew-notif-drawer .ew-notif-body {
   flex: 1 1 auto; min-width: 0;
@@ -256,7 +266,7 @@ body.page-header-fixed {
   align-self: flex-start;
   font-size: 11px; font-weight: 600;
   color: var(--ew-navy);
-  background: #E3EDF7;
+  background: var(--ewd-surface, #E3EDF7);
   padding: 1px 7px; border-radius: 5px;
   font-variant-numeric: tabular-nums;
 }
@@ -268,24 +278,24 @@ body.page-header-fixed {
   display: flex; flex-direction: column; align-items: center; gap: 4px;
   padding: 48px 16px; text-align: center; color: var(--ew-text-muted);
 }
-.ew-notif-drawer .ew-notif-empty i { font-size: 28px; color: #B7C3D1; margin-bottom: 6px; }
+.ew-notif-drawer .ew-notif-empty i { font-size: 28px; color: var(--ewd-info, #B7C3D1); margin-bottom: 6px; }
 .ew-notif-drawer .ew-notif-empty span { font-size: 0.9rem; font-weight: 600; color: var(--ew-text); }
 .ew-notif-drawer .ew-notif-empty small { font-size: 12px; }
 .ew-notif-drawer .ew-notif-foot {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
   padding: 12px 14px;
   border-top: 1px solid var(--ew-border);
-  background: #F7F9FC;
+  background: var(--ewd-surface, #F7F9FC);
 }
 .ew-notif-drawer .ew-notif-foot a {
   display: flex; align-items: center; justify-content: center; gap: 5px;
   padding: 8px 6px;
   border: 1px solid var(--ew-border); border-radius: 9px;
-  background: #fff;
+  background: var(--ewd-card, #fff);
   font-size: 12px; font-weight: 600;
   color: var(--ew-navy); text-decoration: none; white-space: nowrap;
 }
-.ew-notif-drawer .ew-notif-foot a:hover { border-color: var(--ew-navy); background: #EEF4FA; }
+.ew-notif-drawer .ew-notif-foot a:hover { border-color: var(--ew-navy); background: var(--ewd-surface, #EEF4FA); }
 @media (prefers-reduced-motion: reduce) {
   .ew-notif-drawer, .ew-notif-scrim { transition: none; }
 }
@@ -323,7 +333,7 @@ body.ew-notif-open { overflow: hidden; }
 .top-bar .top-left:hover .user-name,
 .top-bar .top-left:hover .user-role,
 .top-bar .top-left:hover .user-caret { color: #fff; }
-.top-bar .top-left:hover .user-avatar { background: #fff; color: #06416F; }
+.top-bar .top-left:hover .user-avatar { background: var(--ewd-card, #fff); color: var(--ewd-link, #06416F); }
 
 .top-bar .user-avatar {
   width: 36px; height: 36px;
@@ -374,7 +384,7 @@ body.ew-notif-open { overflow: hidden; }
   top: 54px; right: 0;
   padding: 6px;
   left: auto;
-  background: #fff;
+  background: var(--ewd-card, #fff);
   border: 1px solid var(--ew-border);
   border-radius: 14px;
   box-shadow: 0 14px 40px rgba(6,65,111,.16);
@@ -395,7 +405,7 @@ body.ew-notif-open { overflow: hidden; }
   border-radius: 8px;
   transition: background 0.15s;
 }
-.top-bar .top-left .user-dropdown-menu li a:hover { background: #D6E4F2; color: var(--ew-navy); }
+.top-bar .top-left .user-dropdown-menu li a:hover { background: var(--ewd-info-soft, #D6E4F2); color: var(--ew-navy); }
 .top-bar .top-left .user-dropdown-menu li a i { color: var(--ew-text-muted); width: 16px; text-align: center; }
 
 .top-bar .top-left .user-dropdown-menu li:last-child a { color: var(--ew-accent); }
@@ -424,7 +434,8 @@ body.ew-notif-open { overflow: hidden; }
 <div class="top-bar" id="topBar">
 
   <a href="dashboard.php" class="tb-brand" style="display:flex;align-items:center;text-decoration:none;height:58px;">
-    <img src="./images/elitewave-light.png" class="app-logo" alt="Elite Wave 360" style="height: 85px;">
+    <img src="./images/elitewave-light.png" class="app-logo ew-header-logo ew-header-logo--light" alt="Elite Wave 360" style="height: 85px;">
+    <img src="./images/elw-dark-logo.webp" class="app-logo ew-header-logo ew-header-logo--dark" alt="Elite Wave 360" style="height: 85px;">
   </a>
 
   <button type="button" class="hamburger-btn" id="hamburgerBtn" onclick="toggleSidebar()" title="Toggle menu" aria-label="Toggle menu" aria-expanded="true">
@@ -464,33 +475,15 @@ body.ew-notif-open { overflow: hidden; }
         </div>
       </aside>
 
-    <?php if (!empty($ew_show_theme_toggle)): ?>
-      <button type="button"
-              class="ew-theme-toggle notif-bell hidden-xs"
-              id="ewThemeToggle"
-              title="Toggle light/dark mode"
-              aria-label="Toggle light/dark mode"
-              aria-pressed="false">
-        <i class="fa fa-moon-o ew-theme-icon-dark" aria-hidden="true"></i>
-        <i class="fa fa-sun-o ew-theme-icon-light" aria-hidden="true" style="display:none;"></i>
-      </button>
-    <?php endif; ?>
 
     <div class="header-divider"></div>
 
     <div class="top-left" id="userMenuToggle">
       <?php
       $username = get_user($conn, $_SESSION['user_id']);
-      $initial_src = preg_replace('/[^A-Za-z]/', '', (string) $username);
-      if (strlen($initial_src) >= 2) {
-        $user_initials = strtoupper(substr($initial_src, 0, 2));
-      } elseif ($initial_src !== '') {
-        $user_initials = strtoupper(substr($initial_src, 0, 1));
-      } else {
-        $user_initials = 'U';
-      }
+      $ew_header_profile = ew_user_profile_get($conn, (int) $_SESSION['user_id']);
+      echo ew_user_avatar_html($ew_header_profile, 'user-avatar');
       ?>
-      <div class="user-avatar"><?php echo htmlspecialchars($user_initials); ?></div>
       <div class="user-meta">
         <span class="user-name"><?php echo $username; ?></span>
         <span class="user-role">
@@ -508,10 +501,51 @@ body.ew-notif-open { overflow: hidden; }
       </div>
       <i class="fa fa-caret-down user-caret"></i>
 
-      <ul class="user-dropdown-menu">
-        <li><a href="change_password.php"><i class="fa fa-key"></i> Change Password</a></li>
-        <li><a href="logout.php"><i class="fa fa-sign-out"></i> Logout</a></li>
-      </ul>
+      <?php
+      $ew_acct_mail = '';
+      $ew_acct_q = mysqli_query($conn, "SELECT email FROM users WHERE user_id = " . (int) $_SESSION['user_id'] . " LIMIT 1");
+      if ($ew_acct_q && ($ew_acct_r = mysqli_fetch_assoc($ew_acct_q))) {
+        $ew_acct_mail = trim((string) $ew_acct_r['email']);
+      }
+      $ew_acct_roles = array('AD' => 'Administrator', 'DR' => 'Driver', 'CL' => 'Client');
+      $ew_acct_role = isset($ew_acct_roles[$_SESSION['role']]) ? $ew_acct_roles[$_SESSION['role']] : 'User';
+      $ew_acct_chev = '<svg class="ew-acct-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+      ?>
+      <!-- Account menu: look in stylesheets/ew-account.css -->
+      <div class="user-dropdown-menu ew-acct-menu" role="menu" aria-label="Account">
+        <div class="ew-acct-head">
+          <?php echo ew_user_avatar_html($ew_header_profile); ?>
+          <span class="ew-acct-who">
+            <span class="ew-acct-name"><?php echo htmlspecialchars((string) $username); ?></span>
+            <span class="ew-acct-role"><?php echo $ew_acct_role; ?></span>
+            <?php if ($ew_acct_mail !== ''): ?><span class="ew-acct-mail"><?php echo htmlspecialchars($ew_acct_mail); ?></span><?php endif; ?>
+          </span>
+        </div>
+        <div class="ew-acct-list">
+          <a class="ew-acct-item" role="menuitem" href="profile_settings.php">
+            <span class="ew-acct-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+            <span class="ew-acct-txt"><b>Profile Settings</b><small>Profile, password and appearance</small></span>
+            <?php echo $ew_acct_chev; ?>
+          </a>
+          <?php if (!empty($ew_theme_ready)): ?>
+          <a class="ew-acct-item" role="menuitem" href="profile_settings.php#appearance">
+            <span class="ew-acct-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.2"/><circle cx="17.5" cy="10.5" r="1.2"/><circle cx="8.5" cy="7.5" r="1.2"/><circle cx="6.5" cy="12.5" r="1.2"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.56-2.5 5.56-5.55C21.97 6.01 17.46 2 12 2z"/></svg></span>
+            <span class="ew-acct-txt"><b>Appearance</b><small>Colour mode: <span data-ew-theme-current>Elite Light</span></small></span>
+            <?php echo $ew_acct_chev; ?>
+          </a>
+          <?php endif; ?>
+          <a class="ew-acct-item" role="menuitem" href="change_password.php">
+            <span class="ew-acct-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+            <span class="ew-acct-txt"><b>Change Password</b><small>Keep your login secure</small></span>
+            <?php echo $ew_acct_chev; ?>
+          </a>
+        </div>
+        <div class="ew-acct-sep" role="separator"></div>
+        <a class="ew-acct-item ew-acct-signout" role="menuitem" href="logout.php">
+          <span class="ew-acct-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></span>
+          <span class="ew-acct-txt"><b>Sign Out</b></span>
+        </a>
+      </div>
     </div>
 
   </div>
@@ -624,6 +658,10 @@ $(document).ready(function(){
   setInterval(function(){ load_unseen_notification(); }, 5000);
 
   $(document).on('click', '#userMenuToggle', function(e){
+    if ($(e.target).closest('.ew-acct-menu').length && !$(e.target).closest('a').length) {
+      e.stopPropagation();
+      return;
+    }
     $(this).toggleClass('menu-open');
     e.stopPropagation();
   });

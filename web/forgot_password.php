@@ -16,15 +16,15 @@ require_once('include/connect.php');
       --navy-3:#111E5C;
       --red:#C8232A;
       --red-dim:#A81C22;
-      --form-bg:#F2F4FA;
-      --tint:#EBEEf8;
-      --ink:#0B1437;
-      --muted:#6E7491;
-      --line:#DDE0EF;
+      --form-bg:var(--ewd-surface, #F2F4FA);
+      --tint:var(--ewd-surface, #EBEEf8);
+      --ink:var(--ewd-text, #0B1437);
+      --muted:var(--ewd-muted, #6E7491);
+      --line:var(--ewd-border, #DDE0EF);
       --error:#D8455A;
-      --error-bg:#FCEAEC;
+      --error-bg:var(--ewd-surface, #FCEAEC);
       --success:#1D9E75;
-      --success-bg:#E8F8F1;
+      --success-bg:var(--ewd-surface, #E8F8F1);
     }
     *, *::before, *::after{ box-sizing:border-box; margin:0; padding:0; }
     body{
@@ -85,7 +85,7 @@ require_once('include/connect.php');
     .form-card{
       width:100%;
       max-width:420px;
-      background:#fff;
+      background:var(--ewd-card, #fff);
       border-radius:24px;
       padding:44px 40px;
       box-shadow:0 24px 60px rgba(11,20,55,0.08), 0 2px 8px rgba(11,20,55,0.04);
@@ -120,7 +120,7 @@ require_once('include/connect.php');
       left:14px;
       top:50%;
       transform:translateY(-50%);
-      color:#9CA1BD;
+      color:var(--ewd-muted, #9CA1BD);
       pointer-events:none;
     }
     .input input{
@@ -135,7 +135,7 @@ require_once('include/connect.php');
     }
     .input input:focus{
       border-color:var(--red);
-      background:#fff;
+      background:var(--ewd-card, #fff);
       box-shadow:0 0 0 4px rgba(200,35,42,0.1);
     }
     .btn-submit{

@@ -21,10 +21,10 @@ i.fa {
 .status-progress .circle,
 .status-progress .bar {
   display: inline-block;
-  background: #fff;
+  background: var(--ewd-card, #fff);
   width: 40px; height: 40px;
   border-radius: 40px;
-  border: 1px solid #d5d5da;
+  border: 1px solid var(--ewd-border, #d5d5da);
 }
 .status-progress .bar {
       position: relative;
@@ -44,11 +44,11 @@ i.fa {
   line-height: 32px;
   border-radius: 32px;
   margin-top: 3px;
-  color: #b5b5ba;
+  color: var(--ewd-muted, #b5b5ba);
   font-size: 17px;
 }
 .status-progress .circle .title {
-  color: #b5b5ba;
+  color: var(--ewd-muted, #b5b5ba);
     font-size: 13px;
     line-height: 20px;
     margin-left: -5px;
@@ -71,7 +71,7 @@ i.fa {
   box-shadow: inset 0 0 2px rgba(0,0,0,.2);
 }
 .status-progress .circle.done .title {
-  color: #444;
+  color: var(--ewd-text2, #444);
 }
 .status-progress .circle.active .label {
   color: #FFF;
@@ -79,7 +79,7 @@ i.fa {
   box-shadow: inset 0 0 2px rgba(0,0,0,.2);
 }
 .status-progress .circle.active .title {
-  color: #0c95be;
+  color: var(--ewd-info, #0c95be);
 }
 </style>
 

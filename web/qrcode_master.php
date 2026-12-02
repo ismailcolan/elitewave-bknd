@@ -101,8 +101,8 @@ if ($key != '') {
 			width: 48%;
 			display: flex;
 			flex-direction: column;
-			border: 1px solid #c7c7c7;
-			background-color: #fbfbfb;
+			border: 1px solid var(--ewd-border, #c7c7c7);
+			background-color: var(--ewd-surface, #fbfbfb);
 
 		}
 
@@ -220,8 +220,8 @@ if ($key != '') {
 				width: 48%;
 				display: flex;
 				flex-direction: column;
-				border: 1px solid #c7c7c7;
-				background-color: #fbfbfb;
+				border: 1px solid var(--ewd-border, #c7c7c7);
+				background-color: var(--ewd-surface, #fbfbfb);
 			}
 
 			.g-img {
@@ -266,8 +266,8 @@ if ($key != '') {
 				width: 48%;
 				display: flex;
 				flex-direction: column;
-				border: 1px solid #c7c7c7;
-				background-color: #fbfbfb;
+				border: 1px solid var(--ewd-border, #c7c7c7);
+				background-color: var(--ewd-surface, #fbfbfb);
 			}
 
 			.g-img {
@@ -382,7 +382,7 @@ if ($key != '') {
 			}
 
 			.grid-container>div {
-				background-color: rgba(255, 255, 255, 0.8);
+				background-color: var(--ewd-card, rgba(255, 255, 255, 0.8));
 				text-align: center;
 				padding: 10px 0;
 				font-size: 30px;
@@ -440,8 +440,8 @@ if ($key != '') {
 				width: 48%;
 				display: flex;
 				flex-direction: column;
-				border: 1px solid #c7c7c7;
-				background-color: #fbfbfb !important;
+				border: 1px solid var(--ewd-border, #c7c7c7);
+				background-color: var(--ewd-surface, #fbfbfb) !important;
 
 				-webkit-print-color-adjust: exact;
 			}

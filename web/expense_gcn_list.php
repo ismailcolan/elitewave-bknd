@@ -17,7 +17,7 @@ $list_rows = expense_gcn_pl_fetch_list($conn);
 		#egcn_list_table .txn-gcn-no {
 			display: block;
 			font-weight: 700;
-			color: #0A1E3D;
+			color: var(--ewd-text, #0A1E3D);
 			font-size: 13px;
 			line-height: 1.45;
 			white-space: nowrap;
@@ -25,12 +25,12 @@ $list_rows = expense_gcn_pl_fetch_list($conn);
 
 		.egcn-route-multi {
 			font-size: 12px;
-			color: #475569;
+			color: var(--ewd-text2, #475569);
 		}
 
 		.egcn-route-multi .route-count {
 			font-weight: 700;
-			color: #0A1E3D;
+			color: var(--ewd-text, #0A1E3D);
 		}
 
 		#egcn_list_table td.col-gcn {
@@ -39,30 +39,30 @@ $list_rows = expense_gcn_pl_fetch_list($conn);
 
 		#egcn_list_table td.profit-negative,
 		#egcn_list_table td.profit-negative .profit-value {
-			color: #dc2626 !important;
+			color: var(--ewd-danger, #dc2626) !important;
 			font-weight: 700;
 		}
 
 		#egcn_list_table td.profit-positive,
 		#egcn_list_table td.profit-positive .profit-value {
-			color: #15803d !important;
+			color: var(--ewd-success, #15803d) !important;
 			font-weight: 700;
 		}
 
 		#egcn_list_table td.profit-breakeven,
 		#egcn_list_table td.profit-breakeven .profit-value {
-			color: #475569 !important;
+			color: var(--ewd-text2, #475569) !important;
 			font-weight: 700;
 		}
 
 		#egcn_list_table .col-actions .act-view {
-			background: #e8edf3;
-			color: #0A1E3D;
+			background: var(--ewd-surface, #e8edf3);
+			color: var(--ewd-text, #0A1E3D);
 		}
 
 		#egcn_list_table .col-actions .act-view:hover {
-			background: #d5dde8;
-			color: #0A1E3D;
+			background: var(--ewd-surface3, #d5dde8);
+			color: var(--ewd-text, #0A1E3D);
 		}
 
 		#egcn_list_table th.col-actions,
@@ -73,13 +73,13 @@ $list_rows = expense_gcn_pl_fetch_list($conn);
 		}
 
 		#egcn_list_table .col-actions .act-pdf {
-			background: #dcfce7 !important;
-			color: #15803d !important;
+			background: var(--ewd-success-soft, #dcfce7) !important;
+			color: var(--ewd-success, #15803d) !important;
 		}
 
 		#egcn_list_table .col-actions .act-pdf:hover {
-			background: #bbf7d0 !important;
-			color: #166534 !important;
+			background: var(--ewd-success-soft, #bbf7d0) !important;
+			color: var(--ewd-success, #166534) !important;
 		}
 
 		#egcn_list_table .col-actions .act-pdf i.fa {
@@ -106,8 +106,8 @@ $list_rows = expense_gcn_pl_fetch_list($conn);
 		}
 
 		.ew-page-v2--gcn-pl #egcn_list_table.bw-table-l1 thead th {
-			background: var(--rail-bg, #DDE7F0) !important;
-			color: var(--ew-text, #1A2332);
+			background: var(--rail-bg, var(--ewd-surface, #DDE7F0)) !important;
+			color: var(--ew-text, var(--ewd-text, #1A2332));
 			font-size: 11px;
 			font-weight: 700;
 			text-transform: uppercase;
@@ -144,16 +144,16 @@ $list_rows = expense_gcn_pl_fetch_list($conn);
 		.ew-page-v2--gcn-pl .bw-toggle {
 			width: 30px;
 			height: 30px;
-			border: 1px solid var(--ew-border, #D8DDE5);
+			border: 1px solid var(--ew-border, var(--ewd-border, #D8DDE5));
 			border-radius: 6px;
-			background: #fff;
+			background: var(--ewd-card, #fff);
 			cursor: pointer;
 			display: inline-flex;
 			align-items: center;
 			justify-content: center;
 			padding: 0;
 			font-size: 11px;
-			color: #0A1E3D;
+			color: var(--ewd-text, #0A1E3D);
 		}
 
 		.ew-page-v2--gcn-pl .bw-toggle:focus {
@@ -173,7 +173,7 @@ $list_rows = expense_gcn_pl_fetch_list($conn);
 		}
 
 		.ew-page-v2--gcn-pl tr.egcn-pl-parent.bw-cust-row.is-open td {
-			background: #F4F7FB !important;
+			background: var(--ewd-surface, #F4F7FB) !important;
 			border-bottom-color: transparent;
 		}
 
@@ -202,14 +202,14 @@ $list_rows = expense_gcn_pl_fetch_list($conn);
 
 		.ew-page-v2--gcn-pl tr.bw-detail-row > td {
 			padding: 0 !important;
-			background: #F4F7FB;
+			background: var(--ewd-surface, #F4F7FB);
 			border-top: none;
 			text-align: left !important;
 			vertical-align: top;
 		}
 
 		.ew-page-v2--gcn-pl tr.bw-detail-row.is-open-tail > td {
-			border-bottom: 1px solid #e2e8f0;
+			border-bottom: 1px solid var(--ewd-border, #e2e8f0);
 			padding-bottom: 8px !important;
 		}
 
@@ -219,8 +219,8 @@ $list_rows = expense_gcn_pl_fetch_list($conn);
 			max-width: min(100%, 720px);
 			margin: 0 12px 12px 48px;
 			padding: 10px 12px 12px;
-			background: #fff;
-			border: 1px solid #e2e8f0;
+			background: var(--ewd-card, #fff);
+			border: 1px solid var(--ewd-border, #e2e8f0);
 			border-radius: 8px;
 			border-left: 3px solid #9DC3E6;
 			box-shadow: 0 1px 2px rgba(10, 30, 61, 0.04);
@@ -244,7 +244,7 @@ $list_rows = expense_gcn_pl_fetch_list($conn);
 			font-weight: 700;
 			text-transform: uppercase;
 			letter-spacing: 0.04em;
-			color: #64748b;
+			color: var(--ewd-muted, #64748b);
 		}
 
 		.ew-page-v2--gcn-pl .egcn-pl-pay-count {
@@ -256,14 +256,14 @@ $list_rows = expense_gcn_pl_fetch_list($conn);
 			padding: 0 6px;
 			font-size: 11px;
 			font-weight: 700;
-			color: #0A1E3D;
-			background: #e8edf3;
+			color: var(--ewd-text, #0A1E3D);
+			background: var(--ewd-surface, #e8edf3);
 			border-radius: 999px;
 		}
 
 		.ew-page-v2--gcn-pl .bw-muted {
 			font-size: 11px;
-			color: #64748b;
+			color: var(--ewd-muted, #64748b);
 			margin-top: 2px;
 			line-height: 1.3;
 		}
@@ -286,8 +286,8 @@ $list_rows = expense_gcn_pl_fetch_list($conn);
 		.ew-page-v2--gcn-pl .egcn-pl-pay-table thead th {
 			background: transparent;
 			border: none !important;
-			border-bottom: 1px solid #e2e8f0 !important;
-			color: #64748b;
+			border-bottom: 1px solid var(--ewd-border, #e2e8f0) !important;
+			color: var(--ewd-muted, #64748b);
 			font-size: 10px;
 			font-weight: 700;
 			text-transform: uppercase;
@@ -297,9 +297,9 @@ $list_rows = expense_gcn_pl_fetch_list($conn);
 
 		.ew-page-v2--gcn-pl .egcn-pl-pay-table tbody td {
 			border: none !important;
-			border-bottom: 1px solid #f1f5f9 !important;
+			border-bottom: 1px solid var(--ewd-border-light, #f1f5f9) !important;
 			padding: 7px 8px !important;
-			color: #334155;
+			color: var(--ewd-link, #334155);
 			vertical-align: top;
 		}
 
@@ -310,26 +310,26 @@ $list_rows = expense_gcn_pl_fetch_list($conn);
 
 		.ew-page-v2--gcn-pl .egcn-pl-pay-table .egcn-pay-particular {
 			font-weight: 600;
-			color: #0f172a;
+			color: var(--ewd-text, #0f172a);
 			line-height: 1.35;
 		}
 
 		.ew-page-v2--gcn-pl .egcn-pl-pay-table .egcn-pay-vch {
 			font-weight: 600;
-			color: #0A1E3D;
+			color: var(--ewd-text, #0A1E3D);
 			white-space: nowrap;
 		}
 
 		.ew-page-v2--gcn-pl .egcn-pl-pay-table .egcn-pay-mode {
 			font-size: 11px;
 			font-weight: 600;
-			color: #475569;
+			color: var(--ewd-text2, #475569);
 			white-space: nowrap;
 		}
 
 		.ew-page-v2--gcn-pl .egcn-pl-pay-table td.num {
 			font-weight: 700;
-			color: #0A1E3D;
+			color: var(--ewd-text, #0A1E3D);
 			white-space: nowrap;
 		}
 
@@ -383,13 +383,13 @@ $list_rows = expense_gcn_pl_fetch_list($conn);
 			font-size: 11px;
 			text-transform: uppercase;
 			letter-spacing: 0.04em;
-			color: #64748b;
+			color: var(--ewd-muted, #64748b);
 			margin: 0 0 4px;
 		}
 
 		.egcn-view-meta dd {
 			margin: 0 0 10px;
-			color: #021659;
+			color: var(--ewd-text, #021659);
 			font-weight: 700;
 			font-size: 13px;
 			line-height: 1.35;
@@ -403,8 +403,8 @@ $list_rows = expense_gcn_pl_fetch_list($conn);
 		}
 
 		.egcn-view-kpi .kpi {
-			background: #f8fafc;
-			border: 1px solid #e2e8f0;
+			background: var(--ewd-surface, #f8fafc);
+			border: 1px solid var(--ewd-border, #e2e8f0);
 			border-radius: 10px;
 			padding: 12px 14px;
 			text-align: center;
@@ -415,33 +415,33 @@ $list_rows = expense_gcn_pl_fetch_list($conn);
 			font-weight: 600;
 			text-transform: uppercase;
 			letter-spacing: .04em;
-			color: #64748b;
+			color: var(--ewd-muted, #64748b);
 			margin-bottom: 4px;
 		}
 
 		.egcn-view-kpi .kpi-value {
 			font-size: 16px;
 			font-weight: 700;
-			color: #0A1E3D;
+			color: var(--ewd-text, #0A1E3D);
 		}
 
 		.egcn-view-kpi .kpi.kpi-profit-positive {
-			background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
-			border-color: #86efac;
+			background: linear-gradient(180deg, var(--ewd-surface, #ecfdf5) 0%, var(--ewd-success-soft, #d1fae5) 100%);
+			border-color: var(--ewd-border, #86efac);
 		}
 
 		.egcn-view-kpi .kpi.kpi-profit-negative {
-			background: linear-gradient(180deg, #fef2f2 0%, #fecaca 100%);
+			background: linear-gradient(180deg, var(--ewd-surface, #fef2f2) 0%, var(--ewd-danger-soft, #fecaca) 100%);
 			border-color: #fca5a5;
 		}
 
-		.egcn-view-kpi .kpi-value.profit-positive { color: #15803d; }
-		.egcn-view-kpi .kpi-value.profit-negative { color: #dc2626; }
+		.egcn-view-kpi .kpi-value.profit-positive { color: var(--ewd-success, #15803d); }
+		.egcn-view-kpi .kpi-value.profit-negative { color: var(--ewd-danger, #dc2626); }
 
 		.egcn-view-section-title {
 			font-size: 13px;
 			font-weight: 700;
-			color: #0A1E3D;
+			color: var(--ewd-text, #0A1E3D);
 			margin: 0 0 10px;
 		}
 
@@ -454,7 +454,7 @@ $list_rows = expense_gcn_pl_fetch_list($conn);
 
 		.egcn-view-table th,
 		.egcn-view-table td {
-			border: 1px solid #e2e8f0;
+			border: 1px solid var(--ewd-border, #e2e8f0);
 			padding: 8px 10px;
 			text-align: left;
 			vertical-align: middle;
@@ -477,7 +477,7 @@ $list_rows = expense_gcn_pl_fetch_list($conn);
 
 		.egcn-view-table tr.egcn-total td {
 			font-weight: 700;
-			background: #f8fafc;
+			background: var(--ewd-surface, #f8fafc);
 		}
 
 		@media (max-width: 640px) {

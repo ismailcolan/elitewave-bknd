@@ -54,7 +54,7 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 		}
 
 		.egcn-shell {
-			background: #fff;
+			background: var(--ewd-card, #fff);
 			border: 1px solid var(--panel-border, #C5D3E0);
 			border-radius: 12px;
 			box-shadow: 0 4px 24px rgba(15, 23, 42, .06);
@@ -64,7 +64,7 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 
 		.egcn-toolbar {
 			padding: 24px 28px;
-			background: linear-gradient(180deg, var(--panel-head-bg, #F3F7FB) 0%, #fff 100%);
+			background: linear-gradient(180deg, var(--panel-head-bg, var(--ewd-surface, #F3F7FB)) 0%, var(--ewd-card, #fff) 100%);
 			border-bottom: 1px solid var(--panel-border, #C5D3E0);
 		}
 
@@ -87,14 +87,14 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 			font-weight: 700;
 			text-transform: uppercase;
 			letter-spacing: .05em;
-			color: #64748b;
+			color: var(--ewd-muted, #64748b);
 			margin: 0;
 			line-height: 16px;
 			min-height: 16px;
 		}
 
 		.egcn-field-label .req {
-			color: #dc2626;
+			color: var(--ewd-danger, #dc2626);
 			text-transform: none;
 		}
 
@@ -102,7 +102,7 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 			font-weight: 500;
 			text-transform: none;
 			letter-spacing: normal;
-			color: #64748b;
+			color: var(--ewd-muted, #64748b);
 			margin-left: 6px;
 			font-size: 11px;
 		}
@@ -112,7 +112,7 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 			align-items: center;
 			height: 36px;
 			box-sizing: border-box;
-			background: #e2e8f0;
+			background: var(--ewd-surface, #e2e8f0);
 			border-radius: 8px;
 			padding: 3px;
 			gap: 3px;
@@ -131,15 +131,15 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 			height: 30px;
 			padding: 0 14px;
 			border-radius: 6px;
-			color: #475569;
+			color: var(--ewd-text2, #475569);
 			transition: all .15s ease;
 			line-height: 1;
 		}
 
 		.egcn-mode-col label input { position: absolute; opacity: 0; pointer-events: none; }
 		.egcn-mode-col label input:checked + span {
-			background: #fff;
-			color: #0A1E3D;
+			background: var(--ewd-card, #fff);
+			color: var(--ewd-text, #0A1E3D);
 			box-shadow: 0 1px 4px rgba(15, 23, 42, .12);
 		}
 
@@ -162,8 +162,8 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 			padding: 8px 12px;
 			border: 1px dashed #cbd5e1;
 			border-radius: 8px;
-			background: #f8fafc;
-			color: #64748b;
+			background: var(--ewd-surface, #f8fafc);
+			color: var(--ewd-muted, #64748b);
 			font-size: 12px;
 			line-height: 1.4;
 			display: flex;
@@ -203,7 +203,7 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 
 		.egcn-group-bar {
 			padding: 0 28px 12px;
-			background: linear-gradient(180deg, var(--panel-head-bg, #F3F7FB) 0%, #fff 100%);
+			background: linear-gradient(180deg, var(--panel-head-bg, var(--ewd-surface, #F3F7FB)) 0%, var(--ewd-card, #fff) 100%);
 			border-bottom: 1px solid var(--panel-border, #C5D3E0);
 		}
 
@@ -213,7 +213,7 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 			align-items: stretch;
 			gap: 12px;
 			padding: 16px 28px;
-			background: #fff;
+			background: var(--ewd-card, #fff);
 			border-bottom: 1px solid var(--panel-border, #C5D3E0);
 		}
 
@@ -224,7 +224,7 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 		.egcn-kpi-strip .kpi-inline {
 			flex: 1 1 140px;
 			min-width: 120px;
-			background: var(--panel-bg, #FAFCFE);
+			background: var(--panel-bg, var(--ewd-card, #FAFCFE));
 			border: 1px solid var(--panel-border, #C5D3E0);
 			border-radius: 10px;
 			padding: 12px 14px;
@@ -241,30 +241,30 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 			font-weight: 700;
 			text-transform: uppercase;
 			letter-spacing: .04em;
-			color: var(--ew-text-muted, #6B7A8D);
+			color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D));
 			margin-bottom: 6px;
 		}
 
 		.egcn-kpi-strip .kpi-inline .kpi-value {
 			font-size: clamp(14px, 0.35vw + 12px, 18px);
 			font-weight: 800;
-			color: var(--ew-navy, #06416F);
+			color: var(--ew-navy, var(--ewd-link, #06416F));
 			font-variant-numeric: tabular-nums;
 			white-space: nowrap;
 		}
 
 		.egcn-kpi-strip .kpi-inline.kpi-profit-positive {
-			background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
-			border-color: #86efac;
+			background: linear-gradient(180deg, var(--ewd-surface, #ecfdf5) 0%, var(--ewd-success-soft, #d1fae5) 100%);
+			border-color: var(--ewd-border, #86efac);
 		}
 
 		.egcn-kpi-strip .kpi-inline.kpi-profit-negative {
-			background: linear-gradient(180deg, #fef2f2 0%, #fecaca 100%);
+			background: linear-gradient(180deg, var(--ewd-surface, #fef2f2) 0%, var(--ewd-danger-soft, #fecaca) 100%);
 			border-color: #fca5a5;
 		}
 
-		.egcn-kpi-strip .kpi-inline.kpi-profit-positive .kpi-value { color: #14532d; }
-		.egcn-kpi-strip .kpi-inline.kpi-profit-negative .kpi-value { color: #b91c1c; }
+		.egcn-kpi-strip .kpi-inline.kpi-profit-positive .kpi-value { color: var(--ewd-success, #14532d); }
+		.egcn-kpi-strip .kpi-inline.kpi-profit-negative .kpi-value { color: var(--ewd-danger, #b91c1c); }
 
 		.egcn-gcn-control { width: 100%; }
 
@@ -272,7 +272,7 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 			display: block;
 			margin-top: 6px;
 			font-size: 12px;
-			color: #64748b;
+			color: var(--ewd-muted, #64748b);
 			line-height: 1.4;
 		}
 
@@ -293,19 +293,19 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 			max-width: none;
 			border-left: none;
 			border-bottom: 1px solid var(--panel-border, #C5D3E0);
-			background: var(--panel-head-bg, #F3F7FB);
+			background: var(--panel-head-bg, var(--ewd-surface, #F3F7FB));
 			display: flex;
 			flex-direction: column;
 		}
 
 		.egcn-summary-panel .egcn-panel-title {
 			border-bottom: 1px solid var(--panel-border, #C5D3E0);
-			background: var(--rail-bg, #DDE7F0);
-			color: var(--ew-navy, #06416F);
+			background: var(--rail-bg, var(--ewd-surface, #DDE7F0));
+			color: var(--ew-navy, var(--ewd-link, #06416F));
 		}
 
 		.egcn-summary-panel .egcn-panel-title i {
-			color: var(--ew-navy, #06416F);
+			color: var(--ew-navy, var(--ewd-link, #06416F));
 			opacity: .85;
 		}
 
@@ -329,7 +329,7 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 
 		.egcn-summary-zone {
 			padding: 20px 24px 22px;
-			background: var(--panel-head-bg, #F3F7FB);
+			background: var(--panel-head-bg, var(--ewd-surface, #F3F7FB));
 			flex: 1 1 auto;
 		}
 
@@ -341,15 +341,15 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 			padding: 28px 20px;
 			border: 1px dashed var(--panel-border, #C5D3E0);
 			border-radius: 10px;
-			background: var(--panel-bg, #FAFCFE);
-			color: var(--ew-text-muted, #6B7A8D);
+			background: var(--panel-bg, var(--ewd-card, #FAFCFE));
+			color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D));
 			font-size: 13px;
 			min-height: 88px;
 		}
 
 		.gcn-summary-empty i {
 			font-size: 22px;
-			color: #94a3b8;
+			color: var(--ewd-muted, #94a3b8);
 		}
 
 		.gcn-summary-loaded {
@@ -456,7 +456,7 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 		}
 
 		.egcn-side-kpi .kpi {
-			background: var(--panel-bg, #FAFCFE);
+			background: var(--panel-bg, var(--ewd-card, #FAFCFE));
 			border: 1px solid var(--panel-border, #C5D3E0);
 			border-radius: 10px;
 			padding: 12px 14px;
@@ -471,7 +471,7 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 			font-weight: 700;
 			text-transform: uppercase;
 			letter-spacing: .04em;
-			color: var(--ew-text-muted, #6B7A8D);
+			color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D));
 			margin-bottom: 6px;
 			padding: 0 2px;
 		}
@@ -480,7 +480,7 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 			display: block;
 			font-size: clamp(13px, 0.35vw + 12px, 17px);
 			font-weight: 800;
-			color: var(--ew-navy, #06416F);
+			color: var(--ew-navy, var(--ewd-link, #06416F));
 			line-height: 1.2;
 			padding: 0 8px;
 			box-sizing: border-box;
@@ -489,37 +489,37 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 		}
 
 		.egcn-side-kpi .kpi.kpi-profit-positive {
-			background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
-			border-color: #86efac;
+			background: linear-gradient(180deg, var(--ewd-surface, #ecfdf5) 0%, var(--ewd-success-soft, #d1fae5) 100%);
+			border-color: var(--ewd-border, #86efac);
 		}
 
 		.egcn-side-kpi .kpi.kpi-profit-negative {
-			background: linear-gradient(180deg, #fef2f2 0%, #fecaca 100%);
+			background: linear-gradient(180deg, var(--ewd-surface, #fef2f2) 0%, var(--ewd-danger-soft, #fecaca) 100%);
 			border-color: #fca5a5;
 		}
 
 		.egcn-side-kpi .kpi.kpi-profit-positive .kpi-label {
-			color: #166534;
+			color: var(--ewd-success, #166534);
 		}
 
 		.egcn-side-kpi .kpi.kpi-profit-negative .kpi-label {
-			color: #991b1b;
+			color: var(--ewd-danger, #991b1b);
 		}
 
-		.egcn-side-kpi .kpi-value.profit-positive { color: #15803d; }
-		.egcn-side-kpi .kpi-value.profit-negative { color: #dc2626; }
+		.egcn-side-kpi .kpi-value.profit-positive { color: var(--ewd-success, #15803d); }
+		.egcn-side-kpi .kpi-value.profit-negative { color: var(--ewd-danger, #dc2626); }
 
 		.egcn-side-kpi .kpi.kpi-profit-positive .kpi-value {
-			color: #14532d;
+			color: var(--ewd-success, #14532d);
 		}
 
 		.egcn-side-kpi .kpi.kpi-profit-negative .kpi-value {
-			color: #b91c1c;
+			color: var(--ewd-danger, #b91c1c);
 		}
 
 		.egcn-gst-tracking {
 			padding: 12px 14px;
-			background: var(--panel-bg, #FAFCFE);
+			background: var(--panel-bg, var(--ewd-card, #FAFCFE));
 			border: 1px dashed var(--panel-border, #C5D3E0);
 			border-radius: 10px;
 			text-align: center;
@@ -562,14 +562,14 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 			font-weight: 700;
 			text-transform: uppercase;
 			letter-spacing: .04em;
-			color: var(--ew-text-muted, #6B7A8D);
+			color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D));
 			margin-bottom: 4px;
 		}
 
 		.egcn-gst-tracking strong {
 			font-size: 16px;
 			font-weight: 800;
-			color: var(--ew-navy, #06416F);
+			color: var(--ew-navy, var(--ewd-link, #06416F));
 		}
 
 		.gcn-group-cards {
@@ -587,7 +587,7 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 			font-weight: 700;
 			text-transform: uppercase;
 			letter-spacing: .05em;
-			color: var(--ew-text-muted, #6B7A8D);
+			color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D));
 			margin-bottom: 10px;
 		}
 
@@ -602,9 +602,9 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 			align-items: center;
 			padding: 8px 14px;
 			border-radius: 8px;
-			background: var(--panel-link-hover, #EEF3F8);
+			background: var(--panel-link-hover, var(--ewd-surface, #EEF3F8));
 			border: 1px solid var(--panel-border, #C5D3E0);
-			color: var(--ew-navy, #06416F);
+			color: var(--ew-navy, var(--ewd-link, #06416F));
 			font-size: 13px;
 			font-weight: 700;
 			letter-spacing: .02em;
@@ -621,14 +621,14 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 		}
 
 		#expense_lines_table .line-gst-amount {
-			background: var(--panel-head-bg, #F3F7FB) !important;
+			background: var(--panel-head-bg, var(--ewd-surface, #F3F7FB)) !important;
 			cursor: default;
 		}
 
 		#gcn_keys.select2-container { font-size: 13px; width: 100% !important; max-width: 640px; }
 
 		.egcn-lines-section {
-			background: #fff;
+			background: var(--ewd-card, #fff);
 		}
 
 		.egcn-panel-title {
@@ -638,22 +638,22 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 			padding: 14px 20px;
 			font-size: 12px;
 			font-weight: 700;
-			color: #334155;
+			color: var(--ewd-link, #334155);
 			text-transform: uppercase;
 			letter-spacing: .05em;
-			border-bottom: 1px solid #e2e8f0;
-			background: #fff;
+			border-bottom: 1px solid var(--ewd-border, #e2e8f0);
+			background: var(--ewd-card, #fff);
 		}
 
-		.egcn-panel-title i { margin-right: 8px; color: #64748b; }
+		.egcn-panel-title i { margin-right: 8px; color: var(--ewd-muted, #64748b); }
 
 		.egcn-panel-body { padding: 20px 24px 24px; }
 
 		.egcn-table-wrap {
 			overflow-x: auto;
-			border: 1px solid #e2e8f0;
+			border: 1px solid var(--ewd-border, #e2e8f0);
 			border-radius: 10px;
-			background: #fff;
+			background: var(--ewd-card, #fff);
 		}
 
 		#expense_lines_table {
@@ -669,8 +669,8 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 		#expense_lines_table th {
 			font-size: 11px;
 			white-space: nowrap;
-			background: var(--rail-bg, #DDE7F0) !important;
-			color: var(--ew-text, #1A2332) !important;
+			background: var(--rail-bg, var(--ewd-surface, #DDE7F0)) !important;
+			color: var(--ew-text, var(--ewd-text, #1A2332)) !important;
 			padding: 14px 12px;
 			vertical-align: middle;
 			border: none !important;
@@ -681,20 +681,20 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 		#expense_lines_table td {
 			vertical-align: middle;
 			padding: 14px 12px;
-			background: #fff;
-			border-bottom: 1px solid #eef2f7 !important;
+			background: var(--ewd-card, #fff);
+			border-bottom: 1px solid var(--ewd-border-light, #eef2f7) !important;
 		}
 
 		#expense_lines_table tbody tr:last-child td { border-bottom: none !important; }
-		#expense_lines_table tbody tr:nth-child(even) td { background: #fafbfc; }
-		#expense_lines_table tbody tr:hover td { background: #f1f5f9; }
+		#expense_lines_table tbody tr:nth-child(even) td { background: var(--ewd-surface, #fafbfc); }
+		#expense_lines_table tbody tr:hover td { background: var(--ewd-surface, #f1f5f9); }
 
 		#expense_lines_table .col-sl {
 			width: 44px;
 			min-width: 44px;
 			text-align: center;
 			font-weight: 700;
-			color: #64748b;
+			color: var(--ewd-muted, #64748b);
 		}
 
 		#expense_lines_table .col-action {
@@ -706,7 +706,7 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 			position: sticky;
 			right: 0;
 			z-index: 2;
-			border-left: 1px solid #eef2f7 !important;
+			border-left: 1px solid var(--ewd-border-light, #eef2f7) !important;
 			box-shadow: -4px 0 8px rgba(15, 23, 42, .04);
 			padding: 8px 10px !important;
 			vertical-align: middle !important;
@@ -714,14 +714,14 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 
 		#expense_lines_table thead th.col-action {
 			z-index: 3;
-			background: var(--rail-bg, #DDE7F0) !important;
+			background: var(--rail-bg, var(--ewd-surface, #DDE7F0)) !important;
 			border-left: 1px solid var(--panel-border, #C5D3E0) !important;
 			box-shadow: none;
 		}
 
-		#expense_lines_table tbody td.col-action { background: #fff; }
-		#expense_lines_table tbody tr:nth-child(even) td.col-action { background: #fafbfc; }
-		#expense_lines_table tbody tr:hover td.col-action { background: #f1f5f9; }
+		#expense_lines_table tbody td.col-action { background: var(--ewd-card, #fff); }
+		#expense_lines_table tbody tr:nth-child(even) td.col-action { background: var(--ewd-surface, #fafbfc); }
+		#expense_lines_table tbody tr:hover td.col-action { background: var(--ewd-surface, #f1f5f9); }
 
 		#expense_lines_table td.col-action .line-actions {
 			display: flex;
@@ -759,20 +759,20 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 			cursor: pointer;
 			transition: background .15s ease, border-color .15s ease, transform .1s ease, opacity .15s ease;
 			vertical-align: middle;
-			background: #fff;
+			background: var(--ewd-card, #fff);
 		}
 
 		.act-btn:active:not(:disabled) { transform: scale(.96); }
 		.act-btn .fa { pointer-events: none; }
 
-		.act-btn-edit { background: #fff7ed; color: #ea580c; border-color: #fed7aa; }
-		.act-btn-edit:hover:not(:disabled) { background: #ffedd5; color: #c2410c; border-color: #fdba74; }
+		.act-btn-edit { background: var(--ewd-surface, #fff7ed); color: var(--ewd-warning, #ea580c); border-color: var(--ewd-border, #fed7aa); }
+		.act-btn-edit:hover:not(:disabled) { background: var(--ewd-warning-soft, #ffedd5); color: var(--ewd-warning, #c2410c); border-color: #fdba74; }
 
-		.act-btn-delete { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
-		.act-btn-delete:hover { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+		.act-btn-delete { background: var(--ewd-surface, #fef2f2); color: var(--ewd-danger, #dc2626); border-color: #fecaca; }
+		.act-btn-delete:hover { background: var(--ewd-danger-soft, #fee2e2); color: var(--ewd-danger, #b91c1c); border-color: #fca5a5; }
 
-		.act-btn-add { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
-		.act-btn-add:hover { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+		.act-btn-add { background: var(--ewd-surface, #eff6ff); color: var(--ewd-info, #1d4ed8); border-color: var(--ewd-border, #bfdbfe); }
+		.act-btn-add:hover { background: var(--ewd-info-soft, #dbeafe); color: var(--ewd-info, #1e40af); border-color: #93c5fd; }
 
 		.act-btn:disabled,
 		.act-btn.act-btn-disabled {
@@ -783,9 +783,9 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 		}
 
 		.act-btn-edit.act-btn-disabled {
-			background: #fff7ed;
+			background: var(--ewd-surface, #fff7ed);
 			color: #fdba74;
-			border-color: #fed7aa;
+			border-color: var(--ewd-border, #fed7aa);
 		}
 
 		#expense_lines_table .col-amt { width: 100px; min-width: 100px; }
@@ -815,13 +815,13 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 
 		#expense_lines_table tr.line-locked input:not(.line-date),
 		#expense_lines_table tr.line-locked .select2-choice {
-			background: #f1f5f9 !important;
+			background: var(--ewd-surface, #f1f5f9) !important;
 			cursor: default;
 		}
 
 		.egcn-panel-footer {
 			border-top: 1px solid var(--panel-border, #C5D3E0);
-			background: var(--panel-head-bg, #F3F7FB);
+			background: var(--panel-head-bg, var(--ewd-surface, #F3F7FB));
 			padding: 20px 24px;
 			display: flex;
 			justify-content: flex-end;
@@ -868,7 +868,7 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 				width: 100%;
 				max-width: none;
 				border-left: none;
-				border-top: 1px solid #e2e8f0;
+				border-top: 1px solid var(--ewd-border, #e2e8f0);
 			}
 
 			.egcn-summary-panel .gcn-kpi-strip {
@@ -877,7 +877,7 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 
 			.egcn-summary-panel .gcn-kpi {
 				border-bottom: none;
-				border-right: 1px solid #eef2f7;
+				border-right: 1px solid var(--ewd-border-light, #eef2f7);
 				text-align: center;
 			}
 
@@ -894,7 +894,7 @@ $preselect_group_id = isset($_GET['group_id']) ? (int) $_GET['group_id'] : 0;
 			.egcn-summary-panel .gcn-kpi-strip,
 			.gcn-kpi-strip { grid-template-columns: 1fr; }
 			.egcn-summary-panel .gcn-kpi,
-			.gcn-kpi { border-right: none; border-bottom: 1px solid #eef2f7; text-align: left; }
+			.gcn-kpi { border-right: none; border-bottom: 1px solid var(--ewd-border-light, #eef2f7); text-align: left; }
 			.egcn-summary-panel .gcn-kpi:last-child,
 			.gcn-kpi:last-child { border-bottom: none; }
 			.gcn-summary-head { flex-direction: column; align-items: stretch; }

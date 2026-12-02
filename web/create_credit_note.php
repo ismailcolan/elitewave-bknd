@@ -50,29 +50,29 @@ $reasons = billing_credit_note_reasons();
 	<style>
 		.cn-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 8px; }
 		.cn-stat {
-			border: 1px solid #D8DDE5;
+			border: 1px solid var(--ewd-border, #D8DDE5);
 			border-radius: 10px;
 			padding: 12px 14px;
-			background: #fff;
+			background: var(--ewd-card, #fff);
 		}
-		.cn-stat b { display: block; font-size: 18px; font-weight: 800; color: #0A1E3D; letter-spacing: -.02em; text-align: right; }
-		.cn-stat.ok b { color: #16A34A; }
-		.cn-stat span { display: block; margin-top: 4px; font-size: 12px; color: #6B7A8D; font-weight: 600; }
-		.cn-gcn { font-size: 13px; color: #334155; }
+		.cn-stat b { display: block; font-size: 18px; font-weight: 800; color: var(--ewd-text, #0A1E3D); letter-spacing: -.02em; text-align: right; }
+		.cn-stat.ok b { color: var(--ewd-success, #16A34A); }
+		.cn-stat span { display: block; margin-top: 4px; font-size: 12px; color: var(--ewd-muted, #6B7A8D); font-weight: 600; }
+		.cn-gcn { font-size: 13px; color: var(--ewd-link, #334155); }
 		.cn-gst-table { width: 100%; font-size: 13px; margin-top: 14px; border-collapse: collapse; }
 		.cn-gst-table th {
-			background: #DDE7F0;
+			background: var(--ewd-surface, #DDE7F0);
 			font-size: 11px;
 			font-weight: 700;
 			padding: 8px 10px;
 			text-align: left;
 			border-bottom: 2px solid #C5D3E0;
 		}
-		.cn-gst-table td { padding: 8px 10px; border-bottom: 1px solid #e9ecef; background: #fff; }
-		.cn-gst-table tbody tr:nth-child(even) td { background: #f9fafb; }
+		.cn-gst-table td { padding: 8px 10px; border-bottom: 1px solid var(--ewd-border, #e9ecef); background: var(--ewd-card, #fff); }
+		.cn-gst-table tbody tr:nth-child(even) td { background: var(--ewd-surface, #f9fafb); }
 		.cn-gst-table .num { text-align: right; white-space: nowrap; }
-		.cn-gst-table tfoot td { font-weight: 700; background: #f4f7fb; border-top: 2px solid #C5D3E0; }
-		.cn-gst-empty { margin: 8px 0 0; font-size: 13px; color: #6B7A8D; }
+		.cn-gst-table tfoot td { font-weight: 700; background: var(--ewd-surface, #f4f7fb); border-top: 2px solid #C5D3E0; }
+		.cn-gst-empty { margin: 8px 0 0; font-size: 13px; color: var(--ewd-muted, #6B7A8D); }
 		@media (max-width: 800px) { .cn-stats { grid-template-columns: 1fr 1fr; } }
 		.cn-line-row {
 			grid-column: 1 / -1;

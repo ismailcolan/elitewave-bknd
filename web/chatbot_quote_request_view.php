@@ -36,12 +36,12 @@ $canForward = chatbot_quote_request_can_forward($conn, $row);
 			font-size: 11px;
 			text-transform: uppercase;
 			letter-spacing: 0.04em;
-			color: #64748b;
+			color: var(--ewd-muted, #64748b);
 			margin: 0 0 4px;
 		}
 		.cn-view-meta dd {
 			margin: 0 0 10px;
-			color: #021659;
+			color: var(--ewd-text, #021659);
 			font-weight: 600;
 			line-height: 1.4;
 			word-break: break-word;
@@ -52,7 +52,7 @@ $canForward = chatbot_quote_request_can_forward($conn, $row);
 		.ew-qr-locations {
 			margin: 0;
 			padding-left: 18px;
-			color: #021659;
+			color: var(--ewd-text, #021659);
 			font-weight: 600;
 		}
 		@media (max-width: 768px) {

@@ -1,7 +1,7 @@
 .bwizard-steps {
 	display: inline-block;
 	margin: 0; padding: 0;
-	background: #fff; 
+	background: var(--ewd-card, #fff); 
 	font-weight: 300;	
 	pointer-events: none !important;
 	cursor: default !important;
@@ -27,7 +27,7 @@
 		padding: 12px 17px 10px 30px;
 		*display: inline;
 		*padding-left: 17px;
-		background: #efefef;
+		background: var(--ewd-surface, #efefef);
 		line-height: 18px;
 		list-style: none;
 		zoom: 1; }
@@ -45,7 +45,7 @@
 		left: 0; top: 0;
 		height: 0; width: 0;
 		border-bottom: 20px inset transparent;
-		border-left: 20px solid #fff;
+		border-left: 20px solid var(--ewd-border-light, #fff);
 		border-top: 20px inset transparent;
 		content: "" }
 	.bwizard-steps li:after {
@@ -53,12 +53,12 @@
 		right: -20px; top: 0;
 		height: 0; width: 0;
 		border-bottom: 20px inset transparent;
-		border-left: 20px solid #efefef;
+		border-left: 20px solid var(--ewd-border-light, #efefef);
 		border-top: 20px inset transparent;
 		content: "";
 		z-index: 2; }
 	.bwizard-steps a {
-		color: #333 }
+		color: var(--ewd-text, #333) }
 	.bwizard-steps a:hover {
 		text-decoration: none }
 .bwizard-steps.clickable li:not(.active) {
@@ -67,9 +67,9 @@
 .bwizard-steps.clickable li:hover:not(.active) {
 	background: #ccc }
 .bwizard-steps.clickable li:hover:not(.active):after {
-	border-left-color: #ccc }
+	border-left-color: var(--ewd-border, #ccc) }
 .bwizard-steps.clickable li:hover:not(.active) a {
-	color: #08c }
+	color: var(--ewd-info, #08c) }
 @media (max-width: 480px) { 
 	/* badges only on small screens */
 	.bwizard-steps li:after,
@@ -106,8 +106,8 @@
 	height: 44px;
 	text-align: center;
 	border-radius: 25px;
-	background-color: #f6f6f6;
-	color: #999;
+	background-color: var(--ewd-surface, #f6f6f6);
+	color: var(--ewd-muted, #999);
 	font-size: 16px;
 	line-height: 42px;
 	padding: 0;
@@ -116,7 +116,7 @@
 .wizard > .pager {
 	padding-top: 15px;	
 	padding-bottom: 5px;
-	background: #F7F7F7;
+	background: var(--ewd-surface, #F7F7F7);
 	margin: 0;
 }
 

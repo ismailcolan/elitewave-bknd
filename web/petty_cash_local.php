@@ -31,8 +31,8 @@ if ($seed_json === false || $seed_json === '') {
 			padding: 0 0 16px;
 		}
 		.ew-pc-local .pc-reg-summary .kpi {
-			background: #f8fafc;
-			border: 1px solid #e2e8f0;
+			background: var(--ewd-surface, #f8fafc);
+			border: 1px solid var(--ewd-border, #e2e8f0);
 			border-radius: 8px;
 			padding: 10px 12px;
 		}
@@ -41,18 +41,18 @@ if ($seed_json === false || $seed_json === '') {
 			font-weight: 700;
 			text-transform: uppercase;
 			letter-spacing: .04em;
-			color: #64748b;
+			color: var(--ewd-muted, #64748b);
 			margin-bottom: 2px;
 		}
 		.ew-pc-local .pc-reg-summary .kpi-value {
 			font-size: 15px;
 			font-weight: 800;
-			color: #0A1E3D;
+			color: var(--ewd-text, #0A1E3D);
 			font-variant-numeric: tabular-nums;
 		}
-		.ew-pc-local .pc-reg-summary .kpi-receipt .kpi-value { color: #15803d; }
-		.ew-pc-local .pc-reg-summary .kpi-payment .kpi-value { color: #b91c1c; }
-		.ew-pc-local .pc-reg-summary .kpi-close .kpi-value { color: #1d4ed8; }
+		.ew-pc-local .pc-reg-summary .kpi-receipt .kpi-value { color: var(--ewd-success, #15803d); }
+		.ew-pc-local .pc-reg-summary .kpi-payment .kpi-value { color: var(--ewd-danger, #b91c1c); }
+		.ew-pc-local .pc-reg-summary .kpi-close .kpi-value { color: var(--ewd-info, #1d4ed8); }
 		@media (max-width: 720px) {
 			.ew-pc-local .pc-reg-summary { grid-template-columns: 1fr; }
 		}
@@ -62,7 +62,7 @@ if ($seed_json === false || $seed_json === '') {
 		.ew-pc-local .report-count {
 			font-size: 13px;
 			font-weight: 600;
-			color: #64748B;
+			color: var(--ewd-muted, #64748B);
 		}
 		.ew-pc-local .ew-erp-list > .ew-table-wrap {
 			padding-top: 16px !important;
@@ -79,8 +79,8 @@ if ($seed_json === false || $seed_json === '') {
 			min-width: 1180px;
 		}
 		#pc_local_table th {
-			background: var(--rail-bg, #DDE7F0) !important;
-			color: var(--ew-text, #1A2332) !important;
+			background: var(--rail-bg, var(--ewd-surface, #DDE7F0)) !important;
+			color: var(--ew-text, var(--ewd-text, #1A2332)) !important;
 			font-size: 11px;
 			font-weight: 700;
 			white-space: nowrap;
@@ -94,28 +94,28 @@ if ($seed_json === false || $seed_json === '') {
 			vertical-align: middle;
 			padding: 6px 6px;
 			border: none !important;
-			border-bottom: 1px solid #e9ecef !important;
-			background: #fff;
+			border-bottom: 1px solid var(--ewd-border, #e9ecef) !important;
+			background: var(--ewd-card, #fff);
 		}
-		#pc_local_table tbody tr:nth-child(even) td { background: #f9fafb; }
-		#pc_local_table tbody tr:hover td { background: #f1f5f9; }
+		#pc_local_table tbody tr:nth-child(even) td { background: var(--ewd-surface, #f9fafb); }
+		#pc_local_table tbody tr:hover td { background: var(--ewd-surface, #f1f5f9); }
 		#pc_local_table .num { text-align: right !important; white-space: nowrap; font-variant-numeric: tabular-nums; }
 		#pc_local_table .col-sno { text-align: center !important; width: 48px; }
-		#pc_local_table .amt-in { color: #15803d; font-weight: 700; }
-		#pc_local_table .amt-out { color: #dc2626; font-weight: 700; }
-		#pc_local_table .pc-bal-latest { color: #1d4ed8; font-weight: 800; }
+		#pc_local_table .amt-in { color: var(--ewd-success, #15803d); font-weight: 700; }
+		#pc_local_table .amt-out { color: var(--ewd-danger, #dc2626); font-weight: 700; }
+		#pc_local_table .pc-bal-latest { color: var(--ewd-info, #1d4ed8); font-weight: 800; }
 		#pc_local_table .pc-local-vno {
-			color: #0A1E3D;
+			color: var(--ewd-text, #0A1E3D);
 			font-weight: 700;
 			text-decoration: none !important;
 			cursor: default;
 		}
 		#pc_local_table .badge-receipt {
-			background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;
+			background: var(--ewd-success-soft, #dcfce7); color: var(--ewd-success, #166534); padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;
 			white-space: nowrap;
 		}
 		#pc_local_table .badge-payment {
-			background: #fee2e2; color: #991b1b; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;
+			background: var(--ewd-danger-soft, #fee2e2); color: var(--ewd-danger, #991b1b); padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;
 			white-space: nowrap;
 		}
 		#pc_local_table .remarks-cell {
@@ -123,7 +123,7 @@ if ($seed_json === false || $seed_json === '') {
 			min-width: 140px;
 			max-width: 260px;
 			font-size: 11px;
-			color: #475569;
+			color: var(--ewd-text2, #475569);
 			line-height: 1.35;
 		}
 		#pc_local_table .vendor-cell {
@@ -144,8 +144,8 @@ if ($seed_json === false || $seed_json === '') {
 			color: inherit;
 			text-decoration: none !important;
 		}
-		.ew-pc-local-add { border-top: 1px solid #e2e8f0; padding-top: 16px; margin-top: 8px; }
-		.ew-pc-local-add h3 { font-size: 15px; margin: 0 0 12px; font-weight: 700; color: #0A1E3D; }
+		.ew-pc-local-add { border-top: 1px solid var(--ewd-border, #e2e8f0); padding-top: 16px; margin-top: 8px; }
+		.ew-pc-local-add h3 { font-size: 15px; margin: 0 0 12px; font-weight: 700; color: var(--ewd-text, #0A1E3D); }
 		.ew-pc-local .ew-card-toolbar {
 			display: flex;
 			align-items: center;

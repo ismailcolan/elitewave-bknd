@@ -161,8 +161,8 @@ if (empty($bank_accounts)) {
 
 		.ew-vt-action {
 			border: none;
-			background: #e8edf3;
-			color: #0A1E3D;
+			background: var(--ewd-surface, #e8edf3);
+			color: var(--ewd-text, #0A1E3D);
 			width: 26px;
 			height: 26px;
 			border-radius: 4px;
@@ -172,16 +172,16 @@ if (empty($bank_accounts)) {
 		}
 
 		.ew-vt-action:hover {
-			background: #dde7f0;
+			background: var(--ewd-surface, #dde7f0);
 		}
 
 		.ew-vt-del-btn {
-			color: #b91c1c;
-			background: #fee2e2;
+			color: var(--ewd-danger, #b91c1c);
+			background: var(--ewd-danger-soft, #fee2e2);
 		}
 
 		.ew-vt-del-btn:hover {
-			background: #fecaca;
+			background: var(--ewd-danger-soft, #fecaca);
 		}
 
 		.vendor-yesno-row {
@@ -215,7 +215,7 @@ if (empty($bank_accounts)) {
 		.ew-vendor-bank-note {
 			margin: 0 0 12px;
 			font-size: 13px;
-			color: var(--ew-text-muted, #6B7A8D);
+			color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D));
 		}
 
 		.bank-accounts-wrap {
@@ -225,10 +225,10 @@ if (empty($bank_accounts)) {
 		}
 
 		.bank-account-row {
-			border: 1px solid var(--ew-border-light, #E9ECF0);
+			border: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0));
 			border-radius: 8px;
 			padding: 16px;
-			background: #FAFBFC;
+			background: var(--ewd-surface, #FAFBFC);
 		}
 
 		.ew-form-grid--bank {
@@ -253,7 +253,7 @@ if (empty($bank_accounts)) {
 		}
 
 		.btn-remove-bank {
-			color: #c0392b;
+			color: var(--ewd-danger, #c0392b);
 			background: none;
 			border: none;
 			font-size: 13px;

@@ -97,7 +97,7 @@ foreach ($gst_state_options as $st) {
 			width: 32px !important;
 			height: auto !important;
 			z-index: 2 !important;
-			background: #f8fafc !important;
+			background: var(--ewd-surface, #f8fafc) !important;
 			border-radius: 0 calc(var(--ew-control-radius, 8px) - 1px) calc(var(--ew-control-radius, 8px) - 1px) 0 !important;
 		}
 		#gcn_wrap .select2-container-multi .select2-choices::before {
@@ -209,10 +209,10 @@ foreach ($gst_state_options as $st) {
 		.ebill-attach-card {
 			width: 160px;
 			flex: 0 0 160px;
-			border: 1px solid var(--ew-border-light, #E9ECF0);
+			border: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0));
 			border-radius: 8px;
 			padding: 10px;
-			background: #FAFBFC;
+			background: var(--ewd-surface, #FAFBFC);
 			text-align: center;
 		}
 
@@ -223,8 +223,8 @@ foreach ($gst_state_options as $st) {
 			height: 72px;
 			margin-bottom: 8px;
 			border-radius: 6px;
-			background: #F1F5F9;
-			color: #64748b;
+			background: var(--ewd-surface, #F1F5F9);
+			color: var(--ewd-muted, #64748b);
 			font-size: 28px;
 		}
 
@@ -239,7 +239,7 @@ foreach ($gst_state_options as $st) {
 			margin: 0 0 8px;
 			font-size: 12px;
 			line-height: 1.35;
-			color: #334155;
+			color: var(--ewd-link, #334155);
 			word-break: break-word;
 		}
 
@@ -249,7 +249,7 @@ foreach ($gst_state_options as $st) {
 
 		.ebill-attach-empty {
 			font-size: 13px;
-			color: #64748b;
+			color: var(--ewd-muted, #64748b);
 			margin-top: 8px;
 		}
 
@@ -300,7 +300,7 @@ foreach ($gst_state_options as $st) {
 			border: 1px solid var(--panel-border, #C5D3E0);
 			border-radius: 10px;
 			overflow: hidden;
-			background: #fff;
+			background: var(--ewd-card, #fff);
 			margin: 0;
 		}
 		.ew-page-v2 .ebill-gcn-table-wrap .ebill-gcn-scroll.ew-table-scroll-host {
@@ -412,16 +412,16 @@ foreach ($gst_state_options as $st) {
 			height: 34px;
 			margin: 0;
 			padding: 0 10px;
-			border: 1.5px solid var(--ew-border, #D8DDE5);
+			border: 1.5px solid var(--ew-border, var(--ewd-border, #D8DDE5));
 			border-radius: var(--ew-radius-sm, 6px);
 			font-size: 13px;
 			line-height: 32px;
-			color: var(--ew-text, #1A2332);
+			color: var(--ew-text, var(--ewd-text, #1A2332));
 			text-align: right;
 			font-variant-numeric: tabular-nums;
 			cursor: text;
 			box-shadow: none;
-			background: #fff;
+			background: var(--ewd-card, #fff);
 		}
 		.ew-page-v2 .ebill-gcn-table input.ebill-freight:focus {
 			border-color: var(--ew-navy, #0A1E3D);
@@ -437,8 +437,8 @@ foreach ($gst_state_options as $st) {
 		}
 		.ebill-pct-input.is-locked,
 		.ew-page-v2 .ebill-gcn-table input.ebill-gst-pct.is-locked {
-			background: #f1f5f9;
-			color: #475569;
+			background: var(--ewd-surface, #f1f5f9);
+			color: var(--ewd-text2, #475569);
 			cursor: not-allowed;
 		}
 		.ew-page-v2 .ebill-gcn-table select.ebill-gst-pct {
@@ -448,11 +448,11 @@ foreach ($gst_state_options as $st) {
 			height: 34px;
 			margin: 0;
 			padding: 0 26px 0 8px;
-			border: 1.5px solid var(--ew-border, #D8DDE5);
+			border: 1.5px solid var(--ew-border, var(--ewd-border, #D8DDE5));
 			border-radius: var(--ew-radius-sm, 6px);
 			font-size: 13px;
 			line-height: 32px;
-			color: var(--ew-text, #1A2332);
+			color: var(--ew-text, var(--ewd-text, #1A2332));
 			text-align: right;
 			font-variant-numeric: tabular-nums;
 			-webkit-appearance: none;
@@ -460,7 +460,7 @@ foreach ($gst_state_options as $st) {
 			appearance: none;
 			cursor: pointer;
 			box-shadow: none;
-			background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7A8D' d='M6 8L1 3h10z'/%3E%3C/svg%3E") no-repeat right 9px center;
+			background: var(--ewd-card, #fff) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7A8D' d='M6 8L1 3h10z'/%3E%3C/svg%3E") no-repeat right 9px center;
 		}
 		.ew-page-v2 .ebill-gcn-table select.ebill-gst-pct:focus {
 			border-color: var(--ew-navy, #0A1E3D);
@@ -488,13 +488,13 @@ foreach ($gst_state_options as $st) {
 			width: 84px;
 		}
 		.ew-page-v2 .ebill-gcn-table tfoot td {
-			background: #F4F7FA;
+			background: var(--ewd-surface, #F4F7FA);
 			border-top: 2px solid var(--panel-border, #C5D3E0);
 			padding: 12px 16px;
 			font-size: 13px;
 			font-weight: 700;
 			font-variant-numeric: tabular-nums;
-			color: var(--ew-text, #1A2332);
+			color: var(--ew-text, var(--ewd-text, #1A2332));
 		}
 		.ew-page-v2 .ebill-gcn-table tfoot td.ebill-foot-label {
 			text-align: right;
@@ -504,12 +504,12 @@ foreach ($gst_state_options as $st) {
 		}
 		.ew-page-v2 .ebill-gcn-table-wrap table tbody td.ebill-empty {
 			text-align: center !important;
-			color: #94A3B8;
+			color: var(--ewd-muted, #94A3B8);
 			padding: 20px 16px !important;
 		}
 
 		.ew-page-v2 .ebill-gcn-table tfoot tr.ebill-foot-meta td {
-			border-top: 1px solid var(--ew-border-light, #E9ECF0);
+			border-top: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0));
 			font-weight: 600;
 		}
 		.ew-page-v2 .ebill-gcn-table td.c-freight input.ebill-freight {
@@ -519,7 +519,7 @@ foreach ($gst_state_options as $st) {
 		.ew-page-v2 .ebill-gcn-net-bar {
 			display: none;
 			flex: 0 0 auto;
-			background: #F4F7FA;
+			background: var(--ewd-surface, #F4F7FA);
 			border-top: 1px solid var(--panel-border, #C5D3E0);
 			border-radius: 0 0 9px 9px;
 			font-variant-numeric: tabular-nums;
@@ -543,7 +543,7 @@ foreach ($gst_state_options as $st) {
 			font-weight: 700;
 			letter-spacing: .04em;
 			text-transform: uppercase;
-			color: var(--ew-navy, #0A1E3D);
+			color: var(--ew-navy, var(--ewd-text, #0A1E3D));
 			white-space: nowrap;
 		}
 		.ew-page-v2 .ebill-gcn-net-bar .ebill-net-val {
@@ -553,15 +553,15 @@ foreach ($gst_state_options as $st) {
 			font-size: 15px;
 			font-weight: 700;
 			line-height: 1.2;
-			color: var(--ew-navy, #0A1E3D);
+			color: var(--ew-navy, var(--ewd-text, #0A1E3D));
 		}
 		#due_date[readonly] {
-			background: #F8FAFC;
+			background: var(--ewd-surface, #F8FAFC);
 			cursor: default;
 		}
 		.ebill-tax-select.is-locked + .select2-container .select2-choice {
-			background: #f1f5f9;
-			color: #475569;
+			background: var(--ewd-surface, #f1f5f9);
+			color: var(--ewd-text2, #475569);
 			cursor: not-allowed;
 		}
 
@@ -586,37 +586,37 @@ foreach ($gst_state_options as $st) {
 			max-width: 100%;
 		}
 		.ebill-tax-card {
-			border: 1px solid var(--ew-border-light, #E9ECF0);
+			border: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0));
 			border-radius: 10px;
 			padding: 14px 16px;
-			background: #FAFBFC;
+			background: var(--ewd-surface, #FAFBFC);
 			position: sticky;
 			top: 72px;
 		}
 		.ebill-tax-card__title {
 			font-size: 12px;
 			font-weight: 600;
-			color: #334155;
+			color: var(--ewd-link, #334155);
 			margin-bottom: 12px;
 			letter-spacing: 0.01em;
 		}
 		.ebill-tax-card__pos {
 			margin-bottom: 14px;
 			padding-bottom: 12px;
-			border-bottom: 1px dashed #E2E8F0;
+			border-bottom: 1px dashed var(--ewd-border, #E2E8F0);
 		}
 		.ebill-tax-card__pos .lbl {
 			display: block;
 			font-size: 10px;
 			text-transform: uppercase;
 			letter-spacing: 0.04em;
-			color: #64748B;
+			color: var(--ewd-muted, #64748B);
 			margin-bottom: 4px;
 		}
 		.ebill-tax-card__pos strong {
 			display: block;
 			font-size: 13px;
-			color: #0F172A;
+			color: var(--ewd-text, #0F172A);
 			line-height: 1.35;
 		}
 		.ebill-supply-badge {
@@ -626,8 +626,8 @@ foreach ($gst_state_options as $st) {
 			font-weight: 600;
 			padding: 2px 8px;
 			border-radius: 999px;
-			background: #EEF2FF;
-			color: #4338CA;
+			background: var(--ewd-surface, #EEF2FF);
+			color: var(--ewd-info, #4338CA);
 		}
 		.ebill-tax-card__rows {
 			display: flex;
@@ -640,11 +640,11 @@ foreach ($gst_state_options as $st) {
 			align-items: baseline;
 			gap: 12px;
 			font-size: 11px;
-			color: #64748B;
+			color: var(--ewd-muted, #64748B);
 		}
 		.ebill-tax-card__row strong {
 			font-size: 13px;
-			color: #0F172A;
+			color: var(--ewd-text, #0F172A);
 			font-weight: 600;
 		}
 

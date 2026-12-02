@@ -20,17 +20,17 @@ $list_q = mysqli_query($conn, "SELECT m.*, c.client_company_name
 	<style>
 		.badge-draft { background: #f59e0b; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 11px; }
 		.badge-final { background: #16a34a; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 11px; }
-		.badge-style { background: #e0e7ff; color: #3730a3; padding: 3px 8px; border-radius: 4px; font-size: 10px; margin-left: 4px; }
+		.badge-style { background: var(--ewd-info-soft, #e0e7ff); color: var(--ewd-info, #3730a3); padding: 3px 8px; border-radius: 4px; font-size: 10px; margin-left: 4px; }
 		.table-scroll-wrapper { overflow-x: auto; border: none; border-radius: 0; padding: 0; margin: 0; }
 		#proforma_list_table { font-size: 13px; margin-bottom: 0; width: 100% !important; }
-		#proforma_list_table th { background: var(--rail-bg, #DDE7F0) !important; font-size: 11px; font-weight: 700; white-space: nowrap; padding: 8px 6px; }
-		#proforma_list_table td { vertical-align: middle; padding: 6px; border-bottom: 1px solid #e9ecef !important; }
+		#proforma_list_table th { background: var(--rail-bg, var(--ewd-surface, #DDE7F0)) !important; font-size: 11px; font-weight: 700; white-space: nowrap; padding: 8px 6px; }
+		#proforma_list_table td { vertical-align: middle; padding: 6px; border-bottom: 1px solid var(--ewd-border, #e9ecef) !important; }
 		#proforma_list_table .num { text-align: right; white-space: nowrap; }
 		#proforma_list_table .col-actions { width: 80px; text-align: center; }
 		#proforma_list_table .act-link { display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 4px; margin: 0 2px; }
-		#proforma_list_table .act-view { background: #e8edf3; color: #0A1E3D; }
-		#proforma_list_table .act-dl { background: #dcfce7; color: #16a34a; }
-		#proforma_list_table .act-edit { background: #fef3c7; color: #d97706; }
+		#proforma_list_table .act-view { background: var(--ewd-surface, #e8edf3); color: var(--ewd-text, #0A1E3D); }
+		#proforma_list_table .act-dl { background: var(--ewd-success-soft, #dcfce7); color: var(--ewd-success, #16a34a); }
+		#proforma_list_table .act-edit { background: var(--ewd-warning-soft, #fef3c7); color: var(--ewd-warning, #d97706); }
 	</style>
 </head>
 <body class="page-header-fixed bg-1">

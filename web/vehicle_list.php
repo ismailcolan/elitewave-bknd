@@ -67,7 +67,7 @@ div#dataTable1_length {
     width: 56%;
     float: right;
     text-align: right;
-    color: #5f5f5f;
+    color: var(--ewd-text2, #5f5f5f);
 }
 .vehicle_tab{
 	margin: 0 auto;

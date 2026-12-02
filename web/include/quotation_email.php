@@ -55,6 +55,8 @@ function quotation_pdf_write_temp_file($conn, $quotation_id)
 
 	try {
 		$mpdf = quotation_mpdf_create();
+		$mpdf->SetTitle('Quotation - ' . ($row['quote_no'] ?? ''));
+		$mpdf->SetAuthor('EliteWave360 Logistics');
 		if (!quotation_mpdf_write_quotation($mpdf, $conn, $quotation_id)) {
 			return array('ok' => false, 'message' => 'Could not build quotation PDF.');
 		}
@@ -70,6 +72,11 @@ function quotation_pdf_write_temp_file($conn, $quotation_id)
 	if ($head === false || strpos($head, '%PDF') !== 0) {
 		@unlink($path);
 		return array('ok' => false, 'message' => 'Generated PDF is invalid.');
+	}
+	$full = @file_get_contents($path);
+	if ($full === false || strpos($full, '%%EOF') === false) {
+		@unlink($path);
+		return array('ok' => false, 'message' => 'Generated PDF is incomplete.');
 	}
 
 	return array('ok' => true, 'path' => $path, 'quote_no' => $row['quote_no']);

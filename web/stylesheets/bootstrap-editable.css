@@ -169,14 +169,14 @@ a.editable-click:hover {
 .editable-click.editable-disabled, 
 a.editable-click.editable-disabled, 
 a.editable-click.editable-disabled:hover {
-   color: #585858;  
+   color: var(--ewd-text2, #585858);  
    cursor: default;
    border-bottom: none;
 }
 
 .editable-empty, .editable-empty:hover, .editable-empty:focus{
   font-style: italic; 
-  color: #DD1144;  
+  color: var(--ewd-danger, #DD1144);  
   text-decoration: none;
 }
 
@@ -240,7 +240,7 @@ a.editable-click.editable-disabled:hover {
   display: inline-block;
   border-left: 7px solid transparent;
   border-right: 7px solid transparent;
-  border-bottom: 7px solid #ccc;
+  border-bottom: 7px solid var(--ewd-border, #ccc);
   border-bottom-color: rgba(0, 0, 0, 0.2);
   position: absolute;
   top: -7px;
@@ -251,7 +251,7 @@ a.editable-click.editable-disabled:hover {
   display: inline-block;
   border-left: 6px solid transparent;
   border-right: 6px solid transparent;
-  border-bottom: 6px solid #ffffff;
+  border-bottom: 6px solid var(--ewd-border-light, #ffffff);
   position: absolute;
   top: -6px;
   left: 7px;
@@ -284,25 +284,25 @@ a.editable-click.editable-disabled:hover {
   background-color: transparent;
 }
 .datepicker table tr td.day:hover {
-  background: #eeeeee;
+  background: var(--ewd-surface, #eeeeee);
   cursor: pointer;
 }
 .datepicker table tr td.old,
 .datepicker table tr td.new {
-  color: #999999;
+  color: var(--ewd-muted, #999999);
 }
 .datepicker table tr td.disabled,
 .datepicker table tr td.disabled:hover {
   background: none;
-  color: #999999;
+  color: var(--ewd-muted, #999999);
   cursor: default;
 }
 .datepicker table tr td.today,
 .datepicker table tr td.today:hover,
 .datepicker table tr td.today.disabled,
 .datepicker table tr td.today.disabled:hover {
-  background-color: #fde19a;
-  color: #000;
+  background-color: var(--ewd-warning-soft, #fde19a);
+  color: var(--ewd-text, #000);
 }
 .datepicker table tr td.today:hover,
 .datepicker table tr td.today:hover:hover,
@@ -324,7 +324,7 @@ a.editable-click.editable-disabled:hover {
 .datepicker table tr td.today:hover[disabled],
 .datepicker table tr td.today.disabled[disabled],
 .datepicker table tr td.today.disabled:hover[disabled] {
-  background-color: #fdf59a;
+  background-color: var(--ewd-warning-soft, #fdf59a);
 }
 .datepicker table tr td.today:active,
 .datepicker table tr td.today:hover:active,
@@ -334,10 +334,10 @@ a.editable-click.editable-disabled:hover {
 .datepicker table tr td.today:hover.active,
 .datepicker table tr td.today.disabled.active,
 .datepicker table tr td.today.disabled:hover.active {
-  background-color: #fbf069 \9;
+  background-color: var(--ewd-warning-soft, #fbf069) \9;
 }
 .datepicker table tr td.today:hover:hover {
-  color: #000;
+  color: var(--ewd-text, #000);
 }
 .datepicker table tr td.today.active:hover {
   color: #fff;
@@ -346,7 +346,7 @@ a.editable-click.editable-disabled:hover {
 .datepicker table tr td.range:hover,
 .datepicker table tr td.range.disabled,
 .datepicker table tr td.range.disabled:hover {
-  background: #eeeeee;
+  background: var(--ewd-surface, #eeeeee);
   -webkit-border-radius: 0;
   -moz-border-radius: 0;
   border-radius: 0;
@@ -355,7 +355,7 @@ a.editable-click.editable-disabled:hover {
 .datepicker table tr td.range.today:hover,
 .datepicker table tr td.range.today.disabled,
 .datepicker table tr td.range.today.disabled:hover {
-  background-color: #f3d17a;
+  background-color: var(--ewd-warning-soft, #f3d17a);
   border-radius: 0;
 }
 .datepicker table tr td.range.today:hover,
@@ -378,7 +378,7 @@ a.editable-click.editable-disabled:hover {
 .datepicker table tr td.range.today:hover[disabled],
 .datepicker table tr td.range.today.disabled[disabled],
 .datepicker table tr td.range.today.disabled:hover[disabled] {
-  background-color: #f3e97a;
+  background-color: var(--ewd-warning-soft, #f3e97a);
 }
 .datepicker table tr td.range.today:active,
 .datepicker table tr td.range.today:hover:active,
@@ -388,7 +388,7 @@ a.editable-click.editable-disabled:hover {
 .datepicker table tr td.range.today:hover.active,
 .datepicker table tr td.range.today.disabled.active,
 .datepicker table tr td.range.today.disabled:hover.active {
-  background-color: #efe24b \9;
+  background-color: var(--ewd-warning-soft, #efe24b) \9;
 }
 .datepicker table tr td.selected,
 .datepicker table tr td.selected:hover,
@@ -479,12 +479,12 @@ a.editable-click.editable-disabled:hover {
   border-radius: 4px;
 }
 .datepicker table tr td span:hover {
-  background: #eeeeee;
+  background: var(--ewd-surface, #eeeeee);
 }
 .datepicker table tr td span.disabled,
 .datepicker table tr td span.disabled:hover {
   background: none;
-  color: #999999;
+  color: var(--ewd-muted, #999999);
   cursor: default;
 }
 .datepicker table tr td span.active,
@@ -528,7 +528,7 @@ a.editable-click.editable-disabled:hover {
 }
 .datepicker table tr td span.old,
 .datepicker table tr td span.new {
-  color: #999999;
+  color: var(--ewd-muted, #999999);
 }
 .datepicker th.datepicker-switch {
   width: 145px;
@@ -539,7 +539,7 @@ a.editable-click.editable-disabled:hover {
 }
 .datepicker thead tr:first-child th:hover,
 .datepicker tfoot tr th:hover {
-  background: #eeeeee;
+  background: var(--ewd-surface, #eeeeee);
 }
 .datepicker .cw {
   font-size: 10px;
@@ -578,8 +578,8 @@ a.editable-click.editable-disabled:hover {
   text-align: center;
   text-shadow: 0 1px 0 #ffffff;
   vertical-align: middle;
-  background-color: #eeeeee;
-  border: 1px solid #ccc;
+  background-color: var(--ewd-surface, #eeeeee);
+  border: 1px solid var(--ewd-border, #ccc);
   margin-left: -5px;
   margin-right: -5px;
 }

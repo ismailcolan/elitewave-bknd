@@ -143,7 +143,7 @@ foreach (billing_receipt_tds_percent_options($conn) as $opt) {
 			margin: 0;
 			font-size: 12px;
 			font-weight: 600;
-			color: var(--ew-text-muted, #6B7A8D);
+			color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D));
 			white-space: nowrap;
 		}
 
@@ -160,7 +160,7 @@ foreach (billing_receipt_tds_percent_options($conn) as $opt) {
 
 		.ew-expense-mode-bar {
 			padding: 16px 24px 12px;
-			border-bottom: 1px solid var(--ew-border-light, #E9ECF0);
+			border-bottom: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0));
 		}
 
 		.ew-expense-mode-bar .ew-field {
@@ -216,7 +216,7 @@ foreach (billing_receipt_tds_percent_options($conn) as $opt) {
 		}
 
 		#gst_amount.egen-gst-readonly {
-			background: var(--panel-head-bg, #F3F7FB) !important;
+			background: var(--panel-head-bg, var(--ewd-surface, #F3F7FB)) !important;
 			cursor: default;
 			margin-top: 8px;
 		}
@@ -227,7 +227,7 @@ foreach (billing_receipt_tds_percent_options($conn) as $opt) {
 			margin-bottom: 4px;
 			font-size: 12px;
 			font-weight: 600;
-			color: var(--ew-text-muted, #6B7A8D);
+			color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D));
 		}
 
 		@media (max-width: 768px) {
@@ -333,28 +333,28 @@ foreach (billing_receipt_tds_percent_options($conn) as $opt) {
 
 		#pv_bill_settlement,
 		#pv_general_gst_card {
-			border: 1px solid var(--ew-border-light, #E9ECF0);
+			border: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0));
 			border-radius: 8px;
 			padding: 12px 14px;
-			background: #FAFBFC;
+			background: var(--ewd-surface, #FAFBFC);
 			width: 100%;
 			box-sizing: border-box;
 		}
 		#pv_general_gst_card .pv-gst-card-title {
 			font-size: 12px;
 			font-weight: 600;
-			color: #334155;
+			color: var(--ewd-link, #334155);
 			margin-bottom: 12px;
 		}
 		#pv_general_gst_card .pv-gst-card-pos {
 			margin-bottom: 12px;
 			padding-bottom: 10px;
-			border-bottom: 1px dashed #E2E8F0;
+			border-bottom: 1px dashed var(--ewd-border, #E2E8F0);
 		}
 		#pv_general_gst_card .pv-gst-card-pos strong {
 			display: block;
 			font-size: 13px;
-			color: #0F172A;
+			color: var(--ewd-text, #0F172A);
 			line-height: 1.35;
 		}
 		#pv_general_gst_card .pv-gst-card-pos .lbl {
@@ -362,7 +362,7 @@ foreach (billing_receipt_tds_percent_options($conn) as $opt) {
 			font-size: 10px;
 			text-transform: uppercase;
 			letter-spacing: 0.04em;
-			color: #64748B;
+			color: var(--ewd-muted, #64748B);
 			margin-bottom: 4px;
 		}
 		#pv_general_gst_card .pv-supply-badge {
@@ -372,8 +372,8 @@ foreach (billing_receipt_tds_percent_options($conn) as $opt) {
 			font-weight: 600;
 			padding: 2px 8px;
 			border-radius: 999px;
-			background: #EEF2FF;
-			color: #4338CA;
+			background: var(--ewd-surface, #EEF2FF);
+			color: var(--ewd-info, #4338CA);
 		}
 		.pv-bill-settle-grid {
 			display: flex;
@@ -389,7 +389,7 @@ foreach (billing_receipt_tds_percent_options($conn) as $opt) {
 		.pv-bill-settle-item span {
 			flex: 1 1 auto;
 			font-size: 11px;
-			color: #64748b;
+			color: var(--ewd-muted, #64748b);
 			text-transform: uppercase;
 			letter-spacing: .04em;
 		}
@@ -397,7 +397,7 @@ foreach (billing_receipt_tds_percent_options($conn) as $opt) {
 			flex: 0 0 auto;
 			font-size: 14px;
 			font-weight: 700;
-			color: #0f172a;
+			color: var(--ewd-text, #0f172a);
 			text-align: right;
 			font-variant-numeric: tabular-nums;
 			min-width: 7.5rem;
@@ -405,14 +405,14 @@ foreach (billing_receipt_tds_percent_options($conn) as $opt) {
 		.pv-bill-pay-history {
 			margin-top: 12px;
 			padding-top: 12px;
-			border-top: 1px solid #e2e8f0;
+			border-top: 1px solid var(--ewd-border, #e2e8f0);
 		}
 		.pv-bill-pay-history-title {
 			font-size: 11px;
 			font-weight: 700;
 			text-transform: uppercase;
 			letter-spacing: .04em;
-			color: #64748b;
+			color: var(--ewd-muted, #64748b);
 			margin: 0 0 8px;
 		}
 		.pv-bill-pay-history table {
@@ -423,11 +423,11 @@ foreach (billing_receipt_tds_percent_options($conn) as $opt) {
 		.pv-bill-pay-history th,
 		.pv-bill-pay-history td {
 			padding: 6px 8px;
-			border: 1px solid #e2e8f0;
+			border: 1px solid var(--ewd-border, #e2e8f0);
 			text-align: left;
 		}
 		.pv-bill-pay-history th {
-			background: #f1f5f9;
+			background: var(--ewd-surface, #f1f5f9);
 			font-weight: 700;
 		}
 		.pv-bill-pay-history td.num {
@@ -435,7 +435,7 @@ foreach (billing_receipt_tds_percent_options($conn) as $opt) {
 			white-space: nowrap;
 		}
 		.pv-bill-pay-history tr.is-current td {
-			background: #eff6ff;
+			background: var(--ewd-surface, #eff6ff);
 			font-weight: 700;
 		}
 		#pv_lines .pv-col-freight {
@@ -448,7 +448,7 @@ foreach (billing_receipt_tds_percent_options($conn) as $opt) {
 			display: none;
 		}
 		#pv_lines.is-purchase-bill .line-freight {
-			background: #f1f5f9;
+			background: var(--ewd-surface, #f1f5f9);
 			cursor: not-allowed;
 		}
 		#pv_lines .pv-th-amount-bill {
@@ -483,7 +483,7 @@ foreach (billing_receipt_tds_percent_options($conn) as $opt) {
 
 		#pv_lines tr.line-locked input:not(.line-gst):not(.line-tds):not(.line-net),
 		#pv_lines tr.line-locked .select2-choice {
-			background: #f1f5f9 !important;
+			background: var(--ewd-surface, #f1f5f9) !important;
 			cursor: default;
 		}
 
@@ -494,7 +494,7 @@ foreach (billing_receipt_tds_percent_options($conn) as $opt) {
 		.pv-lines .line-gst,
 		.pv-lines .line-tds,
 		.pv-lines .line-net {
-			background: #F3F7FB;
+			background: var(--ewd-surface, #F3F7FB);
 		}
 	</style>
 </head>

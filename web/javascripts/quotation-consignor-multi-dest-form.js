@@ -392,6 +392,27 @@
 		return rows;
 	}
 
+	function mdMaxDestinationRows() {
+		return parseInt(window.QUOTATION_DEST_MASTER_MAX_ROWS, 10) || 2000;
+	}
+
+	function mdDestRowCount() {
+		return $('#md_dest_tbody tr.md-row').length;
+	}
+
+	function mdBlockIfOverRowLimit() {
+		var maxRows = mdMaxDestinationRows();
+		if (mdDestRowCount() > maxRows) {
+			if (typeof ewToast === 'function') {
+				ewToast('Maximum ' + maxRows + ' destination rows allowed.', 'error');
+			} else {
+				alert('Maximum ' + maxRows + ' destination rows allowed.');
+			}
+			return true;
+		}
+		return false;
+	}
+
 	function scrollMdRowFromServerMessage(msg) {
 		var m = String(msg || '').match(/\brow\s+(\d+)\b/i);
 		if (!m) {
@@ -501,6 +522,15 @@
 
 		$(document).on('click', '.btn-md-add-row', function(e) {
 			e.preventDefault();
+			var maxRows = mdMaxDestinationRows();
+			if (mdDestRowCount() >= maxRows) {
+				if (typeof ewToast === 'function') {
+					ewToast('Maximum ' + maxRows + ' destination rows allowed.', 'warning');
+				} else {
+					alert('Maximum ' + maxRows + ' destination rows allowed.');
+				}
+				return;
+			}
 			var $clone = cloneEmptyDestRow();
 			if (!$clone) {
 				return;
@@ -666,6 +696,10 @@
 			var action = $(this).data('action');
 			var $btn = $(this);
 			if (!validateMdDestinationRows().ok) {
+				$('#response').hide();
+				return;
+			}
+			if (mdBlockIfOverRowLimit()) {
 				$('#response').hide();
 				return;
 			}

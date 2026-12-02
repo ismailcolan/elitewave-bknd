@@ -48,8 +48,8 @@
 			+ 'background:linear-gradient(to left,rgba(15,23,42,.14),rgba(15,23,42,0));opacity:0;transition:opacity .15s ease;display:block!important;}'
 			+ 'table.ew-sticky-table.ew-has-hscroll td.' + STICKY + '::before,'
 			+ 'table.ew-sticky-table.ew-has-hscroll th.' + STICKY + ':not(.sorting):not(.sorting_asc):not(.sorting_desc)::before{opacity:1;}'
-			+ 'html.dark-theme table.ew-sticky-table{--ew-sticky-line:#2a3a52;}'
-			+ 'html.dark-theme table th.' + STICKY + ',html.dark-theme table td.' + STICKY + '{background-color:var(--ew-sticky-bg,#121c2e)!important;}'
+			+ 'html.dark-theme table.ew-sticky-table{--ew-sticky-line:var(--ew-border,#2a3a52);}'
+			+ 'html.dark-theme table th.' + STICKY + ',html.dark-theme table td.' + STICKY + '{background-color:var(--ew-sticky-bg,var(--ew-card-bg,#121c2e))!important;}'
 			+ 'table td.' + STICKY + ' > *{white-space:nowrap;}'
 			+ 'table thead th.' + STICKY + '{background-color:var(--rail-bg,#DDE7F0)!important;z-index:3;}'
 			+ 'table tfoot td.' + STICKY + '{z-index:3;}'
@@ -70,7 +70,16 @@
 	}
 
 	function defaultBg() {
-		return $('html').hasClass('dark-theme') ? 'rgb(18, 28, 46)' : 'rgb(255, 255, 255)';
+		if (!$('html').hasClass('dark-theme')) {
+			return 'rgb(255, 255, 255)';
+		}
+		// Dark modes: use the current mode's card colour (from ew-tokens.css).
+		var v = '';
+		try {
+			v = (getComputedStyle(document.documentElement).getPropertyValue('--ew-card-bg') || '').trim();
+		} catch (e) {}
+		var m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(v);
+		return m ? 'rgb(' + parseInt(m[1], 16) + ', ' + parseInt(m[2], 16) + ', ' + parseInt(m[3], 16) + ')' : 'rgb(18, 28, 46)';
 	}
 
 	/**
@@ -287,6 +296,10 @@
 		scan(document);
 		// DataTables redraws (paging, search, sort, ajax reload)
 		$(document).on('draw.dt init.dt', function() {
+			scheduleScan();
+		});
+		// Colour mode changed (javascripts/ew-theme.js): repaint sticky cells
+		$(document).on('ew:theme', function() {
 			scheduleScan();
 		});
 		// Row hover / selection changes the row colour → copy it to the sticky cell

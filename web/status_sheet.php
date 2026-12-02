@@ -64,10 +64,10 @@ $c_Y = date('Y');
 			cursor: pointer;
 			font-size: 13px;
 			font-weight: 600;
-			border: 1px solid var(--ew-border, #D8DDE5);
+			border: 1px solid var(--ew-border, var(--ewd-border, #D8DDE5));
 			border-bottom: none;
-			background: #F4F6F9;
-			color: var(--ew-text-secondary, #475569);
+			background: var(--ewd-surface, #F4F6F9);
+			color: var(--ew-text-secondary, var(--ewd-text2, #475569));
 			border-radius: 8px 8px 0 0;
 			transition: background .2s, color .2s;
 		}
@@ -80,10 +80,10 @@ $c_Y = date('Y');
 
 		.ew-page-v2 .bulk-tab-content {
 			display: none;
-			border: 1px solid var(--ew-border-light, #E9ECF0);
+			border: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0));
 			border-top: none;
 			padding: 20px 24px;
-			background: #fff;
+			background: var(--ewd-card, #fff);
 			border-radius: 0 0 10px 10px;
 		}
 
@@ -106,7 +106,7 @@ $c_Y = date('Y');
 			height: 100px;
 			font-family: monospace;
 			font-size: 13px;
-			border: 1px solid #ccc;
+			border: 1px solid var(--ewd-border, #ccc);
 			border-radius: 4px;
 			padding: 8px;
 			resize: vertical;
@@ -114,7 +114,7 @@ $c_Y = date('Y');
 
 		.bulk-hint {
 			font-size: 11px;
-			color: #888;
+			color: var(--ewd-muted, #888);
 			margin-top: 4px;
 		}
 
@@ -124,7 +124,7 @@ $c_Y = date('Y');
 			border-radius: 6px;
 			padding: 18px;
 			text-align: center;
-			background: #f8f8ff;
+			background: var(--ewd-surface, #f8f8ff);
 			cursor: pointer;
 			transition: border-color .2s;
 		}
@@ -139,24 +139,24 @@ $c_Y = date('Y');
 
 		.csv-upload-area .upload-icon {
 			font-size: 28px;
-			color: #1a3a5c;
+			color: var(--ewd-link, #1a3a5c);
 		}
 
 		.csv-upload-area p {
 			margin: 6px 0 0;
 			font-size: 13px;
-			color: #555;
+			color: var(--ewd-text2, #555);
 		}
 
 		#csv_file_name {
 			font-size: 12px;
-			color: #2a7a2a;
+			color: var(--ewd-success, #2a7a2a);
 			margin-top: 6px;
 		}
 
 		.template-link {
 			font-size: 12px;
-			color: #1a3a5c;
+			color: var(--ewd-link, #1a3a5c);
 			text-decoration: underline;
 			cursor: pointer;
 		}
@@ -177,7 +177,7 @@ $c_Y = date('Y');
 
 		#bulk-progress-label {
 			font-size: 12px;
-			color: #555;
+			color: var(--ewd-text2, #555);
 			margin-top: 3px;
 			text-align: right;
 		}
@@ -192,28 +192,28 @@ $c_Y = date('Y');
 		}
 
 		.bulk-summary.success {
-			background: #dff0d8;
-			color: #2a7a2a;
+			background: var(--ewd-success-soft, #dff0d8);
+			color: var(--ewd-success, #2a7a2a);
 			border: 1px solid #b2dba1;
 		}
 
 		.bulk-summary.partial {
-			background: #fcf8e3;
-			color: #8a6d3b;
-			border: 1px solid #faebcc;
+			background: var(--ewd-warning-soft, #fcf8e3);
+			color: var(--ewd-warning, #8a6d3b);
+			border: 1px solid var(--ewd-border, #faebcc);
 		}
 
 		#grn_failed_list {
 			font-size: 12px;
 			margin-top: 6px;
-			color: #DD111E;
+			color: var(--ewd-danger, #DD111E);
 		}
 
 		/* ── Tab-4 (Select from List) specific ── */
 
 		#tab-list .filter-bar {
-			background: #f9f9f9;
-			border: 1px solid #ddd;
+			background: var(--ewd-surface, #f9f9f9);
+			border: 1px solid var(--ewd-border, #ddd);
 			border-radius: 4px;
 			padding: 12px 16px;
 			margin-bottom: 14px;
@@ -264,7 +264,7 @@ $c_Y = date('Y');
 		#list-search-box {
 			font-size: 13px;
 			padding: 5px 10px;
-			border: 1px solid #ccc;
+			border: 1px solid var(--ewd-border, #ccc);
 			border-radius: 4px;
 			min-width: 200px;
 		}
@@ -291,15 +291,15 @@ $c_Y = date('Y');
 			font-size: 12px;
 			padding: 6px 6px;
 			vertical-align: middle;
-			border-bottom: 1px solid #eee;
+			border-bottom: 1px solid var(--ewd-border-light, #eee);
 		}
 
 		#list_report_table tbody tr:nth-child(even) {
-			background: #f7f9fb;
+			background: var(--ewd-surface, #f7f9fb);
 		}
 
 		#list_report_table tbody tr:hover {
-			background: #eaf3ff;
+			background: var(--ewd-surface, #eaf3ff);
 		}
 
 		/* checkbox col */
@@ -335,7 +335,7 @@ $c_Y = date('Y');
 
 		#list-pagination-info {
 			font-size: 12px;
-			color: #666;
+			color: var(--ewd-text2, #666);
 		}
 
 		#list-pagination-nav {
@@ -347,8 +347,8 @@ $c_Y = date('Y');
 		#list-pagination-nav button {
 			font-size: 12px;
 			padding: 4px 10px;
-			border: 1px solid #ccc;
-			background: #fff;
+			border: 1px solid var(--ewd-border, #ccc);
+			background: var(--ewd-card, #fff);
 			border-radius: 3px;
 			cursor: pointer;
 		}
@@ -415,14 +415,14 @@ $c_Y = date('Y');
 		}
 
 		#list-summary.success {
-			background: #dff0d8;
-			color: #2a7a2a;
+			background: var(--ewd-success-soft, #dff0d8);
+			color: var(--ewd-success, #2a7a2a);
 			border: 1px solid #b2dba1;
 		}
 
 		#list-summary.error {
-			background: #f2dede;
-			color: #DD111E;
+			background: var(--ewd-surface3, #f2dede);
+			color: var(--ewd-danger, #DD111E);
 			border: 1px solid #ebccd1;
 		}
 
@@ -434,7 +434,7 @@ $c_Y = date('Y');
 			padding: 0 10px;
 			cursor: pointer;
 			border-left: 1.5px solid var(--ew-border);
-			background: #F5F6F8;
+			background: var(--ewd-surface, #F5F6F8);
 		}
 	</style>
 </head>

@@ -11,16 +11,6 @@ $logged_id = $_SESSION['user_id'];
 <head>
     <?php include ('include/title.php'); ?>
     <?php include ('include/css_js.php'); ?>
-    <script>
-    (function () {
-        try {
-            if (localStorage.getItem('ew-txn-theme') === 'dark') {
-                document.documentElement.classList.add('dark-theme');
-            }
-        } catch (e) {}
-    })();
-    </script>
-    <link href="stylesheets/ew-transactions-theme.css?v=20261026b" media="all" rel="stylesheet" type="text/css" />
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
 
 
@@ -37,7 +27,7 @@ $logged_id = $_SESSION['user_id'];
         }
 
         .disable_action {
-            color: #7a888f;
+            color: var(--ewd-muted, #7a888f);
             cursor: not-allowed;
         }
 
@@ -57,7 +47,7 @@ $logged_id = $_SESSION['user_id'];
   margin: auto;
   padding: 5px;
   border: 1px dashed #bbb;
-  background-color: #fff;
+  background-color: var(--ewd-card, #fff);
   transition: border-color .25s ease-in-out;
   width:100%;
   &::file-selector-button{
@@ -99,10 +89,10 @@ $logged_id = $_SESSION['user_id'];
     padding: 0 28px 0 12px !important;
     font-size: 13px !important;
     font-weight: 600;
-    color: #0A1E3D !important;
-    border: 1px solid #D8DDE5 !important;
+    color: var(--ewd-text, #0A1E3D) !important;
+    border: 1px solid var(--ewd-border, #D8DDE5) !important;
     border-radius: 6px !important;
-    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%236B7A8D' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E") no-repeat right 10px center !important;
+    background: var(--ewd-card, #fff) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%236B7A8D' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E") no-repeat right 10px center !important;
     background-size: 10px 6px !important;
     box-shadow: none !important;
     -webkit-appearance: none;
@@ -125,7 +115,7 @@ $logged_id = $_SESSION['user_id'];
     display: block;
     font-size: 11px;
     font-weight: 600;
-    color: #64748B;
+    color: var(--ewd-muted, #64748B);
     text-transform: uppercase;
     letter-spacing: .04em;
     margin-bottom: 6px;
@@ -145,14 +135,14 @@ $logged_id = $_SESSION['user_id'];
 }
 .import-sample-link a {
     font-weight: 500;
-    color: #2f6fed;
+    color: var(--ewd-info, #2f6fed);
 }
 .upload-dropzone {
-    border: 2px dashed #c7cdd6;
+    border: 2px dashed var(--ewd-border, #c7cdd6);
     border-radius: 10px;
     padding: 36px 20px;
     text-align: center;
-    background: #fafbfc;
+    background: var(--ewd-surface, #fafbfc);
     transition: all .15s ease;
     cursor: pointer;
 }
@@ -170,8 +160,8 @@ $logged_id = $_SESSION['user_id'];
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: .05em;
-    color: #1e40af;
-    background: #dbeafe;
+    color: var(--ewd-info, #1e40af);
+    background: var(--ewd-info-soft, #dbeafe);
     border-radius: 6px;
     padding: 4px 10px;
 }
@@ -186,8 +176,8 @@ $logged_id = $_SESSION['user_id'];
     display: block;
 }
 #attach_grn_no.ew-field-locked {
-    background-color: #f1f5f9;
-    color: #475569;
+    background-color: var(--ewd-surface, #f1f5f9);
+    color: var(--ewd-text2, #475569);
     cursor: not-allowed;
 }
 #eway_popup .ew-attach-select-wrap {
@@ -199,9 +189,9 @@ $logged_id = $_SESSION['user_id'];
     padding-right: 36px !important;
     cursor: pointer;
     font-weight: 600;
-    color: #0A1E3D;
-    border: 1px solid #D8DDE5 !important;
-    background-color: #fff !important;
+    color: var(--ewd-text, #0A1E3D);
+    border: 1px solid var(--ewd-border, #D8DDE5) !important;
+    background-color: var(--ewd-card, #fff) !important;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%236B7A8D' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E") !important;
     background-repeat: no-repeat !important;
     background-position: right 12px center !important;
@@ -211,7 +201,7 @@ $logged_id = $_SESSION['user_id'];
 }
 #party_invoice_line:disabled,
 #attachment_type:disabled {
-    background-color: #f1f5f9;
+    background-color: var(--ewd-surface, #f1f5f9);
     cursor: not-allowed;
     opacity: 0.85;
 }
@@ -224,10 +214,10 @@ $logged_id = $_SESSION['user_id'];
     margin-bottom: 16px;
 }
 .eway-card {
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--ewd-border, #e2e8f0);
     border-radius: 10px;
     padding: 14px 16px;
-    background: #f8fafc;
+    background: var(--ewd-surface, #f8fafc);
 }
 .eway-card-grid {
     display: grid;
@@ -242,7 +232,7 @@ $logged_id = $_SESSION['user_id'];
     display: block;
     font-size: 11px;
     font-weight: 600;
-    color: #64748b;
+    color: var(--ewd-muted, #64748b);
     text-transform: uppercase;
     letter-spacing: .04em;
     margin-bottom: 4px;
@@ -251,11 +241,11 @@ $logged_id = $_SESSION['user_id'];
     display: block;
     font-size: 14px;
     font-weight: 600;
-    color: #0f172a;
+    color: var(--ewd-text, #0f172a);
     word-break: break-word;
 }
 .eway-preview-wrap {
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid var(--ewd-border, #e2e8f0);
     padding-top: 12px;
 }
 .eway-thumb {
@@ -265,7 +255,7 @@ $logged_id = $_SESSION['user_id'];
     margin-top: 8px;
     border: 1px solid #cbd5e1;
     border-radius: 8px;
-    background: #fff;
+    background: var(--ewd-card, #fff);
     object-fit: contain;
 }
 .eway-file-link {
@@ -276,13 +266,13 @@ $logged_id = $_SESSION['user_id'];
     padding: 8px 12px;
     border: 1px solid #cbd5e1;
     border-radius: 8px;
-    background: #fff;
-    color: #0A1E3D;
+    background: var(--ewd-card, #fff);
+    color: var(--ewd-text, #0A1E3D);
     font-weight: 600;
 }
 .eway-file-link:hover {
     text-decoration: none;
-    background: #eef2ff;
+    background: var(--ewd-surface, #eef2ff);
 }
 .eway-list-actions {
     text-align: center;
@@ -293,7 +283,7 @@ $logged_id = $_SESSION['user_id'];
 }
 .eway-add-form label {
     font-weight: 600;
-    color: #334155;
+    color: var(--ewd-link, #334155);
     margin-bottom: 6px;
 }
 .eway-add-form .form-control {
@@ -312,16 +302,16 @@ $logged_id = $_SESSION['user_id'];
 }
 .upload-dropzone.upload-dragover {
     border-color: #2f6fed;
-    background: #eef4ff;
+    background: var(--ewd-surface, #eef4ff);
 }
 .upload-dropzone .upload-icon {
     font-size: 34px;
-    color: #2f6fed;
+    color: var(--ewd-info, #2f6fed);
     margin-bottom: 10px;
     display: block;
 }
 .upload-dropzone .upload-text {
-    color: #6b7280;
+    color: var(--ewd-muted, #6b7280);
     font-size: 13px;
     margin-bottom: 14px;
 }
@@ -333,7 +323,7 @@ $logged_id = $_SESSION['user_id'];
             margin-top: 12px;
             font-size: 13px;
             font-weight: 600;
-            color: #0A1E3D;
+            color: var(--ewd-text, #0A1E3D);
         }
 
 /* ===== Transaction list UI ===== */
@@ -348,7 +338,7 @@ $logged_id = $_SESSION['user_id'];
 .txn-toolbar .control-label {
     font-size: 12px;
     font-weight: 600;
-    color: #64748B;
+    color: var(--ewd-muted, #64748B);
     text-transform: uppercase;
     letter-spacing: .04em;
     margin-bottom: 6px;
@@ -369,13 +359,13 @@ $logged_id = $_SESSION['user_id'];
     margin: 0;
 }
 .txn-datatable-area .dataTables_length select {
-    border: 1px solid #D8DDE5;
+    border: 1px solid var(--ewd-border, #D8DDE5);
     border-radius: 6px;
     padding: 4px 8px;
     margin: 0 6px;
 }
 .txn-datatable-area .dataTables_filter input {
-    border: 1px solid #D8DDE5;
+    border: 1px solid var(--ewd-border, #D8DDE5);
     border-radius: 6px;
     padding: 6px 10px;
     margin-left: 8px;
@@ -388,7 +378,7 @@ $logged_id = $_SESSION['user_id'];
 }
 .txn-datatable-area .dataTables_scrollHead,
 .txn-datatable-area .dataTables_scrollBody {
-    border-bottom: 1px solid #E2E8F0;
+    border-bottom: 1px solid var(--ewd-border, #E2E8F0);
 }
 .txn-datatable-area .dataTables_scrollHeadInner,
 .txn-datatable-area .dataTables_scrollHeadInner table {
@@ -426,14 +416,14 @@ $logged_id = $_SESSION['user_id'];
 }
 .trans_list_table tbody td.col-attach a.txn-attach-link {
 	font-weight: 600;
-	color: #06416F;
+	color: var(--ewd-link, #06416F);
 	text-decoration: none;
 }
 .trans_list_table tbody td.col-attach a.txn-attach-link:hover {
 	text-decoration: underline;
 }
 .trans_list_table .txn-attach-empty {
-	color: #94a3b8;
+	color: var(--ewd-muted, #94a3b8);
 }
 .ebill-attach-preview-img.txn-attach-preview-img {
 	display: block;
@@ -442,7 +432,7 @@ $logged_id = $_SESSION['user_id'];
 	margin: 0 auto;
 	border-radius: 6px;
 }
-.trans_list_table .txn-mode { font-size: 12px; font-weight: 600; color: #334155; white-space: nowrap; }
+.trans_list_table .txn-mode { font-size: 12px; font-weight: 600; color: var(--ewd-link, #334155); white-space: nowrap; }
 .trans_list_table thead th {
     padding: 12px 14px !important;
     white-space: nowrap !important;
@@ -463,8 +453,8 @@ $logged_id = $_SESSION['user_id'];
     font-size: 13px;
     padding: 12px 14px !important;
     vertical-align: middle !important;
-    border-color: #EEF2F7 !important;
-    color: #1E293B;
+    border-color: var(--ewd-border-light, #EEF2F7) !important;
+    color: var(--ewd-text, #1E293B);
     box-sizing: border-box !important;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -531,19 +521,19 @@ $logged_id = $_SESSION['user_id'];
     z-index: 2;
 }
 .trans_list_table tbody tr:hover td {
-    background: #F8FAFC !important;
+    background: var(--ewd-surface, #F8FAFC) !important;
 }
 .trans_list_table tbody tr:nth-child(even) td {
-    background: #FBFCFE;
+    background: var(--ewd-card, #FBFCFE);
 }
 .txn-gcn-no {
     font-weight: 700;
-    color: #0A1E3D;
+    color: var(--ewd-text, #0A1E3D);
     font-size: 13px;
 }
 .txn-pnr {
     font-size: 12px;
-    color: #64748B;
+    color: var(--ewd-muted, #64748B);
 }
 .txn-dest {
     font-weight: 500;
@@ -559,13 +549,13 @@ $logged_id = $_SESSION['user_id'];
     font-size: 11px;
     margin-left: 2px;
 }
-.txn-icon-restricted { color: #DC2626; }
-.txn-icon-frequency { color: #2563EB; }
-.txn-icon-charges { color: #16A34A; }
+.txn-icon-restricted { color: var(--ewd-danger, #DC2626); }
+.txn-icon-frequency { color: var(--ewd-info, #2563EB); }
+.txn-icon-charges { color: var(--ewd-success, #16A34A); }
 .txn-pod-cell {
     text-align: center;
 }
-.txn-pod-cell .fa-check-circle { color: #16A34A; font-size: 16px; }
+.txn-pod-cell .fa-check-circle { color: var(--ewd-success, #16A34A); font-size: 16px; }
 .txn-pod-cell .fa-times-circle-o { color: #CBD5E1; font-size: 16px; }
 .txn-action-group {
     display: flex;
@@ -583,8 +573,8 @@ $logged_id = $_SESSION['user_id'];
     height: 28px;
     flex: 0 0 28px;
     border-radius: 6px;
-    background: #E2E8F0;
-    color: #0A1E3D !important;
+    background: var(--ewd-surface, #E2E8F0);
+    color: var(--ewd-text, #0A1E3D) !important;
     border: 1px solid #CBD5E1;
     margin: 0 !important;
     transition: background .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease;
@@ -617,9 +607,9 @@ $logged_id = $_SESSION['user_id'];
 .txn-action-group .table-actions.no-attach {
     opacity: 0.45;
     cursor: not-allowed;
-    background: #F1F5F9;
-    color: #94A3B8 !important;
-    border-color: #E2E8F0;
+    background: var(--ewd-surface, #F1F5F9);
+    color: var(--ewd-muted, #94A3B8) !important;
+    border-color: var(--ewd-border, #E2E8F0);
 }
 .txn-action-group .dropdown.table-actions {
     z-index: 3;
@@ -628,10 +618,10 @@ $logged_id = $_SESSION['user_id'];
     min-width: 200px;
     border-radius: 8px;
     box-shadow: 0 12px 32px rgba(10, 30, 61, .18);
-    border: 1px solid #E2E8F0;
+    border: 1px solid var(--ewd-border, #E2E8F0);
     padding: 6px 0;
     display: none;
-    background: #fff;
+    background: var(--ewd-card, #fff);
 }
 .txn-print-dd:hover > .dropdown-menu {
     display: none;
@@ -647,16 +637,16 @@ $logged_id = $_SESSION['user_id'];
 .dropdown-menu.txn-print-floating li a {
     padding: 8px 14px;
     font-size: 12px;
-    color: #1E293B;
+    color: var(--ewd-text, #1E293B);
     display: block;
 }
 .dropdown-menu.txn-print-floating {
     min-width: 200px;
     border-radius: 8px;
     box-shadow: 0 12px 32px rgba(10, 30, 61, .18);
-    border: 1px solid #E2E8F0;
+    border: 1px solid var(--ewd-border, #E2E8F0);
     padding: 6px 0;
-    background: #fff;
+    background: var(--ewd-card, #fff);
     list-style: none;
     margin: 0;
 }
@@ -665,8 +655,8 @@ $logged_id = $_SESSION['user_id'];
 }
 .txn-table-footer {
     padding: 10px 16px 14px;
-    border-top: 1px solid #EEF2F7;
-    background: #FAFBFC;
+    border-top: 1px solid var(--ewd-border-light, #EEF2F7);
+    background: var(--ewd-surface, #FAFBFC);
 }
 @media (max-width: 767px) {
     .txn-page-wrap { padding: 0 12px 24px; }
@@ -675,7 +665,7 @@ $logged_id = $_SESSION['user_id'];
 }
 
 .txn-page-wrap .txn-action-group .table-actions {
-    color: #0A1E3D !important;
+    color: var(--ewd-text, #0A1E3D) !important;
 }
 .txn-page-wrap .txn-action-group .table-actions:hover {
     border: 1px solid #0A1E3D !important;
@@ -696,7 +686,6 @@ $logged_id = $_SESSION['user_id'];
         <!-- Navigation -->
         <div class="navbar navbar-fixed-top scroll-hide">
             <?php
-            $ew_show_theme_toggle = true;
             require_once ('include/header.php');
             require_once ('include/menu.php');
 
@@ -2258,7 +2247,6 @@ ORDER BY t.grn_id DESC, t.grn_date DESC, t.grn_no DESC
     </div>
 </div>
 
-<script src="javascripts/ew-transactions-theme.js?v=20261026" type="text/javascript"></script>
 </body>
 <div class="ew-v2-modal-backdrop" id="txnAttachPreviewModal">
     <div class="ew-v2-modal ew-v2-modal--lg">

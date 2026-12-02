@@ -52,14 +52,14 @@ textarea.error,
 .select2-container--default.select2-container--error .select2-selection--multiple {
 	border: 1px solid var(--ew-validation) !important;
 	box-shadow: none !important;
-	background-color: #fff !important;
-	color: #1e293b !important;
+	background-color: var(--ewd-card, #fff) !important;
+	color: var(--ewd-text, #1e293b) !important;
 }
 
 .has-error .input-group-addon {
 	color: var(--ew-validation) !important;
 	border-color: var(--ew-validation) !important;
-	background-color: #fff !important;
+	background-color: var(--ewd-card, #fff) !important;
 }
 
 /* Validation messages */
@@ -137,7 +137,7 @@ td label.field-inline-error {
 .form-horizontal label.field-inline-error,
 td label.error,
 td label.field-inline-error {
-	color: var(--ew-validation, #DD111E) !important;
+	color: var(--ew-validation, var(--ewd-danger, #DD111E)) !important;
 	font-weight: 500 !important;
 	text-transform: none !important;
 	letter-spacing: normal !important;

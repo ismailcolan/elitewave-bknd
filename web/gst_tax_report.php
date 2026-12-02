@@ -28,12 +28,12 @@ $tax_profiles = gst_tax_fetch_list($conn, array(
 			font-weight: 600;
 			font-size: 13px;
 			margin-bottom: 6px;
-			color: #333;
+			color: var(--ewd-text, #333);
 		}
-		.required-star { color: #DD111E; font-weight: bold; }
+		.required-star { color: var(--ewd-danger, #DD111E); font-weight: bold; }
 		.filter-section {
 			padding: 24px 20px 20px;
-			border: 1px solid #e9ecef;
+			border: 1px solid var(--ewd-border, #e9ecef);
 			border-top: none;
 		}
 		.filter-form-wrap { width: 100%; }
@@ -45,9 +45,9 @@ $tax_profiles = gst_tax_fetch_list($conn, array(
 			width: 100% !important;
 			height: 38px !important;
 			min-height: 38px;
-			border: 1px solid #D8DDE5;
+			border: 1px solid var(--ewd-border, #D8DDE5);
 			border-radius: 8px;
-			background: #fff;
+			background: var(--ewd-card, #fff);
 			padding: 4px 8px;
 		}
 		.table-scroll-wrapper {
@@ -57,8 +57,8 @@ $tax_profiles = gst_tax_fetch_list($conn, array(
 		}
 		#gst_report_table { min-width: 1200px; }
 		#gst_report_table th {
-			background: var(--rail-bg, #DDE7F0);
-			color: var(--ew-text, #1A2332);
+			background: var(--rail-bg, var(--ewd-surface, #DDE7F0));
+			color: var(--ew-text, var(--ewd-text, #1A2332));
 			font-size: 11px;
 			font-weight: 700;
 			white-space: nowrap;
@@ -80,7 +80,7 @@ $tax_profiles = gst_tax_fetch_list($conn, array(
 		.ew-page-v2 .report-count {
 			font-size: 13px;
 			font-weight: 600;
-			color: #64748B;
+			color: var(--ewd-muted, #64748B);
 		}
 		.ew-page-v2 .filter-section {
 			border: none;
@@ -89,12 +89,12 @@ $tax_profiles = gst_tax_fetch_list($conn, array(
 		.summary-box {
 			margin-top: 14px;
 			padding: 12px 14px;
-			background: #f8fafc;
-			border: 1px solid #e5e7eb;
+			background: var(--ewd-surface, #f8fafc);
+			border: 1px solid var(--ewd-border, #e5e7eb);
 			border-radius: 6px;
 			font-size: 12px;
 		}
-		.summary-box strong { color: #0A1E3D; }
+		.summary-box strong { color: var(--ewd-text, #0A1E3D); }
 		#gst_report_table th.chk-col,
 		#gst_report_table td.chk-col {
 			width: 42px;

@@ -1,0 +1,121 @@
+/*
+ * EliteWave360 · dark-mode app-wide rules (every signed-in page).
+ * Only active under html.dark-theme, so Light is untouched.
+ * Colours come from stylesheets/ew-tokens.css (current mode).
+ */
+
+/* Page canvas */
+html.dark-theme,
+html.dark-theme body {
+  background-color: var(--ew-page-bg) !important;
+  color: var(--ew-text);
+}
+html.dark-theme .main-content,
+html.dark-theme .modal-shiftfix {
+  background-color: transparent !important;
+}
+html.dark-theme hr {
+  border-color: var(--ew-border);
+}
+html.dark-theme ::selection {
+  background: var(--rail-active-bg);
+  color: var(--ew-text);
+}
+
+/* Form fields */
+/* :where() keeps these as low-priority defaults; component styles still win */
+html.dark-theme :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="button"]):not([type="submit"]):not([type="image"]), textarea, select) {
+  background-color: var(--ew-input-bg);
+  color: var(--ew-text);
+  border-color: var(--ew-input-border);
+}
+html.dark-theme ::placeholder {
+  color: var(--ew-text-muted) !important;
+  opacity: 1;
+}
+html.dark-theme option,
+html.dark-theme optgroup {
+  background-color: var(--ew-card-bg);
+  color: var(--ew-text);
+}
+html.dark-theme input:-webkit-autofill,
+html.dark-theme input:-webkit-autofill:hover,
+html.dark-theme input:-webkit-autofill:focus,
+html.dark-theme textarea:-webkit-autofill,
+html.dark-theme select:-webkit-autofill {
+  -webkit-text-fill-color: var(--ew-text);
+  box-shadow: 0 0 0 1000px var(--ew-input-bg) inset;
+  caret-color: var(--ew-text);
+}
+html.dark-theme :where(.form-control, input, textarea, select):focus {
+  border-color: var(--ew-focus);
+}
+
+/* Overlays */
+html.dark-theme .modal-backdrop {
+  background-color: #000;
+}
+html.dark-theme .popover,
+html.dark-theme .tooltip-inner {
+  background-color: var(--ew-card-bg);
+  color: var(--ew-text);
+  border-color: var(--ew-border);
+}
+
+/* Rich-text editor: keep the email/document canvas white so what users see is what is sent */
+html.dark-theme .note-editable,
+html.dark-theme [contenteditable="true"],
+html.dark-theme iframe {
+  color-scheme: light;
+}
+html.dark-theme .note-editable {
+  background-color: #fff !important;
+  color: #1A2332 !important;
+}
+
+/* Charts (Highcharts, ApexCharts, Morris) */
+html.dark-theme .highcharts-background {
+  fill: transparent !important;
+}
+html.dark-theme .highcharts-title,
+html.dark-theme .highcharts-subtitle,
+html.dark-theme .highcharts-legend-item text,
+html.dark-theme .highcharts-axis-title,
+html.dark-theme .highcharts-axis-labels text {
+  fill: var(--ew-text-secondary) !important;
+  color: var(--ew-text-secondary) !important;
+}
+html.dark-theme .highcharts-grid-line,
+html.dark-theme .highcharts-axis-line,
+html.dark-theme .highcharts-tick {
+  stroke: var(--ew-border) !important;
+}
+html.dark-theme .apexcharts-text,
+html.dark-theme .apexcharts-xaxis-label,
+html.dark-theme .apexcharts-yaxis-label,
+html.dark-theme .apexcharts-datalabel-label,
+html.dark-theme .apexcharts-datalabel-value {
+  fill: var(--ew-text-secondary) !important;
+}
+html.dark-theme .apexcharts-legend-text {
+  color: var(--ew-text-secondary) !important;
+}
+html.dark-theme .apexcharts-gridline,
+html.dark-theme .apexcharts-grid line {
+  stroke: var(--ew-border) !important;
+}
+html.dark-theme .apexcharts-tooltip,
+html.dark-theme .morris-hover.morris-default-style {
+  background: var(--ew-card-bg) !important;
+  color: var(--ew-text) !important;
+  border-color: var(--ew-border) !important;
+}
+html.dark-theme .morris-chart svg text,
+html.dark-theme svg text[fill="#888888"] {
+  fill: var(--ew-text-muted) !important;
+}
+
+/* Images that are black artwork on transparent backgrounds (icons in tables) */
+html.dark-theme img.ew-invert-dark {
+  filter: invert(1) hue-rotate(180deg);
+}
