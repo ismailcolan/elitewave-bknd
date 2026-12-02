@@ -14,7 +14,7 @@ $list_rows = trip_summary_fetch_list($conn);
 	<?php include('include/title.php'); ?>
 	<?php include('include/css_js.php'); ?>
 	<style>
-		#dataTable1 .gcn-count { font-weight: 800; color: #1d4ed8; text-align: center; }
+		#dataTable1 .gcn-count { font-weight: 800; color: var(--ewd-info, #1d4ed8); text-align: center; }
 		.dataTable th.sorting:after,
 		.dataTable th.sorting_desc:after { top: 17px; right: 3px; }
 		.dataTable th.sorting:before,

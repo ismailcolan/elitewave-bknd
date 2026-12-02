@@ -17,19 +17,19 @@
 }
 
 .dash-pay-kpi-trend {
-	color: #DD111E;
+	color: var(--ewd-danger, #DD111E);
 	font-size: 14px;
 	flex-shrink: 0;
 }
 
 /* Accents overridden by .dash-booking-shell calm KPI rules in dashboard-booking.css */
-.dash-kpi-card.k-pay-recv { --dbk-kpi-accent: #06416F; --dbk-kpi-ico-bg: #E8EDF4; }
-.dash-kpi-card.k-pay-today { --dbk-kpi-accent: #06416F; --dbk-kpi-ico-bg: #E8EDF4; }
-.dash-kpi-card.k-pay-month { --dbk-kpi-accent: #06416F; --dbk-kpi-ico-bg: #E8EDF4; }
-.dash-kpi-card.k-pay-pending { --dbk-kpi-accent: #06416F; --dbk-kpi-ico-bg: #E8EDF4; }
-.dash-kpi-card.k-pay-overdue { --dbk-kpi-accent: #06416F; --dbk-kpi-ico-bg: #E8EDF4; }
-.dash-kpi-card.k-pay-advance { --dbk-kpi-accent: #06416F; --dbk-kpi-ico-bg: #E8EDF4; }
-.dash-kpi-card.k-pay-unalloc { --dbk-kpi-accent: #06416F; --dbk-kpi-ico-bg: #E8EDF4; }
+.dash-kpi-card.k-pay-recv { --dbk-kpi-accent: #06416F; --dbk-kpi-ico-bg: var(--ewd-surface, #E8EDF4); }
+.dash-kpi-card.k-pay-today { --dbk-kpi-accent: #06416F; --dbk-kpi-ico-bg: var(--ewd-surface, #E8EDF4); }
+.dash-kpi-card.k-pay-month { --dbk-kpi-accent: #06416F; --dbk-kpi-ico-bg: var(--ewd-surface, #E8EDF4); }
+.dash-kpi-card.k-pay-pending { --dbk-kpi-accent: #06416F; --dbk-kpi-ico-bg: var(--ewd-surface, #E8EDF4); }
+.dash-kpi-card.k-pay-overdue { --dbk-kpi-accent: #06416F; --dbk-kpi-ico-bg: var(--ewd-surface, #E8EDF4); }
+.dash-kpi-card.k-pay-advance { --dbk-kpi-accent: #06416F; --dbk-kpi-ico-bg: var(--ewd-surface, #E8EDF4); }
+.dash-kpi-card.k-pay-unalloc { --dbk-kpi-accent: #06416F; --dbk-kpi-ico-bg: var(--ewd-surface, #E8EDF4); }
 
 .dash-pay-analytics-row {
 	display: grid;
@@ -44,7 +44,7 @@
 }
 
 .dash-pay-card-modes .dash-card-head {
-	border-bottom: 1px solid #e2e8f0;
+	border-bottom: 1px solid var(--ewd-border, #e2e8f0);
 	padding-bottom: 10px;
 	margin-bottom: 0;
 }
@@ -100,7 +100,7 @@
 .dash-pay-efficiency-center strong {
 	font-size: 17px;
 	font-weight: 800;
-	color: #0f172a;
+	color: var(--ewd-text, #0f172a);
 	line-height: 1.1;
 }
 
@@ -108,7 +108,7 @@
 	margin-top: 4px;
 	font-size: 9px;
 	font-weight: 600;
-	color: #64748b;
+	color: var(--ewd-muted, #64748b);
 	line-height: 1.25;
 	max-width: 88px;
 }
@@ -149,7 +149,7 @@
 	padding: 7px 0;
 	font-size: 12px;
 	font-weight: 600;
-	color: #1e293b;
+	color: var(--ewd-text, #1e293b);
 	line-height: 1.35;
 }
 
@@ -177,14 +177,14 @@
 .dash-pay-mode-pct {
 	font-size: 12px;
 	font-weight: 700;
-	color: #0f172a;
+	color: var(--ewd-text, #0f172a);
 	flex-shrink: 0;
 	min-width: 36px;
 	text-align: right;
 }
 
 .dash-pay-mode-legend-empty {
-	color: #64748b;
+	color: var(--ewd-muted, #64748b);
 	font-size: 11px;
 	padding: 8px 0 !important;
 	justify-content: flex-start !important;
@@ -197,17 +197,17 @@
 }
 
 .dash-pay-top-tbl thead th {
-	background: #e8f0fe;
-	color: #06416f;
+	background: var(--ewd-surface, #e8f0fe);
+	color: var(--ewd-link, #06416f);
 	font-size: 10px;
 	font-weight: 700;
 	text-transform: uppercase;
 	letter-spacing: 0.04em;
-	border-bottom: 1px solid #dbeafe;
+	border-bottom: 1px solid var(--ewd-border, #dbeafe);
 }
 
 .dash-pay-top-tbl tbody tr + tr td {
-	border-top: 1px solid #eef2f7;
+	border-top: 1px solid var(--ewd-border-light, #eef2f7);
 }
 
 .dash-pay-recent-card {
@@ -235,7 +235,7 @@
 .dash-pay-empty {
 	text-align: center;
 	padding: 20px 12px !important;
-	color: #64748b;
+	color: var(--ewd-muted, #64748b);
 }
 
 .pay-st-pill {
@@ -249,13 +249,13 @@
 }
 
 .pay-st-cleared {
-	background: #dcfce7;
-	color: #166534;
+	background: var(--ewd-success-soft, #dcfce7);
+	color: var(--ewd-success, #166534);
 }
 
 .pay-st-pending {
-	background: #fef3c7;
-	color: #b45309;
+	background: var(--ewd-warning-soft, #fef3c7);
+	color: var(--ewd-warning, #b45309);
 }
 
 .pay-credit-pill {
@@ -267,18 +267,18 @@
 }
 
 .pay-credit-good {
-	background: #ecfdf5;
-	color: #047857;
+	background: var(--ewd-surface, #ecfdf5);
+	color: var(--ewd-success, #047857);
 }
 
 .pay-credit-overdue {
-	background: #fee2e2;
-	color: #b91c1c;
+	background: var(--ewd-danger-soft, #fee2e2);
+	color: var(--ewd-danger, #b91c1c);
 }
 
 .pay-credit-watch {
-	background: #fef9c3;
-	color: #a16207;
+	background: var(--ewd-warning-soft, #fef9c3);
+	color: var(--ewd-warning, #a16207);
 }
 
 .dash-pay-alerts {
@@ -292,7 +292,7 @@
 	gap: 10px;
 	align-items: flex-start;
 	padding: 10px 0;
-	border-bottom: 1px solid #f1f5f9;
+	border-bottom: 1px solid var(--ewd-border-light, #f1f5f9);
 	font-size: 12px;
 	line-height: 1.4;
 }
@@ -303,13 +303,13 @@
 
 .dash-pay-alert strong {
 	display: block;
-	color: #0f172a;
+	color: var(--ewd-text, #0f172a);
 	font-size: 12px;
 	margin-bottom: 2px;
 }
 
 .dash-pay-alert span {
-	color: #64748b;
+	color: var(--ewd-muted, #64748b);
 }
 
 .dash-pay-alert-ico {
@@ -323,17 +323,17 @@
 }
 
 .dash-pay-alert--overdue .dash-pay-alert-ico {
-	background: #fee2e2;
-	color: #dc2626;
+	background: var(--ewd-danger-soft, #fee2e2);
+	color: var(--ewd-danger, #dc2626);
 }
 
 .dash-pay-alert--cheque .dash-pay-alert-ico {
-	background: #fef3c7;
-	color: #d97706;
+	background: var(--ewd-warning-soft, #fef3c7);
+	color: var(--ewd-warning, #d97706);
 }
 
 .dash-pay-alert--empty {
-	color: #64748b;
+	color: var(--ewd-muted, #64748b);
 	justify-content: center;
 	padding: 24px;
 }

@@ -16,32 +16,32 @@ $customers_q = mysqli_query($conn, 'SELECT client_id, client_company_name FROM c
 	<?php include('include/css_js.php'); ?>
 	<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
 	<style>
-		.filter-label { display:block; font-weight:600; font-size:13px; margin-bottom:6px; color:#333; }
-		.required-star { color:#DD111E; font-weight:bold; }
+		.filter-label { display:block; font-weight:600; font-size:13px; margin-bottom:6px; color:var(--ewd-text, #333); }
+		.required-star { color:var(--ewd-danger, #DD111E); font-weight:bold; }
 		.table-scroll-wrapper { overflow-x:auto; overflow-y:visible; -webkit-overflow-scrolling:touch; }
 		#tds_input_register_table { min-width:1200px; }
 		#tds_input_register_table th {
-			background: var(--rail-bg, #DDE7F0); color: var(--ew-text, #1A2332);
+			background: var(--rail-bg, var(--ewd-surface, #DDE7F0)); color: var(--ew-text, var(--ewd-text, #1A2332));
 			font-size:11px; font-weight:700; white-space:nowrap; padding:8px 6px;
 		}
 		#tds_input_register_table td { font-size:11px; white-space:nowrap; padding:6px 6px; vertical-align:middle; }
 		#tds_input_register_table .num { text-align:right !important; }
 		#tds_input_register_table tfoot td.num { text-align:right !important; }
 		#tds_input_register_table tfoot td {
-			background:#F4F7FB; border-top:2px solid var(--panel-border, #C5D3E0); font-weight:700;
+			background:var(--ewd-surface, #F4F7FB); border-top:2px solid var(--panel-border, #C5D3E0); font-weight:700;
 		}
 		.tds-kpi {
 			display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; padding:0 0 14px;
 		}
-		.tds-kpi .kpi { background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 12px; }
-		.tds-kpi .kpi-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:#64748b; margin-bottom:2px; }
-		.tds-kpi .kpi-value { font-size:15px; font-weight:800; color:#0A1E3D; }
-		.tds-kpi .kpi-tds .kpi-value { color:#b45309; }
+		.tds-kpi .kpi { background:var(--ewd-surface, #f8fafc); border:1px solid var(--ewd-border, #e2e8f0); border-radius:8px; padding:10px 12px; }
+		.tds-kpi .kpi-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--ewd-muted, #64748b); margin-bottom:2px; }
+		.tds-kpi .kpi-value { font-size:15px; font-weight:800; color:var(--ewd-text, #0A1E3D); }
+		.tds-kpi .kpi-tds .kpi-value { color:var(--ewd-warning, #b45309); }
 		@media (max-width:700px) { .tds-kpi { grid-template-columns:1fr; } }
 		.ew-page-v2--mis-report .btn1 { margin-top:0 !important; }
 		.btn-export-excel.ew-btn-v2 { margin-left:8px; }
-		.ew-page-v2 .report-count { font-size:13px; font-weight:600; color:#64748B; }
-		.badge-receipt { background:#dbeafe; color:#1e40af; padding:2px 8px; border-radius:4px; font-size:11px; font-weight:700; }
+		.ew-page-v2 .report-count { font-size:13px; font-weight:600; color:var(--ewd-muted, #64748B); }
+		.badge-receipt { background:var(--ewd-info-soft, #dbeafe); color:var(--ewd-info, #1e40af); padding:2px 8px; border-radius:4px; font-size:11px; font-weight:700; }
 	</style>
 </head>
 <body class="page-header-fixed bg-1">

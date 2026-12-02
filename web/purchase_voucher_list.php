@@ -31,8 +31,8 @@ $list_rows = purchase_voucher_fetch_list($conn);
 		}
 
 		#dataTable1 .col-actions .act-view {
-			background: #e8edf3;
-			color: #0A1E3D;
+			background: var(--ewd-surface, #e8edf3);
+			color: var(--ewd-text, #0A1E3D);
 		}
 
 		.pv-view-meta {
@@ -47,7 +47,7 @@ $list_rows = purchase_voucher_fetch_list($conn);
 			font-weight: 700;
 			text-transform: uppercase;
 			letter-spacing: .04em;
-			color: #64748b;
+			color: var(--ewd-muted, #64748b);
 			margin: 0 0 4px;
 		}
 
@@ -55,7 +55,7 @@ $list_rows = purchase_voucher_fetch_list($conn);
 			margin: 0;
 			font-size: 14px;
 			font-weight: 600;
-			color: #0f172a;
+			color: var(--ewd-text, #0f172a);
 		}
 
 		.pv-view-lines {
@@ -68,12 +68,12 @@ $list_rows = purchase_voucher_fetch_list($conn);
 		.pv-view-lines th,
 		.pv-view-lines td {
 			padding: 8px 10px;
-			border: 1px solid #e2e8f0;
+			border: 1px solid var(--ewd-border, #e2e8f0);
 			vertical-align: top;
 		}
 
 		.pv-view-lines th {
-			background: #f1f5f9;
+			background: var(--ewd-surface, #f1f5f9);
 			font-weight: 700;
 		}
 
@@ -99,7 +99,7 @@ $list_rows = purchase_voucher_fetch_list($conn);
 			max-width: 100px;
 			max-height: 80px;
 			border-radius: 6px;
-			border: 1px solid #e2e8f0;
+			border: 1px solid var(--ewd-border, #e2e8f0);
 		}
 	</style>
 </head>

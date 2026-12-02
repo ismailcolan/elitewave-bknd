@@ -38,10 +38,10 @@
 .ew-page-v2 .ew-back-btn {
   width: 36px;
   height: 36px;
-  border: 1px solid var(--ew-border, #D8DDE5);
+  border: 1px solid var(--ew-border, var(--ewd-border, #D8DDE5));
   border-radius: 8px;
-  background: #fff;
-  color: var(--ew-text-secondary, #475569);
+  background: var(--ewd-card, #fff);
+  color: var(--ew-text-secondary, var(--ewd-text2, #475569));
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -51,7 +51,7 @@
 
 .ew-page-v2 .ew-back-btn:hover {
   border-color: var(--ew-navy, #0A1E3D);
-  color: var(--ew-navy, #0A1E3D);
+  color: var(--ew-navy, var(--ewd-text, #0A1E3D));
 }
 
 .ew-page-v2 .ew-page-title {
@@ -64,8 +64,8 @@
 }
 
 .ew-page-v2 .ew-card {
-  background: #fff;
-  border: 1px solid var(--ew-border-light, #E9ECF0);
+  background: var(--ewd-card, #fff);
+  border: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0));
   border-radius: 10px;
   box-shadow: 0 1px 3px rgba(10, 30, 61, .06), 0 4px 14px rgba(10, 30, 61, .04);
   overflow: hidden;
@@ -109,7 +109,7 @@
   left: 12px;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--ew-text-muted, #6B7A8D);
+  color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D));
   font-size: 13px;
   pointer-events: none;
 }
@@ -118,7 +118,7 @@
   width: 240px;
   height: 40px;
   padding: 0 12px 0 36px;
-  border: 1px solid var(--ew-border, #D8DDE5);
+  border: 1px solid var(--ew-border, var(--ewd-border, #D8DDE5));
   border-radius: 8px;
   font-size: 13px;
   font-family: inherit;
@@ -163,8 +163,8 @@
 }
 
 .ew-page-v2 .ew-btn-v2-outline {
-  background: #fff;
-  color: var(--ew-navy, #0A1E3D);
+  background: var(--ewd-card, #fff);
+  color: var(--ew-navy, var(--ewd-text, #0A1E3D));
   border-color: var(--ew-navy, #0A1E3D);
 }
 
@@ -188,19 +188,19 @@
 }
 
 .ew-page-v2 .ew-btn-v2-outline:hover {
-  background: #E8EDF4;
-  color: var(--ew-navy, #0A1E3D);
+  background: var(--ewd-surface, #E8EDF4);
+  color: var(--ew-navy, var(--ewd-text, #0A1E3D));
 }
 
 .ew-page-v2 .ew-btn-v2-ghost {
-  background: #fff;
-  color: var(--ew-text-secondary, #475569);
-  border-color: var(--ew-border, #D8DDE5);
+  background: var(--ewd-card, #fff);
+  color: var(--ew-text-secondary, var(--ewd-text2, #475569));
+  border-color: var(--ew-border, var(--ewd-border, #D8DDE5));
 }
 
 .ew-page-v2 .ew-table-wrap {
   overflow: visible !important;
-  border-top: 1px solid var(--ew-border-light, #E9ECF0);
+  border-top: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0));
   position: relative;
   max-width: 100%;
 }
@@ -217,8 +217,8 @@
 .ew-page-v2 .ew-table-wrap .dataTable thead th,
 .ew-page-v2 .ew-table-wrap table.dataTable thead th,
 .ew-page-v2 .ew-table thead th {
-  background: var(--rail-bg, #DDE7F0) !important;
-  color: var(--ew-text, #1A2332) !important;
+  background: var(--rail-bg, var(--ewd-surface, #DDE7F0)) !important;
+  color: var(--ew-text, var(--ewd-text, #1A2332)) !important;
   font-size: 11px !important;
   font-weight: 700 !important;
   text-transform: uppercase !important;
@@ -279,7 +279,7 @@
   border-top: none !important;
   border-left: none !important;
   border-right: none !important;
-  border-bottom: 1px solid var(--ew-border-light, #E9ECF0) !important;
+  border-bottom: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0)) !important;
 }
 
 .ew-page-v2 .ew-table-wrap table tbody td.col-sno,
@@ -349,12 +349,12 @@
 
 .ew-page-v2 .ew-table tbody td {
   padding: 14px 16px;
-  border-bottom: 1px solid var(--ew-border-light, #E9ECF0);
+  border-bottom: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0));
   font-size: 13px;
   vertical-align: middle;
 }
 
-.ew-page-v2 .ew-table tbody tr:hover td { background: #F8FAFC; }
+.ew-page-v2 .ew-table tbody tr:hover td { background: var(--ewd-surface, #F8FAFC); }
 .ew-page-v2 .ew-table tbody tr:last-child td { border-bottom: none; }
 .ew-page-v2 .ew-table .col-center { text-align: center; }
 .ew-page-v2 .ew-table .col-actions { text-align: right; }
@@ -368,10 +368,10 @@
   line-height: 1.3;
 }
 
-.ew-page-v2 .ew-badge-v2-success { background: #DCFCE7; color: #15803D; }
-.ew-page-v2 .ew-badge-v2-warning { background: #FEF3C7; color: #B45309; }
-.ew-page-v2 .ew-badge-v2-danger { background: #FEE2E2; color: #B91C1C; }
-.ew-page-v2 .ew-badge-v2-muted { background: #F1F5F9; color: #475569; }
+.ew-page-v2 .ew-badge-v2-success { background: var(--ewd-success-soft, #DCFCE7); color: var(--ewd-success, #15803D); }
+.ew-page-v2 .ew-badge-v2-warning { background: var(--ewd-warning-soft, #FEF3C7); color: var(--ewd-warning, #B45309); }
+.ew-page-v2 .ew-badge-v2-danger { background: var(--ewd-danger-soft, #FEE2E2); color: var(--ewd-danger, #B91C1C); }
+.ew-page-v2 .ew-badge-v2-muted { background: var(--ewd-surface, #F1F5F9); color: var(--ewd-text2, #475569); }
 
 .ew-page-v2 .ew-row-actions {
   display: inline-flex;
@@ -386,7 +386,7 @@
   border: none;
   background: transparent;
   border-radius: 6px;
-  color: var(--ew-text-secondary, #475569);
+  color: var(--ew-text-secondary, var(--ewd-text2, #475569));
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -395,18 +395,18 @@
 }
 
 .ew-page-v2 .ew-icon-btn-v2:hover {
-  background: #E8EDF4;
-  color: var(--ew-navy, #0A1E3D);
+  background: var(--ewd-surface, #E8EDF4);
+  color: var(--ew-navy, var(--ewd-text, #0A1E3D));
 }
 
 .ew-page-v2 .ew-icon-btn-v2.danger:hover {
-  background: #FEE2E2;
-  color: #DD111E;
+  background: var(--ewd-danger-soft, #FEE2E2);
+  color: var(--ewd-danger, #DD111E);
 }
 
 .ew-page-v2 .ew-icon-btn-v2.success:hover {
-  background: #DCFCE7;
-  color: #15803D;
+  background: var(--ewd-success-soft, #DCFCE7);
+  color: var(--ewd-success, #15803D);
 }
 
 .ew-page-v2 .ew-table-footer {
@@ -415,7 +415,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 12px 24px 22px;
-  border-top: 1px solid var(--ew-border-light, #E9ECF0);
+  border-top: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0));
   flex-wrap: wrap;
 }
 
@@ -424,7 +424,7 @@
   align-items: center;
   gap: 10px;
   font-size: 13px;
-  color: var(--ew-text-muted, #6B7A8D);
+  color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D));
   flex-wrap: wrap;
 }
 
@@ -459,8 +459,8 @@
   align-items: center;
   justify-content: center;
   cursor: not-allowed;
-  color: #94a3b8 !important;
-  background: #f1f5f9;
+  color: var(--ewd-muted, #94a3b8) !important;
+  background: var(--ewd-surface, #f1f5f9);
   border-radius: 4px;
   opacity: 0.95;
 }
@@ -526,7 +526,7 @@
   padding: 0 !important;
   margin: 0 !important;
   font-size: 13px !important;
-  color: var(--ew-text-muted, #6B7A8D) !important;
+  color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D)) !important;
   white-space: nowrap;
 }
 
@@ -555,12 +555,12 @@
 .ew-erp-list .dataTables_length select {
   height: 32px;
   padding: 0 28px 0 10px;
-  border: 1px solid var(--ew-border, #D8DDE5);
+  border: 1px solid var(--ew-border, var(--ewd-border, #D8DDE5));
   border-radius: 6px;
   font-size: 13px;
   font-family: inherit;
   appearance: none;
-  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath fill='%236B7A8D' d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 10px center;
+  background: var(--ewd-card, #fff) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath fill='%236B7A8D' d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 10px center;
 }
 
 .ew-erp-list .ew-dt-footer-right {
@@ -607,10 +607,10 @@
   min-width: 32px;
   height: 32px;
   padding: 0 10px;
-  border: 1px solid var(--ew-border, #D8DDE5);
+  border: 1px solid var(--ew-border, var(--ewd-border, #D8DDE5));
   border-radius: 6px;
-  background: #fff;
-  color: var(--ew-text-secondary, #475569);
+  background: var(--ewd-card, #fff);
+  color: var(--ew-text-secondary, var(--ewd-text2, #475569));
   font-size: 13px;
   font-weight: 600;
   display: inline-flex;
@@ -630,9 +630,9 @@
 
 .ew-page-v2 .ew-pagination .paginate_button:hover,
 .ew-page-v2 .ew-pagination a.paginate_button:hover {
-  background: #E8EDF4 !important;
-  color: var(--ew-navy, #0A1E3D) !important;
-  border-color: var(--ew-border, #D8DDE5) !important;
+  background: var(--ewd-surface, #E8EDF4) !important;
+  color: var(--ew-navy, var(--ewd-text, #0A1E3D)) !important;
+  border-color: var(--ew-border, var(--ewd-border, #D8DDE5)) !important;
 }
 
 .ew-page-v2 .ew-pagination .paginate_disabled_previous,
@@ -715,7 +715,7 @@
   font-size: 14px;
   font-weight: 700;
   padding-bottom: 4px;
-  border-bottom: 1px solid var(--ew-border-light, #E9ECF0);
+  border-bottom: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0));
   margin-bottom: 4px;
 }
 
@@ -731,14 +731,14 @@
   letter-spacing: normal !important;
   font-size: 13px !important;
   font-weight: 600 !important;
-  color: var(--ew-text, #1A2332) !important;
+  color: var(--ew-text, var(--ewd-text, #1A2332)) !important;
 }
 
 .ew-page-v2 .ew-field label.error,
 .ew-page-v2 .ew-field label.field-inline-error,
 .ew-page-v2 label.error,
 .ew-page-v2 label.field-inline-error {
-  color: var(--ew-validation, #DD111E) !important;
+  color: var(--ew-validation, var(--ewd-danger, #DD111E)) !important;
   font-size: 12px !important;
   font-weight: 500 !important;
   text-transform: none !important;
@@ -749,7 +749,7 @@
 .ew-page-v2 .ew-field .control-label .req,
 .ew-page-v2 .ew-field label span[style*="color:red"],
 .ew-page-v2 .ew-field .control-label span[style*="color:red"] {
-  color: #DD111E !important;
+  color: var(--ewd-danger, #DD111E) !important;
 }
 
 .ew-page-v2 form.form-horizontal .ew-field {
@@ -766,7 +766,7 @@
 .ew-page-v2 .ew-field textarea.form-control {
   height: 40px;
   border-radius: 8px;
-  border: 1px solid var(--ew-border, #D8DDE5);
+  border: 1px solid var(--ew-border, var(--ewd-border, #D8DDE5));
   font-size: 13px;
   box-shadow: none;
   box-sizing: border-box;
@@ -785,14 +785,14 @@
 
 .ew-page-v2 .ew-field .form-control[disabled],
 .ew-page-v2 .ew-field .form-control[readonly]:not(.ew-date-field):not([data-ew-datepicker]) {
-  background: #F4F6F9;
-  color: var(--ew-text-muted, #6B7A8D);
+  background: var(--ewd-surface, #F4F6F9);
+  color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D));
 }
 
 .ew-page-v2 .ew-field-hint {
   margin-top: 4px;
   font-size: 11px;
-  color: var(--ew-text-muted, #6B7A8D);
+  color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D));
 }
 
 .ew-page-v2 .ew-card > .ew-form-footer,
@@ -803,8 +803,8 @@
   gap: 8px;
   margin: 0 !important;
   padding: 14px 24px 22px;
-  border-top: 1px solid var(--ew-border-light, #E9ECF0);
-  background: #FAFBFC;
+  border-top: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0));
+  background: var(--ewd-surface, #FAFBFC);
   flex-wrap: wrap;
   box-sizing: border-box;
   width: 100%;
@@ -928,7 +928,7 @@
 }
 
 .ew-page-v2 .ew-table-wrap table.vehicle_tab tbody tr:last-child td {
-  border-bottom: 1px solid var(--ew-border-light, #E9ECF0) !important;
+  border-bottom: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0)) !important;
 }
 
 .ew-page-v2.ew-page-v2--wide-table .ew-card.ew-erp-list .ew-table-wrap {
@@ -978,7 +978,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 }
 
 .ew-v2-modal {
-  background: #fff;
+  background: var(--ewd-card, #fff);
   border-radius: 12px;
   box-shadow: 0 20px 60px rgba(10, 30, 61, .2);
   width: 100%;
@@ -997,7 +997,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   align-items: center;
   justify-content: space-between;
   padding: 18px 24px;
-  border-bottom: 1px solid var(--ew-border-light, #E9ECF0);
+  border-bottom: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0));
 }
 
 .ew-v2-modal-head h3 {
@@ -1010,9 +1010,9 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   width: 32px;
   height: 32px;
   border: none;
-  background: #F1F5F9;
+  background: var(--ewd-surface, #F1F5F9);
   border-radius: 8px;
-  color: var(--ew-text-secondary, #475569);
+  color: var(--ew-text-secondary, var(--ewd-text2, #475569));
   cursor: pointer;
   font-size: 18px;
   line-height: 1;
@@ -1036,7 +1036,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   text-align: left !important;
   text-transform: none !important;
   letter-spacing: normal !important;
-  color: var(--ew-text, #1A2332) !important;
+  color: var(--ew-text, var(--ewd-text, #1A2332)) !important;
 }
 
 .ew-v2-modal-body .form-control {
@@ -1049,8 +1049,8 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   justify-content: flex-end;
   gap: 10px;
   padding: 16px 24px;
-  border-top: 1px solid var(--ew-border-light, #E9ECF0);
-  background: #FAFBFC;
+  border-top: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0));
+  background: var(--ewd-surface, #FAFBFC);
 }
 
 .ew-v2-modal-foot .btn-default-outline {
@@ -1059,9 +1059,9 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   color: var(--ew-text-muted, #6B7A8D) !important;
   box-shadow: none !important;
   min-width: 72px; */
-  background: #fff;
-    border: 1px solid #f4f4f4 !important;
-    color: #334155;
+  background: var(--ewd-card, #fff);
+    border: 1px solid var(--ewd-border-light, #f4f4f4) !important;
+    color: var(--ewd-link, #334155);
 }
 
 .ew-v2-modal-foot .btn-default-outline:hover,
@@ -1153,11 +1153,11 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   letter-spacing: normal !important;
   font-size: 13px !important;
   font-weight: 600 !important;
-  color: #64748b !important;
+  color: var(--ewd-muted, #64748b) !important;
 }
 
 .ew-page-v2--consignment .ew-booking-section .ew-field .req-star {
-  color: #DD111E !important;
+  color: var(--ewd-danger, #DD111E) !important;
 }
 
 .ew-page-v2--consignment .ew-booking-section .ew-field .form-control,
@@ -1165,7 +1165,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 .ew-page-v2--consignment .ew-booking-section .ew-field textarea.form-control {
   height: 40px;
   border-radius: 8px;
-  border: 1px solid var(--ew-border, #D8DDE5);
+  border: 1px solid var(--ew-border, var(--ewd-border, #D8DDE5));
   font-size: 13px;
   box-shadow: none;
 }
@@ -1179,8 +1179,8 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   height: 40px !important;
   line-height: 38px !important;
   border-radius: 8px !important;
-  border: 1px solid var(--ew-border, #D8DDE5) !important;
-  background: #fff !important;
+  border: 1px solid var(--ew-border, var(--ewd-border, #D8DDE5)) !important;
+  background: var(--ewd-card, #fff) !important;
   padding-left: 12px !important;
 }
 
@@ -1206,9 +1206,9 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   flex-wrap: wrap;
   align-items: flex-start;
   gap: 0;
-  border: 1px solid var(--ew-border, #D8DDE5);
+  border: 1px solid var(--ew-border, var(--ewd-border, #D8DDE5));
   border-radius: 12px;
-  background: #fff;
+  background: var(--ewd-card, #fff);
   padding: 14px 16px 16px;
 }
 
@@ -1231,7 +1231,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 
 .ew-page-v2--consignment .party-split--compact .party-card--consignor {
   padding-right: 12px;
-  border-right: 1px solid #e8ecf1;
+  border-right: 1px solid var(--ewd-border, #e8ecf1);
 }
 
 .ew-page-v2--consignment .party-split--compact .party-card--consignee {
@@ -1264,7 +1264,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
     padding-right: 0;
     border-right: none;
     padding-bottom: 10px;
-    border-bottom: 1px solid #e8ecf1;
+    border-bottom: 1px solid var(--ewd-border, #e8ecf1);
   }
 
   .ew-page-v2--consignment .party-split--compact .party-card--consignee {
@@ -1311,7 +1311,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 .ew-page-v2--consignment .party-section-hint {
   margin: 0 0 8px;
   font-size: 11px;
-  color: #94a3b8;
+  color: var(--ewd-muted, #94a3b8);
   line-height: 1.35;
 }
 
@@ -1324,7 +1324,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 }
 
 .ew-page-v2--consignment #vehicle_type_dims_display[disabled] {
-  background: #f4f6f9;
+  background: var(--ewd-surface, #f4f6f9);
   cursor: default;
 }
 
@@ -1338,7 +1338,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 
 .ew-page-v2--consignment .party-card--consignor {
   padding-right: 16px;
-  border-right: 1px solid #e8ecf1;
+  border-right: 1px solid var(--ewd-border, #e8ecf1);
 }
 
 .ew-page-v2--consignment .party-card--consignee {
@@ -1396,11 +1396,11 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 .ew-page-v2--consignment .party-card-meta .ew-field .meta-value {
   min-height: 40px;
   padding: 9px 11px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--ewd-surface, #f8fafc);
+  border: 1px solid var(--ewd-border, #e2e8f0);
   border-radius: 8px;
   font-size: 13px;
-  color: #334155;
+  color: var(--ewd-link, #334155);
   word-break: break-word;
 }
 
@@ -1408,7 +1408,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   width: 100%;
   appearance: none;
   -webkit-appearance: none;
-  background-color: #fff;
+  background-color: var(--ewd-card, #fff);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7A8D' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
@@ -1428,8 +1428,8 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 
 .ew-page-v2--consignment .party-card .select2-container.select2-container-disabled .select2-choice,
 .ew-page-v2--consignment .party-card .select2-container.select2-container-disabled .select2-choice .select2-chosen {
-  background: #F4F6F9 !important;
-  color: #94a3b8 !important;
+  background: var(--ewd-surface, #F4F6F9) !important;
+  color: var(--ewd-muted, #94a3b8) !important;
   cursor: not-allowed !important;
 }
 
@@ -1443,7 +1443,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
     padding-right: 0;
     border-right: none;
     padding-bottom: 12px;
-    border-bottom: 1px solid #e8ecf1;
+    border-bottom: 1px solid var(--ewd-border, #e8ecf1);
   }
 
   .ew-page-v2--consignment .party-card--consignee {
@@ -1467,7 +1467,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   margin-bottom: 10px;
   font-size: 13px;
   font-weight: 600;
-  color: #334155;
+  color: var(--ewd-link, #334155);
 }
 
 @media (max-width: 991px) {
@@ -1515,7 +1515,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 .ew-page-v2--consignment .ew-booking-section .ew-card-section-title {
   padding: 0 0 8px;
   margin-bottom: 10px;
-  border-bottom: 1px solid var(--ew-border-light, #E9ECF0);
+  border-bottom: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0));
   font-size: 14px;
 }
 
@@ -1571,8 +1571,8 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 .ew-page-v2--consignment .pak_info_tblee .table.tabs > thead > tr > th,
 .ew-page-v2--consignment .payment-charges-table > thead > tr > th,
 .ew-page-v2--consignment .gst-breakup-table > thead > tr > th {
-  background: var(--rail-bg, #DDE7F0) !important;
-  color: var(--ew-text, #1A2332) !important;
+  background: var(--rail-bg, var(--ewd-surface, #DDE7F0)) !important;
+  color: var(--ew-text, var(--ewd-text, #1A2332)) !important;
   font-size: 11px !important;
   font-weight: 700 !important;
   text-transform: uppercase !important;
@@ -1595,7 +1595,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   border-top: none !important;
   border-left: none !important;
   border-right: none !important;
-  border-bottom: 1px solid var(--ew-border-light, #E9ECF0) !important;
+  border-bottom: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0)) !important;
 }
 
 .ew-page-v2--consignment .pak_info_tblee .table.tabs > tbody > tr:last-child > td,
@@ -1665,7 +1665,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   margin: 6px 0 0;
   font-size: 11px;
   font-weight: 500;
-  color: #64748b;
+  color: var(--ewd-muted, #64748b);
   cursor: pointer;
 }
 
@@ -1676,7 +1676,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 .ew-page-v2--consignment .payment-charges-table .freight-rate-dash {
   display: none;
   text-align: right;
-  color: #94a3b8;
+  color: var(--ewd-muted, #94a3b8);
 }
 
 .ew-page-v2--consignment .payment-charges-table .freight-rate-cell.is-manual #frieght_rate {
@@ -1773,15 +1773,15 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   max-height: 32px !important;
   padding: 0 34px 0 12px !important;
   font-size: 13px !important;
-  border: 1px solid var(--ew-border, #D8DDE5) !important;
+  border: 1px solid var(--ew-border, var(--ewd-border, #D8DDE5)) !important;
   border-radius: 6px !important;
-  background: #fff !important;
+  background: var(--ewd-card, #fff) !important;
   box-shadow: none !important;
 }
 
 .txn-page-wrap .ew-month-filter .date-field-icon {
   font-size: 13px;
-  color: var(--ew-text-muted, #6B7A8D);
+  color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D));
 }
 
 .txn-page-wrap .txn-toolbar .ew-btn-v2 {
@@ -1794,7 +1794,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 
 .txn-page-wrap .txn-datatable-area {
   padding: 12px 16px 16px;
-  border-top: 1px solid var(--ew-border-light, #E9ECF0);
+  border-top: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0));
 }
 
 .txn-page-wrap .txn-datatable-area .dataTables_wrapper {
@@ -1822,8 +1822,8 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 }
 
 .txn-page-wrap .trans_list_table thead th {
-  background: var(--rail-bg, #DDE7F0) !important;
-  color: var(--ew-text, #1A2332) !important;
+  background: var(--rail-bg, var(--ewd-surface, #DDE7F0)) !important;
+  color: var(--ew-text, var(--ewd-text, #1A2332)) !important;
   font-weight: 700 !important;
   text-align: left !important;
   padding: 12px 16px !important;
@@ -1843,7 +1843,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   text-align: left !important;
   border-left: none !important;
   border-right: none !important;
-  border-bottom: 1px solid var(--ew-border-light, #E9ECF0) !important;
+  border-bottom: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0)) !important;
 }
 
 .txn-page-wrap .trans_list_table tbody td.col-actions,
@@ -1881,9 +1881,9 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   flex: 1 1 auto;
   min-width: 0;
   min-height: 132px;
-  border: 1px dashed var(--ew-border, #D8DDE5);
+  border: 1px dashed var(--ew-border, var(--ewd-border, #D8DDE5));
   border-radius: 8px;
-  background: #FAFBFC;
+  background: var(--ewd-surface, #FAFBFC);
   padding: 12px 10px;
   text-align: center;
   cursor: pointer;
@@ -1904,7 +1904,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 .ew-v2-modal .ew-upload-image__zone:hover,
 .ew-v2-modal .ew-upload-image__zone.is-dragover {
   border-color: #94A3B8;
-  background: #F1F5F9;
+  background: var(--ewd-surface, #F1F5F9);
 }
 
 .ew-page-v2 .ew-upload-image__input,
@@ -1921,7 +1921,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 .ew-v2-modal .ew-upload-image__body i {
   display: block;
   font-size: 22px;
-  color: var(--ew-text-muted, #6B7A8D);
+  color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D));
   margin-bottom: 6px;
 }
 
@@ -1930,7 +1930,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   display: block;
   font-size: 13px;
   font-weight: 600;
-  color: var(--ew-text, #1A2332);
+  color: var(--ew-text, var(--ewd-text, #1A2332));
 }
 
 .ew-page-v2 .ew-upload-image__meta,
@@ -1938,7 +1938,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   display: block;
   margin-top: 4px;
   font-size: 11px;
-  color: var(--ew-text-muted, #6B7A8D);
+  color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D));
 }
 
 .ew-page-v2 .ew-upload-image__filename,
@@ -1950,7 +1950,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   padding: 0 4px;
   font-size: 11px;
   font-weight: 600;
-  color: var(--ew-navy, #0A1E3D);
+  color: var(--ew-navy, var(--ewd-text, #0A1E3D));
   line-height: 1.3;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1979,9 +1979,9 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   flex: 0 0 112px;
   width: 112px;
   height: 112px;
-  border: 1px solid var(--ew-border, #D8DDE5);
+  border: 1px solid var(--ew-border, var(--ewd-border, #D8DDE5));
   border-radius: 8px;
-  background: #fff;
+  background: var(--ewd-card, #fff);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2003,7 +2003,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 .ew-page-v2 .ew-upload-image.has-file .ew-upload-image__zone,
 .ew-v2-modal .ew-upload-image.has-file .ew-upload-image__zone {
   border-color: #94A3B8;
-  background: #F8FAFC;
+  background: var(--ewd-surface, #F8FAFC);
 }
 
 .ew-v2-modal .ew-upload-image.ew-upload-image--multi {
@@ -2065,12 +2065,12 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   text-transform: uppercase;
   letter-spacing: .04em;
   font-weight: 700;
-  color: var(--ew-text-muted, #6B7A8D);
+  color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D));
   margin-bottom: 6px;
 }
 
 .ew-page-v2--track .track-search-field label .req {
-  color: #DD111E;
+  color: var(--ewd-danger, #DD111E);
 }
 
 /* Status sheet create/edit — tab panel inside v2 card */
@@ -2082,8 +2082,8 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 }
 
 .ew-page-v2--status-sheet .csv-upload-area {
-  border-color: var(--ew-border, #D8DDE5);
-  background: #F8FAFC;
+  border-color: var(--ew-border, var(--ewd-border, #D8DDE5));
+  background: var(--ewd-surface, #F8FAFC);
 }
 
 .ew-page-v2--status-sheet .csv-upload-area:hover {
@@ -2127,9 +2127,9 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   padding: 0 12px;
   font-size: 13px;
   font-weight: 700;
-  color: var(--ew-navy, #0A1E3D);
-  background: #F4F7FB;
-  border: 1px solid var(--ew-border, #D8DDE5);
+  color: var(--ew-navy, var(--ewd-text, #0A1E3D));
+  background: var(--ewd-surface, #F4F7FB);
+  border: 1px solid var(--ew-border, var(--ewd-border, #D8DDE5));
   border-radius: 8px;
   box-sizing: border-box;
   width: 100%;
@@ -2157,16 +2157,16 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   margin-top: 8px;
   margin-bottom: 0;
   padding-top: 16px;
-  border-top: 1px solid var(--ew-border-light, #E9ECF0);
+  border-top: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0));
   font-size: 12px;
   letter-spacing: .05em;
   text-transform: uppercase;
-  color: var(--ew-text-muted, #6B7A8D);
+  color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D));
 }
 
 .ew-page-v2--invoice .ew-section-label i {
   margin-right: 6px;
-  color: var(--ew-navy, #0A1E3D);
+  color: var(--ew-navy, var(--ewd-text, #0A1E3D));
 }
 
 .ew-page-v2--invoice .select2-container {
@@ -2177,31 +2177,31 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   height: 34px;
   line-height: 32px;
   border-radius: 8px;
-  border-color: var(--ew-border, #D8DDE5);
-  background: #fff;
+  border-color: var(--ew-border, var(--ewd-border, #D8DDE5));
+  background: var(--ewd-card, #fff);
   box-shadow: none;
 }
 
 .ew-page-v2--invoice .select2-container .select2-choice .select2-arrow {
-  border-left-color: var(--ew-border-light, #E9ECF0);
+  border-left-color: var(--ew-border-light, var(--ewd-border, #E9ECF0));
   border-radius: 0 8px 8px 0;
-  background: #FAFBFC;
+  background: var(--ewd-surface, #FAFBFC);
 }
 
 .ew-page-v2--invoice .select2-container-multi .select2-choices {
   min-height: 34px;
   border-radius: 8px;
-  border-color: var(--ew-border, #D8DDE5);
-  background: #fff;
+  border-color: var(--ew-border, var(--ewd-border, #D8DDE5));
+  background: var(--ewd-card, #fff);
   box-shadow: none;
   padding: 4px 6px;
 }
 
 .ew-page-v2--invoice .select2-container-multi .select2-choices .select2-search-choice {
-  background: #E8EDF4;
+  background: var(--ewd-surface, #E8EDF4);
   border-color: #C5D3E0;
   border-radius: 6px;
-  color: var(--ew-navy, #0A1E3D);
+  color: var(--ew-navy, var(--ewd-text, #0A1E3D));
   font-weight: 600;
   font-size: 12px;
   padding: 4px 8px;
@@ -2216,7 +2216,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 .ew-page-v2--invoice .ew-field-hint {
   margin-top: 6px;
   font-size: 12px;
-  color: var(--ew-text-muted, #6B7A8D);
+  color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D));
   line-height: 1.45;
 }
 
@@ -2231,7 +2231,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 
 .ew-page-v2--invoice .ew-invoice-table-scroll {
   overflow-x: auto;
-  border: 1px solid var(--ew-border-light, #E9ECF0);
+  border: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0));
   border-radius: 10px;
   -webkit-overflow-scrolling: touch;
 }
@@ -2245,8 +2245,8 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 }
 
 .ew-page-v2--invoice #lines_table th {
-  background: var(--rail-bg, #DDE7F0) !important;
-  color: var(--ew-text, #1A2332) !important;
+  background: var(--rail-bg, var(--ewd-surface, #DDE7F0)) !important;
+  color: var(--ew-text, var(--ewd-text, #1A2332)) !important;
   white-space: nowrap;
   font-size: 11px;
   font-weight: 700;
@@ -2260,16 +2260,16 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   white-space: nowrap;
   padding: 8px;
   border: none !important;
-  border-bottom: 1px solid var(--ew-border-light, #E9ECF0) !important;
-  background: #fff;
+  border-bottom: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0)) !important;
+  background: var(--ewd-card, #fff);
 }
 
 .ew-page-v2--invoice #lines_table tbody tr:nth-child(even) td {
-  background: #FAFBFC;
+  background: var(--ewd-surface, #FAFBFC);
 }
 
 .ew-page-v2--invoice #lines_table tfoot td {
-  background: #F4F7FB;
+  background: var(--ewd-surface, #F4F7FB);
   font-weight: 700;
   border: none !important;
   border-top: 2px solid var(--panel-border, #C5D3E0) !important;
@@ -2300,15 +2300,15 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   height: 28px;
   border: none !important;
   border-radius: 6px;
-  background: #FEE2E2;
-  color: #DC2626;
+  background: var(--ewd-danger-soft, #FEE2E2);
+  color: var(--ewd-danger, #DC2626);
   text-decoration: none !important;
   cursor: pointer;
 }
 
 .ew-page-v2--invoice #lines_table .col-actions .act-remove:hover {
-  background: #FECACA;
-  color: #B91C1C;
+  background: var(--ewd-danger-soft, #FECACA);
+  color: var(--ewd-danger, #B91C1C);
 }
 
 .ew-page-v2--invoice .ew-invoice-form-footer {
@@ -2357,18 +2357,18 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   display: inline-block;
   width: 1px;
   height: 26px;
-  background: #e2e8f0;
+  background: var(--ewd-surface, #e2e8f0);
   margin: 0 2px;
   flex-shrink: 0;
 }
 .ew-page-v2 .ew-quote-btn-muted {
-  color: #64748b;
-  border-color: #e2e8f0;
+  color: var(--ewd-muted, #64748b);
+  border-color: var(--ewd-border, #e2e8f0);
 }
 .ew-page-v2 .ew-quote-btn-muted:hover {
-  color: #334155;
+  color: var(--ewd-link, #334155);
   border-color: #cbd5e1;
-  background: #f8fafc;
+  background: var(--ewd-surface, #f8fafc);
 }
 @media (max-width: 767px) {
   .ew-page-v2 .ew-quote-footer-clean .ew-quote-footer-toolbar {
@@ -2385,14 +2385,14 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 }
 
 .ew-page-v2 .ew-btn-v2-draft {
-  background: #FFFBEB;
-  color: #B45309;
+  background: var(--ewd-surface, #FFFBEB);
+  color: var(--ewd-warning, #B45309);
   border-color: #FCD34D;
 }
 
 .ew-page-v2 .ew-btn-v2-draft:hover {
-  background: #FEF3C7;
-  color: #92400E;
+  background: var(--ewd-warning-soft, #FEF3C7);
+  color: var(--ewd-warning, #92400E);
   border-color: #FBBF24;
 }
 
@@ -2448,8 +2448,8 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   justify-content: space-between;
   gap: 16px 24px;
   padding: 12px 16px;
-  background: #F8FAFC;
-  border: 1px solid var(--ew-border-light, #E9ECF0);
+  background: var(--ewd-surface, #F8FAFC);
+  border: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0));
   border-radius: 10px;
 }
 
@@ -2470,7 +2470,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   font-size: 13px;
   text-transform: none;
   letter-spacing: normal;
-  color: var(--ew-text, #1A2332);
+  color: var(--ew-text, var(--ewd-text, #1A2332));
 }
 
 .ew-page-v2--mis-report .report-date-group {
@@ -2482,10 +2482,10 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 .ew-page-v2--mis-report .report-year-select {
   width: 100%;
   height: 40px;
-  border: 1px solid var(--ew-border, #D8DDE5);
+  border: 1px solid var(--ew-border, var(--ewd-border, #D8DDE5));
   border-radius: 8px;
   padding: 6px 10px;
-  background: #fff;
+  background: var(--ewd-card, #fff);
 }
 
 .ew-page-v2--mis-report .ew-mis-filter-shell {
@@ -2506,7 +2506,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   gap: 10px;
   padding: 20px 0 0;
   margin: 8px 0 12px;
-  border-top: 1px solid var(--ew-border-light, #E9ECF0);
+  border-top: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0));
 }
 
 .ew-page-v2--mis-report .ew-mis-filter-footer .ew-btn-v2 {
@@ -2528,14 +2528,14 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   text-align: center;
   padding: 18px 16px;
   margin: 0;
-  color: var(--ew-text-muted, #6B7A8D);
+  color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D));
   font-size: 13px;
 }
 
 .ew-page-v2--mis-report #ew_mis_empty_card {
   box-shadow: none;
   border: 1px dashed var(--panel-border, #C5D3E0);
-  background: #F8FAFC;
+  background: var(--ewd-surface, #F8FAFC);
   margin-top: 12px;
 }
 
@@ -2549,18 +2549,18 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   font-weight: 600;
   font-size: 13px;
   margin-bottom: 6px;
-  color: var(--ew-text, #1A2332);
+  color: var(--ew-text, var(--ewd-text, #1A2332));
 }
 
 .ew-page-v2--mis-report .required-star {
-  color: #DD111E;
+  color: var(--ewd-danger, #DD111E);
 }
 
 .ew-page-v2--mis-report .select2-container .select2-choice,
 .ew-page-v2--mis-report .select2-container-multi .select2-choices {
   min-height: 40px;
   border-radius: 8px;
-  border-color: var(--ew-border, #D8DDE5);
+  border-color: var(--ew-border, var(--ewd-border, #D8DDE5));
 }
 
 /*
@@ -2588,7 +2588,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   overflow-y: visible !important;
   border: 1px solid var(--panel-border, #C5D3E0) !important;
   border-radius: 8px !important;
-  background: #fff !important;
+  background: var(--ewd-card, #fff) !important;
   padding: 0 !important;
   margin: 0 !important;
   box-sizing: border-box !important;
@@ -2640,7 +2640,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   border-left: none !important;
   border-right: none !important;
   border-top: none !important;
-  border-bottom: 1px solid #eef2f7 !important;
+  border-bottom: 1px solid var(--ewd-border-light, #eef2f7) !important;
 }
 
 .ew-page-v2--mis-report .ew-card.ew-erp-list > .ew-table-wrap .table-scroll-wrapper table > thead > tr > th,
@@ -2680,7 +2680,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 .ew-page-v2--mis-report .ew-card.ew-erp-list .ageing-bucket-chip {
   flex: 1 1 0;
   min-width: 0;
-  background: #EEF3F8;
+  background: var(--ewd-surface, #EEF3F8);
   border: 1px solid #C5D3E0;
   border-radius: 8px;
   padding: 10px 12px;
@@ -2691,7 +2691,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 .ew-page-v2--mis-report .ew-card.ew-erp-list .ageing-bucket-chip .lbl {
   display: block;
   font-size: 11px;
-  color: #64748B;
+  color: var(--ewd-muted, #64748B);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -2700,7 +2700,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   display: block;
   font-size: 13px;
   font-weight: 700;
-  color: #1A2332;
+  color: var(--ewd-text, #1A2332);
   margin-top: 2px;
   white-space: nowrap;
   overflow: hidden;
@@ -2724,7 +2724,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 }
 
 .ew-page-v2--mis-report #payment_report_table .payment-totals-row td {
-  background: #F4F7FB;
+  background: var(--ewd-surface, #F4F7FB);
   border-top: 2px solid var(--panel-border, #C5D3E0);
   font-weight: 700;
 }
@@ -2774,8 +2774,8 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 
 .ew-page-v2--mis-report .ew-mis-quick-range [data-range] {
   border: 1px solid var(--panel-border, #C5D3E0);
-  background: #fff;
-  color: var(--ew-navy, #0A1E3D);
+  background: var(--ewd-card, #fff);
+  color: var(--ew-navy, var(--ewd-text, #0A1E3D));
   border-radius: 999px;
   padding: 6px 12px;
   font-size: 12px;
@@ -2798,12 +2798,12 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   gap: 8px 10px;
   text-align: center;
   padding: 16px 18px;
-  color: var(--ew-text-muted, #64748B);
+  color: var(--ew-text-muted, var(--ewd-muted, #64748B));
 }
 
 .ew-page-v2--mis-report .ew-mis-empty-state .ew-mis-empty-icon {
   font-size: 18px;
-  color: #94A3B8;
+  color: var(--ewd-muted, #94A3B8);
   margin: 0;
   line-height: 1;
   flex: 0 0 auto;
@@ -2813,7 +2813,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   margin: 0;
   font-size: 15px;
   font-weight: 700;
-  color: var(--ew-navy, #0A1E3D);
+  color: var(--ew-navy, var(--ewd-text, #0A1E3D));
   line-height: 1.35;
 }
 
@@ -2822,12 +2822,12 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   font-size: 13px;
   font-weight: 600;
   line-height: 1.35;
-  color: var(--ew-text-muted, #64748B);
+  color: var(--ew-text-muted, var(--ewd-muted, #64748B));
 }
 
 .ew-page-v2--mis-report .ew-mis-empty-state p::before {
   content: "— ";
-  color: #94A3B8;
+  color: var(--ewd-muted, #94A3B8);
   font-weight: 600;
 }
 
@@ -2837,7 +2837,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  background: #EEF3F8;
+  background: var(--ewd-surface, #EEF3F8);
   border: 1px solid var(--panel-border, #C5D3E0);
   border-radius: 10px;
   padding: 12px 14px;
@@ -2855,7 +2855,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 .ew-page-v2--mis-report .ew-mis-active-label {
   font-size: 13px;
   font-weight: 700;
-  color: var(--ew-navy, #0A1E3D);
+  color: var(--ew-navy, var(--ewd-text, #0A1E3D));
   white-space: nowrap;
 }
 
@@ -2867,8 +2867,8 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #DDE7F0;
-  color: var(--ew-navy, #0A1E3D);
+  background: var(--ewd-surface, #DDE7F0);
+  color: var(--ew-navy, var(--ewd-text, #0A1E3D));
   border-radius: 999px;
   padding: 6px 12px;
   font-size: 12px;
@@ -2878,7 +2878,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 
 .ew-page-v2--mis-report .ew-mis-active-summary {
   font-size: 12px;
-  color: var(--ew-text-muted, #64748B);
+  color: var(--ew-text-muted, var(--ewd-muted, #64748B));
   min-width: 0;
 }
 
@@ -2950,7 +2950,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   left: 12px;
   top: 50%;
   transform: translateY(-50%);
-  color: #94A3B8;
+  color: var(--ewd-muted, #94A3B8);
   font-size: 13px;
   pointer-events: none;
 }
@@ -2958,12 +2958,12 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 .ew-page-v2--mis-report .ew-mis-table-search input {
   width: 100%;
   height: 36px;
-  border: 1px solid var(--ew-border, #D8DDE5);
+  border: 1px solid var(--ew-border, var(--ewd-border, #D8DDE5));
   border-radius: 8px;
   padding: 0 12px 0 34px;
   font-size: 13px;
-  color: var(--ew-text, #1A2332);
-  background: #fff;
+  color: var(--ew-text, var(--ewd-text, #1A2332));
+  background: var(--ewd-card, #fff);
 }
 
 .ew-page-v2--mis-report .ew-mis-table-search input:focus {
@@ -3008,15 +3008,15 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 
 .ew-page-v2--mapping .select2-container.select2-container-disabled .select2-choice,
 .ew-page-v2--mapping .select2-container.select2-container-disabled .select2-choice .select2-chosen {
-  background: #F4F6F9 !important;
-  color: #94a3b8 !important;
+  background: var(--ewd-surface, #F4F6F9) !important;
+  color: var(--ewd-muted, #94a3b8) !important;
   cursor: not-allowed !important;
 }
 
 .ew-page-v2--mapping .ew-mapping-hint {
   margin: 12px 0 0;
   font-size: 12px;
-  color: var(--ew-text-muted, #6B7A8D);
+  color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D));
 }
 
 .ew-page-v2--mapping .ew-mapping-msg {
@@ -3024,21 +3024,21 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   margin-top: 10px;
   font-size: 13px;
   font-weight: 600;
-  color: #B45309;
+  color: var(--ewd-warning, #B45309);
 }
 
 .ew-page-v2--mapping .ew-mapping-empty {
   padding: 36px 24px;
   text-align: center;
-  color: #94A3B8;
+  color: var(--ewd-muted, #94A3B8);
   font-size: 14px;
 }
 
 .ew-page-v2--mapping .ew-mapping-count {
   font-size: 12px;
   font-weight: 600;
-  color: #64748B;
-  background: #F1F5F9;
+  color: var(--ewd-muted, #64748B);
+  background: var(--ewd-surface, #F1F5F9);
   border-radius: 999px;
   padding: 4px 10px;
 }
@@ -3059,7 +3059,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 }
 
 .ew-page-v2--mapping .ew-icon-btn-v2.btn-trash {
-  color: #94A3B8;
+  color: var(--ewd-muted, #94A3B8);
 }
 
 .ew-delete-modal {
@@ -3074,8 +3074,8 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   height: 52px;
   margin: 0 auto 14px;
   border-radius: 50%;
-  background: #FEF2F2;
-  color: #DC2626;
+  background: var(--ewd-surface, #FEF2F2);
+  color: var(--ewd-danger, #DC2626);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3085,7 +3085,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   margin: 0;
   font-size: 14px;
   line-height: 1.5;
-  color: #334155;
+  color: var(--ewd-link, #334155);
 }
 .ew-delete-modal__cancel,
 .ew-delete-modal__confirm {
@@ -3097,12 +3097,12 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   cursor: pointer;
 }
 .ew-delete-modal__cancel {
-  background: #fff;
-  border: 1px solid #D8DDE5;
-  color: #334155;
+  background: var(--ewd-card, #fff);
+  border: 1px solid var(--ewd-border, #D8DDE5);
+  color: var(--ewd-link, #334155);
 }
 .ew-delete-modal__cancel:hover {
-  background: #F8FAFC;
+  background: var(--ewd-surface, #F8FAFC);
 }
 .ew-delete-modal__confirm {
   background: #DC2626;
@@ -3124,7 +3124,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 .ew-cancel-modal .ew-cancel-modal__lead {
   margin: 0 0 16px;
   font-size: 13px;
-  color: var(--ew-text-secondary, #475569);
+  color: var(--ew-text-secondary, var(--ewd-text2, #475569));
 }
 
 #ewCancelModal .ew-v2-modal,
@@ -3142,8 +3142,8 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 
 .ew-booking-cancelled-meta > div {
   padding: 10px 12px;
-  background: #F8FAFC;
-  border: 1px solid #E2E8F0;
+  background: var(--ewd-surface, #F8FAFC);
+  border: 1px solid var(--ewd-border, #E2E8F0);
   border-radius: 8px;
 }
 
@@ -3153,14 +3153,14 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--ew-text-muted, #6B7A8D);
+  color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D));
 }
 
 .ew-booking-cancelled-meta dd {
   margin: 0;
   font-size: 13px;
   font-weight: 600;
-  color: var(--ew-navy, #06416F);
+  color: var(--ew-navy, var(--ewd-link, #06416F));
   overflow-wrap: anywhere;
 }
 
@@ -3180,11 +3180,11 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   margin: 0;
   font-size: 14px;
   line-height: 1.55;
-  color: #334155;
+  color: var(--ewd-link, #334155);
 }
 .grn-booked-lead {
   margin: 0 0 14px;
-  color: #475569;
+  color: var(--ewd-text2, #475569);
   font-size: 13px;
 }
 .grn-booked-rows {
@@ -3197,19 +3197,19 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   justify-content: space-between;
   gap: 16px;
   padding: 10px 12px;
-  background: #F8FAFC;
-  border: 1px solid #E2E8F0;
+  background: var(--ewd-surface, #F8FAFC);
+  border: 1px solid var(--ewd-border, #E2E8F0);
   border-radius: 8px;
 }
 .grn-booked-label {
   font-size: 12px;
   font-weight: 600;
-  color: #64748B;
+  color: var(--ewd-muted, #64748B);
 }
 .grn-booked-value {
   font-size: 14px;
   font-weight: 700;
-  color: #0A1E3D;
+  color: var(--ewd-text, #0A1E3D);
 }
 
 @media (max-width: 768px) {
@@ -3220,8 +3220,8 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 
 /* Attachment upload panel (shared with transactions.php) */
 .ew-page-v2 .booking-panel.upload-panel {
-  background: #fff;
-  border: 1px solid var(--ew-border-light, #E9ECF0);
+  background: var(--ewd-card, #fff);
+  border: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0));
   border-radius: 8px;
   padding: 14px 16px;
 }
@@ -3229,18 +3229,18 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   margin: 0 0 8px;
   font-weight: 700;
   font-size: 15px;
-  color: var(--ew-navy, #0A1E3D);
+  color: var(--ew-navy, var(--ewd-text, #0A1E3D));
 }
 .ew-page-v2 .booking-panel-hint {
   margin: 0 0 10px;
   font-size: 12px;
-  color: var(--ew-muted, #6B7A8D);
+  color: var(--ew-muted, var(--ewd-muted, #6B7A8D));
   line-height: 1.4;
 }
 .ew-page-v2 .upload-dropzone {
   border: 1px dashed #cbd5e1;
   border-radius: 6px;
-  background: #fafafa;
+  background: var(--ewd-surface, #fafafa);
   padding: 14px 12px;
   text-align: center;
   cursor: pointer;
@@ -3250,24 +3250,24 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 .ew-page-v2 .upload-dropzone:hover,
 .ew-page-v2 .upload-dropzone.is-dragover {
   border-color: #94a3b8;
-  background: #f4f4f5;
+  background: var(--ewd-surface, #f4f4f5);
 }
 .ew-page-v2 .upload-dropzone-inner i {
   font-size: 22px;
-  color: #64748b;
+  color: var(--ewd-muted, #64748b);
   display: block;
   margin-bottom: 6px;
 }
 .ew-page-v2 .upload-dropzone-inner span {
   display: block;
   font-size: 12px;
-  color: #475569;
+  color: var(--ewd-text2, #475569);
 }
 .ew-page-v2 .upload-dropzone-inner small {
   display: block;
   margin-top: 3px;
   font-size: 10px;
-  color: #94a3b8;
+  color: var(--ewd-muted, #94a3b8);
 }
 .ew-page-v2 .upload-preview-list { margin-top: 8px; }
 .ew-page-v2 .upload-item {
@@ -3276,18 +3276,18 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   gap: 10px;
   padding: 8px;
   margin-bottom: 6px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--ewd-border, #e5e7eb);
   border-radius: 6px;
-  background: #fff;
+  background: var(--ewd-card, #fff);
 }
 .ew-page-v2 .upload-item-preview {
   width: 64px;
   height: 64px;
   flex-shrink: 0;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--ewd-border, #e5e7eb);
   border-radius: 6px;
   overflow: hidden;
-  background: #f3f4f6;
+  background: var(--ewd-surface, #f3f4f6);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3316,7 +3316,7 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
   display: block;
   font-size: 13px;
   font-weight: 500;
-  color: #111827;
+  color: var(--ewd-text, #111827);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -3324,11 +3324,11 @@ body:has(.ew-v2-modal-backdrop.open) .bootstrap-timepicker-widget {
 .ew-page-v2 .upload-item-sub {
   display: block;
   font-size: 11px;
-  color: #9ca3af;
+  color: var(--ewd-muted, #9ca3af);
   margin-top: 2px;
 }
 .ew-page-v2 .upload-item-remove {
-  color: #dc2626 !important;
+  color: var(--ewd-danger, #dc2626) !important;
   padding: 4px 8px;
   cursor: pointer;
 }
@@ -3364,7 +3364,7 @@ body.ew-attachment-preview-open {
   max-width: min(960px, calc(100vw - 32px));
   max-height: calc(100vh - 32px);
   margin: 16px auto;
-  background: #fff;
+  background: var(--ewd-card, #fff);
   border-radius: 10px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
   display: flex;
@@ -3377,13 +3377,13 @@ body.ew-attachment-preview-open {
   justify-content: space-between;
   gap: 12px;
   padding: 10px 14px;
-  border-bottom: 1px solid #e5e7eb;
-  background: #f8fafc;
+  border-bottom: 1px solid var(--ewd-border, #e5e7eb);
+  background: var(--ewd-surface, #f8fafc);
 }
 .ew-attachment-preview-title {
   font-size: 14px;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--ewd-text, #0f172a);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -3393,12 +3393,12 @@ body.ew-attachment-preview-open {
   background: transparent;
   font-size: 24px;
   line-height: 1;
-  color: #64748b;
+  color: var(--ewd-muted, #64748b);
   cursor: pointer;
   padding: 0 4px;
 }
 .ew-attachment-preview-close:hover {
-  color: #0f172a;
+  color: var(--ewd-text, #0f172a);
 }
 .ew-attachment-preview-body {
   padding: 12px;
@@ -3417,14 +3417,14 @@ body.ew-attachment-preview-open {
   height: auto;
   object-fit: contain;
   border-radius: 4px;
-  background: #fff;
+  background: var(--ewd-card, #fff);
 }
 .ew-attachment-preview-frame {
   width: 100%;
   min-height: min(70vh, 720px);
   height: calc(100vh - 120px);
   border: 0;
-  background: #fff;
+  background: var(--ewd-card, #fff);
   border-radius: 4px;
 }
 /* Receipt — same shell as tax invoice / credit note (ew-page-v2--invoice) */
@@ -3439,7 +3439,7 @@ body.ew-attachment-preview-open {
 .ew-page-v2--invoice .ew-receipt-form-block .ew-form-grid--invoice {
   margin-top: 8px;
   padding-top: 16px;
-  border-top: 1px solid var(--ew-border-light, #E9ECF0);
+  border-top: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0));
 }
 
 .ew-page-v2--invoice .ew-field--spacer {
@@ -3462,7 +3462,7 @@ body.ew-attachment-preview-open {
 .ew-page-v2--invoice.ew-receipt-view-only select,
 .ew-page-v2--invoice.ew-receipt-view-only textarea {
   pointer-events: none;
-  background: #f4f6f9;
+  background: var(--ewd-surface, #f4f6f9);
 }
 
 .ew-page-v2--invoice #alloc_table {
@@ -3495,8 +3495,8 @@ body.ew-attachment-preview-open {
 }
 
 .ew-page-v2--invoice #alloc_table th {
-  background: var(--rail-bg, #DDE7F0) !important;
-  color: var(--ew-text, #1A2332) !important;
+  background: var(--rail-bg, var(--ewd-surface, #DDE7F0)) !important;
+  color: var(--ew-text, var(--ewd-text, #1A2332)) !important;
   white-space: nowrap;
   font-size: 11px;
   font-weight: 700;
@@ -3515,16 +3515,16 @@ body.ew-attachment-preview-open {
   white-space: nowrap;
   padding: 8px;
   border: none !important;
-  border-bottom: 1px solid var(--ew-border-light, #E9ECF0) !important;
-  background: #fff;
+  border-bottom: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0)) !important;
+  background: var(--ewd-card, #fff);
 }
 
 .ew-page-v2--invoice #alloc_table tbody tr:nth-child(even):not(.ew-receipt-alloc-empty) td {
-  background: #FAFBFC;
+  background: var(--ewd-surface, #FAFBFC);
 }
 
 .ew-page-v2--invoice #alloc_table tfoot td {
-  background: #F4F7FB;
+  background: var(--ewd-surface, #F4F7FB);
   font-weight: 700;
   border: none !important;
   border-top: 2px solid var(--panel-border, #C5D3E0) !important;
@@ -3575,10 +3575,10 @@ body.ew-attachment-preview-open {
 
 .ew-page-v2--invoice #alloc_table .ew-receipt-alloc-empty td {
   text-align: center;
-  color: var(--ew-text-muted, #6B7A8D);
+  color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D));
   font-size: 13px;
   padding: 24px 16px;
-  background: #FAFBFC !important;
+  background: var(--ewd-surface, #FAFBFC) !important;
   white-space: normal;
 }
 
@@ -3596,16 +3596,16 @@ body.ew-attachment-preview-open {
   width: 28px;
   height: 28px;
   padding: 0;
-  border: 1px solid var(--ew-border-light, #E9ECF0);
+  border: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0));
   border-radius: 6px;
-  background: #fff;
-  color: var(--ew-text-muted, #6B7A8D);
+  background: var(--ewd-card, #fff);
+  color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D));
   cursor: pointer;
   line-height: 1;
 }
 
 .ew-page-v2--invoice #alloc_table .ew-alloc-row-remove:hover {
-  color: #c0392b;
+  color: var(--ewd-danger, #c0392b);
   border-color: #e8b4b0;
-  background: #fdf5f4;
+  background: var(--ewd-surface, #fdf5f4);
 }

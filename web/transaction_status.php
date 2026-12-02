@@ -41,10 +41,10 @@ $logged_id = $_SESSION['user_id'];
             padding: 0 28px 0 12px !important;
             font-size: 13px !important;
             font-weight: 600;
-            color: #0A1E3D !important;
-            border: 1px solid #D8DDE5 !important;
+            color: var(--ewd-text, #0A1E3D) !important;
+            border: 1px solid var(--ewd-border, #D8DDE5) !important;
             border-radius: 6px !important;
-            background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%236B7A8D' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E") no-repeat right 10px center !important;
+            background: var(--ewd-card, #fff) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%236B7A8D' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E") no-repeat right 10px center !important;
             background-size: 10px 6px !important;
             -webkit-appearance: none;
             appearance: none;
@@ -55,7 +55,7 @@ $logged_id = $_SESSION['user_id'];
             display: block;
             font-size: 11px;
             font-weight: 600;
-            color: #64748B;
+            color: var(--ewd-muted, #64748B);
             text-transform: uppercase;
             letter-spacing: .04em;
             margin-bottom: 6px;
@@ -95,8 +95,8 @@ $logged_id = $_SESSION['user_id'];
             font-size: 13px;
             padding: 10px 12px !important;
             vertical-align: middle !important;
-            border-color: #EEF2F7 !important;
-            color: #1E293B;
+            border-color: var(--ewd-border-light, #EEF2F7) !important;
+            color: var(--ewd-text, #1E293B);
             overflow: hidden;
             text-overflow: ellipsis;
         }
@@ -130,17 +130,17 @@ $logged_id = $_SESSION['user_id'];
             min-width: 480px !important;
             width: 480px !important;
         }
-        .trans_list_table tbody tr:hover td { background: #F8FAFC !important; }
-        .trans_list_table tbody tr:nth-child(even) td { background: #FBFCFE; }
-        .txn-gcn-no { font-weight: 700; color: #0A1E3D; font-size: 13px; }
+        .trans_list_table tbody tr:hover td { background: var(--ewd-surface, #F8FAFC) !important; }
+        .trans_list_table tbody tr:nth-child(even) td { background: var(--ewd-card, #FBFCFE); }
+        .txn-gcn-no { font-weight: 700; color: var(--ewd-text, #0A1E3D); font-size: 13px; }
         .txn-datatable-area .dataTables_wrapper { width: 100%; }
         .txn-datatable-area .dataTables_length,
         .txn-datatable-area .dataTables_filter { padding: 12px 0 8px; margin: 0; }
         .txn-datatable-area .dataTables_length select {
-            border: 1px solid #D8DDE5; border-radius: 6px; padding: 4px 8px; margin: 0 6px;
+            border: 1px solid var(--ewd-border, #D8DDE5); border-radius: 6px; padding: 4px 8px; margin: 0 6px;
         }
         .txn-datatable-area .dataTables_filter input {
-            border: 1px solid #D8DDE5; border-radius: 6px; padding: 6px 10px; margin-left: 8px; min-width: 180px;
+            border: 1px solid var(--ewd-border, #D8DDE5); border-radius: 6px; padding: 6px 10px; margin-left: 8px; min-width: 180px;
         }
         .txn-datatable-area .dataTables_info,
         .txn-datatable-area .dataTables_paginate { padding: 10px 0 4px; font-size: 12px; }
@@ -178,8 +178,8 @@ $logged_id = $_SESSION['user_id'];
             padding: 0 8px;
             border: 1px solid #b91c1c;
             border-radius: 4px;
-            background: #fff;
-            color: #b91c1c;
+            background: var(--ewd-card, #fff);
+            color: var(--ewd-danger, #b91c1c);
             font-size: 11px;
             font-weight: 700;
             line-height: 28px;
@@ -187,7 +187,7 @@ $logged_id = $_SESSION['user_id'];
         }
         .road-breakdown-btn.is-resume {
             border-color: #15803d;
-            color: #15803d;
+            color: var(--ewd-success, #15803d);
         }
         .air-offload-btn {
             flex: 0 0 auto;
@@ -196,8 +196,8 @@ $logged_id = $_SESSION['user_id'];
             padding: 0 8px;
             border: 1px solid #021659;
             border-radius: 4px;
-            background: #fff;
-            color: #021659;
+            background: var(--ewd-card, #fff);
+            color: var(--ewd-text, #021659);
             font-size: 11px;
             font-weight: 700;
             line-height: 28px;
@@ -205,7 +205,7 @@ $logged_id = $_SESSION['user_id'];
         }
         .air-offload-btn.is-next {
             border-color: #15803d;
-            color: #15803d;
+            color: var(--ewd-success, #15803d);
         }
         /* Steps 1–4: dark → light, shades of brand red #DD111E */
         .booked { background-color: #7A0910; color: #fff; }
@@ -251,8 +251,8 @@ $logged_id = $_SESSION['user_id'];
             padding: 20px 24px 8px;
         }
         .ts-modal-remarks-panel {
-            background: #F8FAFC;
-            border: 1px solid #E2E8F0;
+            background: var(--ewd-surface, #F8FAFC);
+            border: 1px solid var(--ewd-border, #E2E8F0);
             border-radius: 8px;
             padding: 14px 16px;
             margin-bottom: 18px;
@@ -261,7 +261,7 @@ $logged_id = $_SESSION['user_id'];
             overflow-y: auto;
             font-size: 14px;
             line-height: 1.55;
-            color: #334155;
+            color: var(--ewd-link, #334155);
         }
         .ts-modal-field { margin-bottom: 16px; }
         .ts-modal-field > label,
@@ -269,7 +269,7 @@ $logged_id = $_SESSION['user_id'];
             display: block;
             font-size: 11px;
             font-weight: 600;
-            color: #64748B;
+            color: var(--ewd-muted, #64748B);
             text-transform: uppercase;
             letter-spacing: .04em;
             margin-bottom: 6px;
@@ -287,8 +287,8 @@ $logged_id = $_SESSION['user_id'];
         }
         #status_popup_modal .date-input-inside .form-control { min-height: 38px; }
         #delivery_options {
-            background: #F8FAFC;
-            border: 1px solid #E2E8F0;
+            background: var(--ewd-surface, #F8FAFC);
+            border: 1px solid var(--ewd-border, #E2E8F0);
             border-radius: 8px;
             padding: 14px 16px;
             margin-bottom: 16px;
@@ -306,7 +306,7 @@ $logged_id = $_SESSION['user_id'];
             gap: 8px;
             font-size: 13px;
             font-weight: 600;
-            color: #334155;
+            color: var(--ewd-link, #334155);
             text-transform: none;
             letter-spacing: 0;
             margin: 0;
@@ -347,15 +347,15 @@ $logged_id = $_SESSION['user_id'];
                 display: block; width: 100%;
             }
             .trans_list_table tr {
-                border: 1px solid #E2E8F0;
+                border: 1px solid var(--ewd-border, #E2E8F0);
                 border-radius: 10px;
                 margin-bottom: 14px;
-                background: #fff;
+                background: var(--ewd-card, #fff);
                 padding: 10px;
             }
             .trans_list_table td {
                 border: none !important;
-                border-bottom: 1px solid #EEF2F7 !important;
+                border-bottom: 1px solid var(--ewd-border-light, #EEF2F7) !important;
                 text-align: right;
                 padding: 10px 10px 10px 45% !important;
                 position: relative;
@@ -369,7 +369,7 @@ $logged_id = $_SESSION['user_id'];
                 width: 40%;
                 font-weight: 700;
                 text-align: left;
-                color: #0A1E3D;
+                color: var(--ewd-text, #0A1E3D);
                 font-size: 11px;
                 text-transform: uppercase;
             }

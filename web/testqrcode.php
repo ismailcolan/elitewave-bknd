@@ -18,16 +18,16 @@ include("include/function.php");
 <style>
     body{
     margin-top:20px;
-    color: #484b51;
+    color: var(--ewd-text2, #484b51);
 }
 .text-secondary-d1 {
-    color: #728299!important;
+    color: var(--ewd-muted, #728299)!important;
 }
 .page-header {
     margin: 0 0 1rem;
     padding-bottom: 1rem;
     padding-top: .5rem;
-    border-bottom: 1px dotted #e2e2e2;
+    border-bottom: 1px dotted var(--ewd-border, #e2e2e2);
     display: -ms-flexbox;
     display: flex;
     -ms-flex-pack: justify;
@@ -42,7 +42,7 @@ include("include/function.php");
     font-weight: 300;
 }
 .brc-default-l1 {
-    border-color: #dce9f0!important;
+    border-color: var(--ewd-border, #dce9f0)!important;
 }
 
 .ml-n1, .mx-n1 {
@@ -63,11 +63,11 @@ hr {
 }
 
 .text-grey-m2 {
-    color: #888a8d!important;
+    color: var(--ewd-muted, #888a8d)!important;
 }
 
 .text-success-m2 {
-    color: #86bd68!important;
+    color: var(--ewd-success, #86bd68)!important;
 }
 
 .font-bolder, .text-600 {
@@ -78,7 +78,7 @@ hr {
     font-size: 110%!important;
 }
 .text-blue {
-    color: #478fcc!important;
+    color: var(--ewd-info, #478fcc)!important;
 }
 .pb-25, .py-25 {
     padding-bottom: .75rem!important;
@@ -91,7 +91,7 @@ hr {
     background-color: rgba(121,169,197,.92)!important;
 }
 .bgc-default-l4, .bgc-h-default-l4:hover {
-    background-color: #f3f8fa!important;
+    background-color: var(--ewd-surface, #f3f8fa)!important;
 }
 .page-header .page-tools {
     -ms-flex-item-align: end;
@@ -99,9 +99,9 @@ hr {
 }
 
 .btn-light {
-    color: #757984;
-    background-color: #f5f6f9;
-    border-color: #dddfe4;
+    color: var(--ewd-muted, #757984);
+    background-color: var(--ewd-surface, #f5f6f9);
+    border-color: var(--ewd-border, #dddfe4);
 }
 .w-2 {
     width: 1rem;
@@ -111,14 +111,14 @@ hr {
     font-size: 120%!important;
 }
 .text-primary-m1 {
-    color: #4087d4!important;
+    color: var(--ewd-info, #4087d4)!important;
 }
 
 .text-danger-m1 {
-    color: #dd4949!important;
+    color: var(--ewd-danger, #dd4949)!important;
 }
 .text-blue-m2 {
-    color: #68a3d5!important;
+    color: var(--ewd-info, #68a3d5)!important;
 }
 .text-150 {
     font-size: 150%!important;
@@ -127,7 +127,7 @@ hr {
     font-size: 60%!important;
 }
 .text-grey-m1 {
-    color: #7b7d81!important;
+    color: var(--ewd-muted, #7b7d81)!important;
 }
 .align-bottom {
     vertical-align: bottom!important;

@@ -33,10 +33,10 @@ Version: 3.4.2 Timestamp: Mon Aug 12 15:04:12 PDT 2013
     padding: 0 0 0 8px;
     overflow: hidden;
     position: relative;
-    border: 1px solid #CCC;
+    border: 1px solid var(--ewd-border, #CCC);
     white-space: nowrap;
     line-height: 26px;
-    color: #444;
+    color: var(--ewd-text2, #444);
     text-decoration: none;
     border-radius: 4px;
     background-clip: padding-box;
@@ -46,11 +46,11 @@ Version: 3.4.2 Timestamp: Mon Aug 12 15:04:12 PDT 2013
          -moz-user-select: none;
           -ms-user-select: none;
               user-select: none;
-    background-color: #fff;
+    background-color: var(--ewd-card, #fff);
 }
 
 .select2-container.select2-drop-above .select2-choice {
-    border-bottom-color: #CCC;
+    border-bottom-color: var(--ewd-border, #CCC);
     border-radius: 0 0 4px 4px;
 }
 
@@ -104,7 +104,7 @@ Version: 3.4.2 Timestamp: Mon Aug 12 15:04:12 PDT 2013
     opacity: 0;
     z-index: 9998;
     /* styles required for IE to work */
-    background-color: #fff;
+    background-color: var(--ewd-card, #fff);
     opacity: 0;
     filter: alpha(opacity=0);
 }
@@ -115,8 +115,8 @@ Version: 3.4.2 Timestamp: Mon Aug 12 15:04:12 PDT 2013
     position: absolute;
     z-index: 9999;
     top: 100%;
-    background: #fff;
-    color: #000;
+    background: var(--ewd-card, #fff);
+    color: var(--ewd-text, #000);
     border: 1px solid #aaa;
     border-top: 0;
     border-radius: 0 0 4px 4px;
@@ -159,7 +159,7 @@ Version: 3.4.2 Timestamp: Mon Aug 12 15:04:12 PDT 2013
     border-left: 1px solid #aaa;
     border-radius: 0 4px 4px 0;
     background-clip: padding-box;
-    background: #DDD;
+    background: var(--ewd-surface3, #DDD);
 }
 
 .select2-container .select2-choice .select2-arrow b {
@@ -194,7 +194,7 @@ Version: 3.4.2 Timestamp: Mon Aug 12 15:04:12 PDT 2013
     border-radius: 0;
     box-shadow: none;
 
-    background: #fff url('../images/select2.png') no-repeat 100% -22px;
+    background: var(--ewd-card, #fff) url('../images/select2.png') no-repeat 100% -22px;
 }
 
 .select2-drop.select2-drop-above .select2-search input {
@@ -202,7 +202,7 @@ Version: 3.4.2 Timestamp: Mon Aug 12 15:04:12 PDT 2013
 }
 
 .select2-search input.select2-active {
-    background: #fff url('../images/select2-spinner.gif') no-repeat 100%;
+    background: var(--ewd-card, #fff) url('../images/select2-spinner.gif') no-repeat 100%;
 }
 
 .select2-container-active .select2-choice,
@@ -217,7 +217,7 @@ Version: 3.4.2 Timestamp: Mon Aug 12 15:04:12 PDT 2013
     box-shadow: 0 1px 0 #fff inset;
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
-    background-color: #FFF;
+    background-color: var(--ewd-card, #FFF);
 }
 
 .select2-dropdown-open.select2-drop-above .select2-choice,
@@ -288,7 +288,7 @@ Version: 3.4.2 Timestamp: Mon Aug 12 15:04:12 PDT 2013
 }
 
 .select2-results li em {
-    background: #feffde;
+    background: var(--ewd-card, #feffde);
     font-style: normal;
 }
 
@@ -297,14 +297,14 @@ Version: 3.4.2 Timestamp: Mon Aug 12 15:04:12 PDT 2013
 }
 
 .select2-results .select2-highlighted ul {
-    background: #fff;
-    color: #000;
+    background: var(--ewd-card, #fff);
+    color: var(--ewd-text, #000);
 }
 
 .select2-results .select2-no-results,
 .select2-results .select2-searching,
 .select2-results .select2-selection-limit {
-    background: #f4f4f4;
+    background: var(--ewd-surface, #f4f4f4);
     display: list-item;
 }
 
@@ -312,13 +312,13 @@ Version: 3.4.2 Timestamp: Mon Aug 12 15:04:12 PDT 2013
 disabled look for disabled choices in the results dropdown
 */
 .select2-results .select2-disabled.select2-highlighted {
-    color: #666;
-    background: #f4f4f4;
+    color: var(--ewd-text2, #666);
+    background: var(--ewd-surface, #f4f4f4);
     display: list-item;
     cursor: default;
 }
 .select2-results .select2-disabled {
-  background: #f4f4f4;
+  background: var(--ewd-surface, #f4f4f4);
   display: list-item;
   cursor: default;
 }
@@ -328,25 +328,25 @@ disabled look for disabled choices in the results dropdown
 }
 
 .select2-more-results.select2-active {
-    background: #f4f4f4 url('../images/select2-spinner.gif') no-repeat 100%;
+    background: var(--ewd-surface, #f4f4f4) url('../images/select2-spinner.gif') no-repeat 100%;
 }
 
 .select2-more-results {
-    background: #f4f4f4;
+    background: var(--ewd-surface, #f4f4f4);
     display: list-item;
 }
 
 /* disabled styles */
 
 .select2-container.select2-container-disabled .select2-choice {
-    background-color: #f4f4f4;
+    background-color: var(--ewd-surface, #f4f4f4);
     background-image: none;
-    border: 1px solid #ddd;
+    border: 1px solid var(--ewd-border, #ddd);
     cursor: default;
 }
 
 .select2-container.select2-container-disabled .select2-choice .select2-arrow {
-    background-color: #f4f4f4;
+    background-color: var(--ewd-surface, #f4f4f4);
     background-image: none;
     border-left: 0;
 }
@@ -366,7 +366,7 @@ disabled look for disabled choices in the results dropdown
     border: 1px solid #aaa;
     cursor: text;
     overflow: hidden;
-    background-color: #fff;
+    background-color: var(--ewd-card, #fff);
 }
 
 .select2-locked {
@@ -397,7 +397,7 @@ disabled look for disabled choices in the results dropdown
     margin: 1px 0;
     font-family: sans-serif;
     font-size: 100%;
-    color: #666;
+    color: var(--ewd-text2, #666);
     outline: 0;
     border: 0;
     box-shadow: none;
@@ -405,11 +405,11 @@ disabled look for disabled choices in the results dropdown
 }
 
 .select2-container-multi .select2-choices .select2-search-field input.select2-active {
-    background: #fff url('../images/select2-spinner.gif') no-repeat 100% !important;
+    background: var(--ewd-card, #fff) url('../images/select2-spinner.gif') no-repeat 100% !important;
 }
 
 .select2-default {
-    color: #999 !important;
+    color: var(--ewd-muted, #999) !important;
 }
 
 .select2-container-multi .select2-choices .select2-search-choice {
@@ -417,7 +417,7 @@ disabled look for disabled choices in the results dropdown
     margin: 3px 0 3px 5px;
     position: relative;
     line-height: 13px;
-    color: #666;
+    color: var(--ewd-text2, #666);
     font-size: 13px;
     cursor: default;
     border-radius: 3px;
@@ -428,13 +428,13 @@ disabled look for disabled choices in the results dropdown
          -moz-user-select: none;
           -ms-user-select: none;
               user-select: none;
-    background-color: #e6e6e6;
+    background-color: var(--ewd-surface, #e6e6e6);
 }
 .select2-container-multi .select2-choices .select2-search-choice .select2-chosen {
     cursor: default;
 }
 .select2-container-multi .select2-choices .select2-search-choice-focus {
-    background: #d4d4d4;
+    background: var(--ewd-surface3, #d4d4d4);
 }
 
 .select2-search-choice-close {
@@ -462,17 +462,17 @@ disabled look for disabled choices in the results dropdown
 
 /* disabled styles */
 .select2-container-multi.select2-container-disabled .select2-choices {
-    background-color: #f4f4f4;
+    background-color: var(--ewd-surface, #f4f4f4);
     background-image: none;
-    border: 1px solid #ddd;
+    border: 1px solid var(--ewd-border, #ddd);
     cursor: default;
 }
 
 .select2-container-multi.select2-container-disabled .select2-choices .select2-search-choice {
     padding: 3px 5px 3px 5px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--ewd-border, #ddd);
     background-image: none;
-    background-color: #f4f4f4;
+    background-color: var(--ewd-surface, #f4f4f4);
 }
 
 .select2-container-multi.select2-container-disabled .select2-choices .select2-search-choice .select2-search-choice-close {    display: none;

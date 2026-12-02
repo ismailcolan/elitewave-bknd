@@ -162,7 +162,7 @@ require_once("include/function.php");
 
             .widget-container .tabs {
                 background: whitesmoke;
-                border-bottom: 1px solid #dddddd;
+                border-bottom: 1px solid var(--ewd-border, #dddddd);
                 table-layout: fixed;
                 width: 153%;
             }
@@ -191,7 +191,7 @@ require_once("include/function.php");
 
             .widget-container .tabs {
                 background: whitesmoke;
-                border-bottom: 1px solid #dddddd;
+                border-bottom: 1px solid var(--ewd-border, #dddddd);
                 table-layout: fixed;
                 width: 153%;
             }

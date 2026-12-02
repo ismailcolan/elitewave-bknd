@@ -85,7 +85,7 @@ foreach (billing_receipt_tds_percent_options($conn) as $opt) {
 		.pc-line-row .line-gst,
 		.pc-line-row .line-tds,
 		.pc-line-row .line-net {
-			background: #F3F7FB;
+			background: var(--ewd-surface, #F3F7FB);
 			text-align: right;
 			font-size: 12px;
 		}
@@ -99,18 +99,18 @@ foreach (billing_receipt_tds_percent_options($conn) as $opt) {
 		.pc-lines-labels.ew-form-grid--expense {
 			margin-bottom: 4px;
 			padding-bottom: 6px;
-			border-bottom: 2px solid #DDE7F0;
+			border-bottom: 2px solid var(--ewd-border, #DDE7F0);
 		}
 		.pc-lines-labels .ew-field label {
 			font-size: 11px;
 			text-transform: uppercase;
 			letter-spacing: .03em;
-			color: #475569;
+			color: var(--ewd-text2, #475569);
 		}
 		.pc-line-row.ew-form-grid--expense {
 			align-items: end;
 			padding: 10px 0;
-			border-bottom: 1px solid #eef2f7;
+			border-bottom: 1px solid var(--ewd-border-light, #eef2f7);
 			position: relative;
 			z-index: 1;
 		}
@@ -135,7 +135,7 @@ foreach (billing_receipt_tds_percent_options($conn) as $opt) {
 				margin: 0 0 4px;
 				font-size: 12px;
 				font-weight: 600;
-				color: #475569;
+				color: var(--ewd-text2, #475569);
 			}
 			.pc-line-del { justify-content: flex-start; padding-bottom: 8px; }
 		}
@@ -215,23 +215,23 @@ foreach (billing_receipt_tds_percent_options($conn) as $opt) {
 			justify-content: flex-end;
 			gap: 10px;
 			padding: 12px 24px 16px;
-			border-top: 1px solid #e2e8f0;
-			background: #f4f7fb;
+			border-top: 1px solid var(--ewd-border, #e2e8f0);
+			background: var(--ewd-surface, #f4f7fb);
 			font-weight: 700;
-			color: #475569;
+			color: var(--ewd-text2, #475569);
 		}
-		#pc_lines_foot_total { color: #0A1E3D; font-size: 15px; min-width: 80px; text-align: right; }
+		#pc_lines_foot_total { color: var(--ewd-text, #0A1E3D); font-size: 15px; min-width: 80px; text-align: right; }
 		.btn-remove-line {
 			border: none;
 			background: transparent;
-			color: #dc2626;
+			color: var(--ewd-danger, #dc2626);
 			border-radius: 6px;
 			padding: 6px 8px;
 			font-size: 16px;
 			line-height: 1;
 			cursor: pointer;
 		}
-		.btn-remove-line:hover { background: #fef2f2; }
+		.btn-remove-line:hover { background: var(--ewd-surface, #fef2f2); }
 		.ew-form-footer.pc-form-footer {
 			justify-content: space-between;
 			align-items: center;
@@ -239,14 +239,14 @@ foreach (billing_receipt_tds_percent_options($conn) as $opt) {
 			padding: 14px 24px 22px !important;
 		}
 		.pc-total-wrap { display: flex; align-items: center; gap: 10px; }
-		.pc-total-wrap label { margin: 0; font-size: 12px; font-weight: 700; color: #6B7A8D; }
+		.pc-total-wrap label { margin: 0; font-size: 12px; font-weight: 700; color: var(--ewd-muted, #6B7A8D); }
 		#pc_total_display {
 			width: 140px;
 			height: 34px;
 			font-weight: 800;
 			font-size: 15px;
 			text-align: right;
-			color: #0A1E3D;
+			color: var(--ewd-text, #0A1E3D);
 		}
 		.pc-foot-actions { display: flex; gap: 8px; }
 	</style>

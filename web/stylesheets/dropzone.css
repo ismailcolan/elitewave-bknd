@@ -38,7 +38,7 @@
 }
 .dropzone .dz-preview,
 .dropzone-previews .dz-preview {
-  background: rgba(255,255,255,0.8);
+  background: var(--ewd-card, rgba(255,255,255,0.8));
   position: relative;
   display: inline-block;
   margin: 17px;
@@ -55,7 +55,7 @@
   width: 100px;
   height: 100px;
   position: relative;
-  background: #ebebeb;
+  background: var(--ewd-surface, #ebebeb);
   padding: 5px;
   margin-bottom: 22px;
 }
@@ -107,11 +107,11 @@
 }
 .dropzone .dz-preview .dz-success-mark,
 .dropzone-previews .dz-preview .dz-success-mark {
-  color: #8cc657;
+  color: var(--ewd-success, #8cc657);
 }
 .dropzone .dz-preview .dz-error-mark,
 .dropzone-previews .dz-preview .dz-error-mark {
-  color: #ee162d;
+  color: var(--ewd-danger, #ee162d);
 }
 .dropzone .dz-preview .dz-progress,
 .dropzone-previews .dz-preview .dz-progress {
@@ -120,7 +120,7 @@
   left: 6px;
   right: 6px;
   height: 6px;
-  background: #d7d7d7;
+  background: var(--ewd-surface3, #d7d7d7);
   display: none;
 }
 .dropzone .dz-preview .dz-progress .dz-upload,
@@ -142,9 +142,9 @@
   position: absolute;
   top: -5px;
   left: -20px;
-  background: rgba(245,245,245,0.8);
+  background: var(--ewd-surface, rgba(245,245,245,0.8));
   padding: 8px 10px;
-  color: #800;
+  color: var(--ewd-danger, #800);
   min-width: 140px;
   max-width: 500px;
   z-index: 500;
@@ -357,12 +357,12 @@
 .dropzone a.dz-remove:hover,
 .dropzone-previews a.dz-remove:hover {
   background-color: transparent;
-  color: #BBB;
+  color: var(--ewd-muted, #BBB);
 }
 
 .dropzone a.dz-remove:hover,
 .dropzone-previews a.dz-remove:hover {
-  color: #666;
+  color: var(--ewd-text2, #666);
 }
 @-moz-keyframes loading {
   0% {

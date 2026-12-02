@@ -29,7 +29,7 @@
   display: block;
   height: 5px;
   width: 5px;
-  border: 1px solid #fff;
+  border: 1px solid var(--ewd-border-light, #fff);
   border-radius: 5px;
 }
 .colorpicker-hue, .colorpicker-alpha {
@@ -44,7 +44,7 @@
   display: block;
   height: 1px;
   background: #000;
-  border-top: 1px solid #fff;
+  border-top: 1px solid var(--ewd-border-light, #fff);
   position: absolute;
   top: 0;
   left: 0;
@@ -79,7 +79,7 @@
   display: inline-block;
   border-left: 7px solid transparent;
   border-right: 7px solid transparent;
-  border-bottom: 7px solid #ccc;
+  border-bottom: 7px solid var(--ewd-border, #ccc);
   border-bottom-color: rgba(0, 0, 0, 0.2);
   position: absolute;
   top: -7px;
@@ -90,7 +90,7 @@
   display: inline-block;
   border-left: 6px solid transparent;
   border-right: 6px solid transparent;
-  border-bottom: 6px solid #ffffff;
+  border-bottom: 6px solid var(--ewd-border-light, #ffffff);
   position: absolute;
   top: -6px;
   left: 7px;

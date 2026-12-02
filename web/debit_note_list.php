@@ -42,12 +42,12 @@ if ($sum_gst_q && ($sum_row = mysqli_fetch_assoc($sum_gst_q))) {
 		.badge-final { background: #16a34a; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 11px; }
 		.badge-cancelled { background: #94a3b8; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 11px; }
 		.cn-view-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin-bottom: 16px; font-size: 13px; }
-		.cn-view-meta dt { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #64748b; margin: 0 0 4px; }
-		.cn-view-meta dd { margin: 0 0 10px; color: #021659; font-weight: 700; line-height: 1.35; }
+		.cn-view-meta dt { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ewd-muted, #64748b); margin: 0 0 4px; }
+		.cn-view-meta dd { margin: 0 0 10px; color: var(--ewd-text, #021659); font-weight: 700; line-height: 1.35; }
 		.cn-view-kpi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
-		.cn-view-kpi .kpi { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; }
-		.cn-view-kpi .kpi-label { font-size: 11px; font-weight: 600; text-transform: uppercase; color: #64748b; margin-bottom: 4px; }
-		.cn-view-kpi .kpi-value { font-size: 16px; font-weight: 700; color: #0A1E3D; }
+		.cn-view-kpi .kpi { background: var(--ewd-surface, #f8fafc); border: 1px solid var(--ewd-border, #e2e8f0); border-radius: 10px; padding: 12px 14px; }
+		.cn-view-kpi .kpi-label { font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--ewd-muted, #64748b); margin-bottom: 4px; }
+		.cn-view-kpi .kpi-value { font-size: 16px; font-weight: 700; color: var(--ewd-text, #0A1E3D); }
 		.table-scroll-wrapper {
 			overflow-x: auto;
 			-webkit-overflow-scrolling: touch;
@@ -62,8 +62,8 @@ if ($sum_gst_q && ($sum_row = mysqli_fetch_assoc($sum_gst_q))) {
 		}
 		#debit_note_list_table { font-size: 13px; margin-bottom: 0; border-collapse: collapse; width: 100% !important; }
 		#debit_note_list_table th {
-			background: var(--rail-bg, #DDE7F0) !important;
-			color: var(--ew-text, #1A2332) !important;
+			background: var(--rail-bg, var(--ewd-surface, #DDE7F0)) !important;
+			color: var(--ew-text, var(--ewd-text, #1A2332)) !important;
 			font-size: 11px;
 			font-weight: 700;
 			white-space: nowrap;
@@ -76,10 +76,10 @@ if ($sum_gst_q && ($sum_row = mysqli_fetch_assoc($sum_gst_q))) {
 			vertical-align: middle;
 			padding: 6px 6px;
 			border: none !important;
-			border-bottom: 1px solid #e9ecef !important;
-			background: #fff;
+			border-bottom: 1px solid var(--ewd-border, #e9ecef) !important;
+			background: var(--ewd-card, #fff);
 		}
-		#debit_note_list_table tbody tr:nth-child(even) td { background: #f9fafb; }
+		#debit_note_list_table tbody tr:nth-child(even) td { background: var(--ewd-surface, #f9fafb); }
 		#debit_note_list_table .num { text-align: right; white-space: nowrap; }
 		#debit_note_list_table th.col-actions,
 		#debit_note_list_table td.col-actions {
@@ -106,16 +106,16 @@ if ($sum_gst_q && ($sum_row = mysqli_fetch_assoc($sum_gst_q))) {
 			font-size: 14px;
 			line-height: 1;
 		}
-		#debit_note_list_table .col-actions .act-edit { background: #fef3c7; color: #d97706; }
-		#debit_note_list_table .col-actions .act-edit:hover { background: #fde68a; color: #b45309; }
-		#debit_note_list_table .col-actions .act-view { background: #e8edf3; color: #0A1E3D; }
-		#debit_note_list_table .col-actions .act-view:hover { background: #d5dde8; }
-		#debit_note_list_table .col-actions .act-delete { background: #fee2e2; color: #dc2626; }
-		#debit_note_list_table .col-actions .act-delete:hover { background: #fecaca; color: #b91c1c; }
-		#debit_note_list_table tr.row-cancelled td { color: #64748b; }
+		#debit_note_list_table .col-actions .act-edit { background: var(--ewd-warning-soft, #fef3c7); color: var(--ewd-warning, #d97706); }
+		#debit_note_list_table .col-actions .act-edit:hover { background: var(--ewd-warning-soft, #fde68a); color: var(--ewd-warning, #b45309); }
+		#debit_note_list_table .col-actions .act-view { background: var(--ewd-surface, #e8edf3); color: var(--ewd-text, #0A1E3D); }
+		#debit_note_list_table .col-actions .act-view:hover { background: var(--ewd-surface3, #d5dde8); }
+		#debit_note_list_table .col-actions .act-delete { background: var(--ewd-danger-soft, #fee2e2); color: var(--ewd-danger, #dc2626); }
+		#debit_note_list_table .col-actions .act-delete:hover { background: var(--ewd-danger-soft, #fecaca); color: var(--ewd-danger, #b91c1c); }
+		#debit_note_list_table tr.row-cancelled td { color: var(--ewd-muted, #64748b); }
 		table.dataTable#debit_note_list_table thead th {
-			background: var(--rail-bg, #DDE7F0) !important;
-			color: var(--ew-text, #1A2332) !important;
+			background: var(--rail-bg, var(--ewd-surface, #DDE7F0)) !important;
+			color: var(--ew-text, var(--ewd-text, #1A2332)) !important;
 			border: none !important;
 			border-bottom: 2px solid var(--panel-border, #C5D3E0) !important;
 		}

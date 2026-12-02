@@ -32,12 +32,12 @@ if ($is_edit) {
 		.billing-type-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 		.billing-type-section { margin-bottom: 10px; }
 		.billing-type-section-title {
-			font-size: 11px; font-weight: 700; color: #64748b;
+			font-size: 11px; font-weight: 700; color: var(--ewd-muted, #64748b);
 			text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px;
 		}
 		.billing-type-group label {
-			margin: 0; padding: 6px 14px; border: 1px solid #D8DDE5; border-radius: 20px;
-			font-size: 12px; font-weight: 600; cursor: pointer; background: #fff; color: #334155;
+			margin: 0; padding: 6px 14px; border: 1px solid var(--ewd-border, #D8DDE5); border-radius: 20px;
+			font-size: 12px; font-weight: 600; cursor: pointer; background: var(--ewd-card, #fff); color: var(--ewd-link, #334155);
 		}
 		.billing-type-group input { display: none; }
 		.billing-type-group input:checked + span,

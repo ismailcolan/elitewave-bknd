@@ -43,7 +43,7 @@ if ($is_edit) {
     <style>
         .gst-auto-hint {
             font-size: 11px;
-            color: #777;
+            color: var(--ewd-muted, #777);
             margin-top: 4px;
         }
 

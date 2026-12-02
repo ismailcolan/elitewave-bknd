@@ -19,7 +19,7 @@ if (!$is_driver) {
 		.pod-upload-hints {
 			margin-top: 10px;
 			font-size: 12px;
-			color: var(--ew-text-muted, #6B7A8D);
+			color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D));
 			line-height: 1.5;
 		}
 	</style>

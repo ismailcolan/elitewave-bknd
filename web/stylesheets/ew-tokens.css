@@ -1,0 +1,641 @@
+/*
+ * EliteWave360 colour modes (ew-tokens.css)
+ * Source: EW360 Colour Modes palette. Loaded first by include/css_js.php on every page.
+ *
+ * Light: only NEW token names are defined here, so every existing page keeps its current look.
+ *        Existing names (--ew-text, --ew-border, --rail-bg ...) still come from header.php, menu.php, etc.
+ * Dark:  <html data-ew-theme="<mode>" class="dark-theme"> on every signed-in app page (see include/ew_theme_boot.php).
+ *        Brand fills (--ew-primary, --ew-accent) stay the same in every mode; dark-mode buttons that
+ *        need a light fill use --ew-btn-primary-bg / --ew-on-primary.
+ */
+
+:root {
+  /* Surfaces */
+  --ew-surface-2: #F5F7FB;
+  --ew-surface-sunken: #E9EDF3;
+  /* Text and links */
+  --ew-link: #06416F;
+  --ew-accent-text: #C20F1A;
+  /* Focus and inputs */
+  --ew-focus: #0A8FB0;
+  --ew-input-bg: #FFFFFF;
+  --ew-input-border: #CBD5E1;
+  /* Buttons (new components) */
+  --ew-btn-primary-bg: #06416F;
+  --ew-primary-hover: #042C4A;
+  --ew-on-primary: #FFFFFF;
+  --ew-btn-accent-bg: #DD111E;
+  --ew-btn-accent-hover: #B80E19;
+  --ew-on-accent: #FFFFFF;
+  /* Status */
+  --ew-success: #15803D;
+  --ew-success-soft: #DCFCE7;
+  --ew-warning: #B45309;
+  --ew-warning-soft: #FEF3C7;
+  --ew-danger: #B91C1C;
+  --ew-danger-soft: #FEE2E2;
+  --ew-info: #1D4ED8;
+  --ew-info-soft: #DBEAFE;
+  /* Header and menu */
+  --ew-topbar-bg: #DDE7F0;
+  --ew-topbar-border: #B8C9DA;
+  --rail-active-bg: #C4D6E8;
+  /* Tables */
+  --ew-table-head-bg: #F5F7FB;
+  --ew-row-hover: #F1F5F9;
+  --ew-row-selected: #E0F2F7;
+  /* Transport modes */
+  --ew-mode-road: #0A8FB0;
+  --ew-mode-rail: #D9600A;
+  --ew-mode-air: #6D5BD0;
+  --ew-overlay: rgba(10,30,61,.45);
+  --ew-topbar-glass: rgba(221,231,240,.62);
+}
+
+/* Navy Night · Dark · brand */
+html.dark-theme[data-ew-theme="navy-night"] {
+  color-scheme: dark;
+  /* Existing names (overrides the light values) */
+  --ew-page-bg: #0B1220;
+  --ew-card-bg: #121C2E;
+  --ew-text: #E8EEF6;
+  --ew-text-secondary: #B8C5D6;
+  --ew-text-muted: #8FA3BC;
+  --ew-border: #2A3A52;
+  --ew-border-light: #243044;
+  --ew-navy: #7EC8E8;
+  --ew-navy-light: #A5D8F0;
+  --ew-navy-deep: #042C4A;
+  --ew-primary-light: #1A2840;
+  --rail-bg: #0A1628;
+  --rail-hover-bg: #152238;
+  --panel-bg: #0E1829;
+  --panel-head-bg: #0A1424;
+  --panel-link-hover: #1A2840;
+  --panel-border: #2A3A52;
+  --rail-panel-divider: #2A3A52;
+  --ew-shadow: 0 4px 16px rgba(0,0,0,.35);
+  /* Surfaces */
+  --ew-surface-2: #172338;
+  --ew-surface-sunken: #0E1626;
+  /* Text and links */
+  --ew-link: #7EC8E8;
+  --ew-accent-text: #FF7A82;
+  /* Focus and inputs */
+  --ew-focus: #5CC8E6;
+  --ew-input-bg: #0F172A;
+  --ew-input-border: #3D4F6A;
+  /* Buttons (new components) */
+  --ew-btn-primary-bg: #7EC8E8;
+  --ew-primary-hover: #A5D8F0;
+  --ew-on-primary: #04223A;
+  --ew-btn-accent-bg: #D42A35;
+  --ew-btn-accent-hover: #E5343F;
+  --ew-on-accent: #FFFFFF;
+  /* Status */
+  --ew-success: #4ADE80;
+  --ew-success-soft: #12301F;
+  --ew-warning: #FBBF24;
+  --ew-warning-soft: #3A2A0C;
+  --ew-danger: #F87171;
+  --ew-danger-soft: #3B1618;
+  --ew-info: #93C5FD;
+  --ew-info-soft: #172A4D;
+  /* Header and menu */
+  --ew-topbar-bg: #0E1829;
+  --ew-topbar-border: #2A3A52;
+  --rail-active-bg: #1E3A5F;
+  /* Tables */
+  --ew-table-head-bg: #152035;
+  --ew-row-hover: #1E2D45;
+  --ew-row-selected: #12364A;
+  /* Transport modes */
+  --ew-mode-road: #3DB8D6;
+  --ew-mode-rail: #F59E4B;
+  --ew-mode-air: #A99BF2;
+  --ew-overlay: rgba(2,6,14,.62);
+  --ew-topbar-glass: rgba(10,20,36,.94);
+  /* Dark-only roles: converted stylesheets use var(--ewd-*, <original colour>) */
+  --ewd-card: #121C2E;
+  --ewd-surface: #172338;
+  --ewd-surface3: #1E2D45;
+  --ewd-text: #E8EEF6;
+  --ewd-text2: #B8C5D6;
+  --ewd-muted: #8FA3BC;
+  --ewd-link: #7EC8E8;
+  --ewd-border: #2A3A52;
+  --ewd-border-light: #243044;
+  --ewd-danger: #F87171;
+  --ewd-warning: #FBBF24;
+  --ewd-success: #4ADE80;
+  --ewd-info: #93C5FD;
+  --ewd-violet: #A99BF2;
+  --ewd-danger-soft: #3B1618;
+  --ewd-warning-soft: #3A2A0C;
+  --ewd-success-soft: #12301F;
+  --ewd-info-soft: #172A4D;
+}
+
+/* Graphite · Dark · neutral */
+html.dark-theme[data-ew-theme="graphite"] {
+  color-scheme: dark;
+  /* Existing names (overrides the light values) */
+  --ew-page-bg: #121314;
+  --ew-card-bg: #1B1C1E;
+  --ew-text: #ECEDEE;
+  --ew-text-secondary: #C2C5CA;
+  --ew-text-muted: #969AA1;
+  --ew-border: #34363A;
+  --ew-border-light: #2A2C2F;
+  --ew-navy: #8FB8DE;
+  --ew-navy-light: #B0CDEA;
+  --ew-navy-deep: #22303D;
+  --ew-primary-light: #22303D;
+  --rail-bg: #161718;
+  --rail-hover-bg: #222326;
+  --panel-bg: #191A1C;
+  --panel-head-bg: #141516;
+  --panel-link-hover: #26282B;
+  --panel-border: #303236;
+  --rail-panel-divider: #303236;
+  --ew-shadow: 0 4px 16px rgba(0,0,0,.4);
+  /* Surfaces */
+  --ew-surface-2: #232427;
+  --ew-surface-sunken: #0E0F10;
+  /* Text and links */
+  --ew-link: #8FB8DE;
+  --ew-accent-text: #F57880;
+  /* Focus and inputs */
+  --ew-focus: #8FB8DE;
+  --ew-input-bg: #151617;
+  --ew-input-border: #3A3D42;
+  /* Buttons (new components) */
+  --ew-btn-primary-bg: #8FB8DE;
+  --ew-primary-hover: #B0CDEA;
+  --ew-on-primary: #0B1A28;
+  --ew-btn-accent-bg: #CC2E38;
+  --ew-btn-accent-hover: #DA3A44;
+  --ew-on-accent: #FFFFFF;
+  /* Status */
+  --ew-success: #5CD38A;
+  --ew-success-soft: #17301F;
+  --ew-warning: #F0B44C;
+  --ew-warning-soft: #36290F;
+  --ew-danger: #F47174;
+  --ew-danger-soft: #3A1A1B;
+  --ew-info: #8AB4F8;
+  --ew-info-soft: #1C2A42;
+  /* Header and menu */
+  --ew-topbar-bg: #161718;
+  --ew-topbar-border: #303236;
+  --rail-active-bg: #2B3440;
+  /* Tables */
+  --ew-table-head-bg: #202124;
+  --ew-row-hover: #25272A;
+  --ew-row-selected: #1E3340;
+  /* Transport modes */
+  --ew-mode-road: #4FC3D9;
+  --ew-mode-rail: #F0A04B;
+  --ew-mode-air: #B3A5F5;
+  --ew-overlay: rgba(0,0,0,.6);
+  --ew-topbar-glass: rgba(22,23,24,.92);
+  /* Dark-only roles: converted stylesheets use var(--ewd-*, <original colour>) */
+  --ewd-card: #1B1C1E;
+  --ewd-surface: #232427;
+  --ewd-surface3: #25272A;
+  --ewd-text: #ECEDEE;
+  --ewd-text2: #C2C5CA;
+  --ewd-muted: #969AA1;
+  --ewd-link: #8FB8DE;
+  --ewd-border: #34363A;
+  --ewd-border-light: #2A2C2F;
+  --ewd-danger: #F47174;
+  --ewd-warning: #F0B44C;
+  --ewd-success: #5CD38A;
+  --ewd-info: #8AB4F8;
+  --ewd-violet: #B3A5F5;
+  --ewd-danger-soft: #3A1A1B;
+  --ewd-warning-soft: #36290F;
+  --ewd-success-soft: #17301F;
+  --ewd-info-soft: #1C2A42;
+}
+
+/* Midnight · Dark · OLED black */
+html.dark-theme[data-ew-theme="midnight"] {
+  color-scheme: dark;
+  /* Existing names (overrides the light values) */
+  --ew-page-bg: #000000;
+  --ew-card-bg: #0B0D10;
+  --ew-text: #F2F5F9;
+  --ew-text-secondary: #C3CCD8;
+  --ew-text-muted: #8F9CAD;
+  --ew-border: #222832;
+  --ew-border-light: #171C23;
+  --ew-navy: #6CC4F0;
+  --ew-navy-light: #9AD7F5;
+  --ew-navy-deep: #0D2534;
+  --ew-primary-light: #0D2534;
+  --rail-bg: #000000;
+  --rail-hover-bg: #0F1318;
+  --panel-bg: #05070A;
+  --panel-head-bg: #000000;
+  --panel-link-hover: #11161D;
+  --panel-border: #1E242D;
+  --rail-panel-divider: #1E242D;
+  --ew-shadow: 0 0 0 1px #1E242D;
+  /* Surfaces */
+  --ew-surface-2: #12151A;
+  --ew-surface-sunken: #000000;
+  /* Text and links */
+  --ew-link: #6CC4F0;
+  --ew-accent-text: #FF6670;
+  /* Focus and inputs */
+  --ew-focus: #6CC4F0;
+  --ew-input-bg: #05070A;
+  --ew-input-border: #2A313C;
+  /* Buttons (new components) */
+  --ew-btn-primary-bg: #6CC4F0;
+  --ew-primary-hover: #9AD7F5;
+  --ew-on-primary: #001827;
+  --ew-btn-accent-bg: #E5232F;
+  --ew-btn-accent-hover: #F0434E;
+  --ew-on-accent: #FFFFFF;
+  /* Status */
+  --ew-success: #34D399;
+  --ew-success-soft: #062619;
+  --ew-warning: #FACC15;
+  --ew-warning-soft: #2A2200;
+  --ew-danger: #FF6B6B;
+  --ew-danger-soft: #2E0B0B;
+  --ew-info: #7DB7FF;
+  --ew-info-soft: #0C1D36;
+  /* Header and menu */
+  --ew-topbar-bg: #05070A;
+  --ew-topbar-border: #1E242D;
+  --rail-active-bg: #0F2636;
+  /* Tables */
+  --ew-table-head-bg: #0D1014;
+  --ew-row-hover: #12161C;
+  --ew-row-selected: #0A2A3A;
+  /* Transport modes */
+  --ew-mode-road: #22D3EE;
+  --ew-mode-rail: #FB923C;
+  --ew-mode-air: #A78BFA;
+  --ew-overlay: rgba(0,0,0,.75);
+  --ew-topbar-glass: rgba(5,7,10,.94);
+  /* Dark-only roles: converted stylesheets use var(--ewd-*, <original colour>) */
+  --ewd-card: #0B0D10;
+  --ewd-surface: #12151A;
+  --ewd-surface3: #12161C;
+  --ewd-text: #F2F5F9;
+  --ewd-text2: #C3CCD8;
+  --ewd-muted: #8F9CAD;
+  --ewd-link: #6CC4F0;
+  --ewd-border: #222832;
+  --ewd-border-light: #171C23;
+  --ewd-danger: #FF6B6B;
+  --ewd-warning: #FACC15;
+  --ewd-success: #34D399;
+  --ewd-info: #7DB7FF;
+  --ewd-violet: #A78BFA;
+  --ewd-danger-soft: #2E0B0B;
+  --ewd-warning-soft: #2A2200;
+  --ewd-success-soft: #062619;
+  --ewd-info-soft: #0C1D36;
+}
+
+/* Dusk · Dark · soft */
+html.dark-theme[data-ew-theme="dusk"] {
+  color-scheme: dark;
+  /* Existing names (overrides the light values) */
+  --ew-page-bg: #1E2533;
+  --ew-card-bg: #262E3E;
+  --ew-text: #E2E7EF;
+  --ew-text-secondary: #BBC4D2;
+  --ew-text-muted: #9AA7BA;
+  --ew-border: #3A4559;
+  --ew-border-light: #323C4F;
+  --ew-navy: #8EC5E0;
+  --ew-navy-light: #AED6EA;
+  --ew-navy-deep: #2A3E52;
+  --ew-primary-light: #2A3E52;
+  --rail-bg: #1A2130;
+  --rail-hover-bg: #283144;
+  --panel-bg: #212938;
+  --panel-head-bg: #1C2331;
+  --panel-link-hover: #2C3648;
+  --panel-border: #39445A;
+  --rail-panel-divider: #39445A;
+  --ew-shadow: 0 4px 16px rgba(8,12,20,.35);
+  /* Surfaces */
+  --ew-surface-2: #2D3647;
+  --ew-surface-sunken: #1A2030;
+  /* Text and links */
+  --ew-link: #8EC5E0;
+  --ew-accent-text: #F58E95;
+  /* Focus and inputs */
+  --ew-focus: #8EC5E0;
+  --ew-input-bg: #222A39;
+  --ew-input-border: #4A5770;
+  /* Buttons (new components) */
+  --ew-btn-primary-bg: #8EC5E0;
+  --ew-primary-hover: #AED6EA;
+  --ew-on-primary: #0D2333;
+  --ew-btn-accent-bg: #D63A44;
+  --ew-btn-accent-hover: #E0545D;
+  --ew-on-accent: #FFFFFF;
+  /* Status */
+  --ew-success: #6FCF97;
+  --ew-success-soft: #24402F;
+  --ew-warning: #E9B65C;
+  --ew-warning-soft: #45391F;
+  --ew-danger: #F08A8A;
+  --ew-danger-soft: #4A2A2E;
+  --ew-info: #93B7F0;
+  --ew-info-soft: #2A3756;
+  /* Header and menu */
+  --ew-topbar-bg: #212938;
+  --ew-topbar-border: #39445A;
+  --rail-active-bg: #2E4660;
+  /* Tables */
+  --ew-table-head-bg: #2B3444;
+  --ew-row-hover: #2F394B;
+  --ew-row-selected: #2A4558;
+  /* Transport modes */
+  --ew-mode-road: #5CC5DA;
+  --ew-mode-rail: #EFA25F;
+  --ew-mode-air: #B2A6EE;
+  --ew-overlay: rgba(10,14,22,.6);
+  --ew-topbar-glass: rgba(33,41,56,.92);
+  /* Dark-only roles: converted stylesheets use var(--ewd-*, <original colour>) */
+  --ewd-card: #262E3E;
+  --ewd-surface: #2D3647;
+  --ewd-surface3: #2F394B;
+  --ewd-text: #E2E7EF;
+  --ewd-text2: #BBC4D2;
+  --ewd-muted: #9AA7BA;
+  --ewd-link: #8EC5E0;
+  --ewd-border: #3A4559;
+  --ewd-border-light: #323C4F;
+  --ewd-danger: #F08A8A;
+  --ewd-warning: #E9B65C;
+  --ewd-success: #6FCF97;
+  --ewd-info: #93B7F0;
+  --ewd-violet: #B2A6EE;
+  --ewd-danger-soft: #4A2A2E;
+  --ewd-warning-soft: #45391F;
+  --ewd-success-soft: #24402F;
+  --ewd-info-soft: #2A3756;
+}
+
+/* High Contrast · Dark · accessibility */
+html.dark-theme[data-ew-theme="contrast"] {
+  color-scheme: dark;
+  /* Existing names (overrides the light values) */
+  --ew-page-bg: #000000;
+  --ew-card-bg: #0A0A0A;
+  --ew-text: #FFFFFF;
+  --ew-text-secondary: #EDEDED;
+  --ew-text-muted: #D0D0D0;
+  --ew-border: #8A8A8A;
+  --ew-border-light: #5C5C5C;
+  --ew-navy: #7FD4FF;
+  --ew-navy-light: #B3E6FF;
+  --ew-navy-deep: #002A3D;
+  --ew-primary-light: #002A3D;
+  --rail-bg: #000000;
+  --rail-hover-bg: #1F1F1F;
+  --panel-bg: #000000;
+  --panel-head-bg: #000000;
+  --panel-link-hover: #1F1F1F;
+  --panel-border: #8A8A8A;
+  --rail-panel-divider: #8A8A8A;
+  --ew-shadow: 0 0 0 1px #8A8A8A;
+  /* Surfaces */
+  --ew-surface-2: #141414;
+  --ew-surface-sunken: #000000;
+  /* Text and links */
+  --ew-link: #7FD4FF;
+  --ew-accent-text: #FF8A92;
+  /* Focus and inputs */
+  --ew-focus: #FFD54A;
+  --ew-input-bg: #000000;
+  --ew-input-border: #BDBDBD;
+  /* Buttons (new components) */
+  --ew-btn-primary-bg: #7FD4FF;
+  --ew-primary-hover: #B3E6FF;
+  --ew-on-primary: #000000;
+  --ew-btn-accent-bg: #FF5A64;
+  --ew-btn-accent-hover: #FF8A92;
+  --ew-on-accent: #000000;
+  /* Status */
+  --ew-success: #6EE7A0;
+  --ew-success-soft: #00351A;
+  --ew-warning: #FFD54A;
+  --ew-warning-soft: #3A2E00;
+  --ew-danger: #FF8C8C;
+  --ew-danger-soft: #400000;
+  --ew-info: #9CC8FF;
+  --ew-info-soft: #001E40;
+  /* Header and menu */
+  --ew-topbar-bg: #000000;
+  --ew-topbar-border: #8A8A8A;
+  --rail-active-bg: #003049;
+  /* Tables */
+  --ew-table-head-bg: #1A1A1A;
+  --ew-row-hover: #1F1F1F;
+  --ew-row-selected: #003049;
+  /* Transport modes */
+  --ew-mode-road: #5EEAD4;
+  --ew-mode-rail: #FFB066;
+  --ew-mode-air: #C4B5FD;
+  --ew-overlay: rgba(0,0,0,.85);
+  --ew-topbar-glass: #000000;
+  /* Dark-only roles: converted stylesheets use var(--ewd-*, <original colour>) */
+  --ewd-card: #0A0A0A;
+  --ewd-surface: #141414;
+  --ewd-surface3: #1F1F1F;
+  --ewd-text: #FFFFFF;
+  --ewd-text2: #EDEDED;
+  --ewd-muted: #D0D0D0;
+  --ewd-link: #7FD4FF;
+  --ewd-border: #8A8A8A;
+  --ewd-border-light: #5C5C5C;
+  --ewd-danger: #FF8C8C;
+  --ewd-warning: #FFD54A;
+  --ewd-success: #6EE7A0;
+  --ewd-info: #9CC8FF;
+  --ewd-violet: #C4B5FD;
+  --ewd-danger-soft: #400000;
+  --ewd-warning-soft: #3A2E00;
+  --ewd-success-soft: #00351A;
+  --ewd-info-soft: #001E40;
+}
+
+/* System: follows the computer. The head script only adds .dark-theme when the OS is dark. */
+html.dark-theme[data-ew-theme="system"] {
+  color-scheme: dark;
+  /* Existing names (overrides the light values) */
+  --ew-page-bg: #0B1220;
+  --ew-card-bg: #121C2E;
+  --ew-text: #E8EEF6;
+  --ew-text-secondary: #B8C5D6;
+  --ew-text-muted: #8FA3BC;
+  --ew-border: #2A3A52;
+  --ew-border-light: #243044;
+  --ew-navy: #7EC8E8;
+  --ew-navy-light: #A5D8F0;
+  --ew-navy-deep: #042C4A;
+  --ew-primary-light: #1A2840;
+  --rail-bg: #0A1628;
+  --rail-hover-bg: #152238;
+  --panel-bg: #0E1829;
+  --panel-head-bg: #0A1424;
+  --panel-link-hover: #1A2840;
+  --panel-border: #2A3A52;
+  --rail-panel-divider: #2A3A52;
+  --ew-shadow: 0 4px 16px rgba(0,0,0,.35);
+  /* Surfaces */
+  --ew-surface-2: #172338;
+  --ew-surface-sunken: #0E1626;
+  /* Text and links */
+  --ew-link: #7EC8E8;
+  --ew-accent-text: #FF7A82;
+  /* Focus and inputs */
+  --ew-focus: #5CC8E6;
+  --ew-input-bg: #0F172A;
+  --ew-input-border: #3D4F6A;
+  /* Buttons (new components) */
+  --ew-btn-primary-bg: #7EC8E8;
+  --ew-primary-hover: #A5D8F0;
+  --ew-on-primary: #04223A;
+  --ew-btn-accent-bg: #D42A35;
+  --ew-btn-accent-hover: #E5343F;
+  --ew-on-accent: #FFFFFF;
+  /* Status */
+  --ew-success: #4ADE80;
+  --ew-success-soft: #12301F;
+  --ew-warning: #FBBF24;
+  --ew-warning-soft: #3A2A0C;
+  --ew-danger: #F87171;
+  --ew-danger-soft: #3B1618;
+  --ew-info: #93C5FD;
+  --ew-info-soft: #172A4D;
+  /* Header and menu */
+  --ew-topbar-bg: #0E1829;
+  --ew-topbar-border: #2A3A52;
+  --rail-active-bg: #1E3A5F;
+  /* Tables */
+  --ew-table-head-bg: #152035;
+  --ew-row-hover: #1E2D45;
+  --ew-row-selected: #12364A;
+  /* Transport modes */
+  --ew-mode-road: #3DB8D6;
+  --ew-mode-rail: #F59E4B;
+  --ew-mode-air: #A99BF2;
+  --ew-overlay: rgba(2,6,14,.62);
+  --ew-topbar-glass: rgba(10,20,36,.94);
+  /* Dark-only roles: converted stylesheets use var(--ewd-*, <original colour>) */
+  --ewd-card: #121C2E;
+  --ewd-surface: #172338;
+  --ewd-surface3: #1E2D45;
+  --ewd-text: #E8EEF6;
+  --ewd-text2: #B8C5D6;
+  --ewd-muted: #8FA3BC;
+  --ewd-link: #7EC8E8;
+  --ewd-border: #2A3A52;
+  --ewd-border-light: #243044;
+  --ewd-danger: #F87171;
+  --ewd-warning: #FBBF24;
+  --ewd-success: #4ADE80;
+  --ewd-info: #93C5FD;
+  --ewd-violet: #A99BF2;
+  --ewd-danger-soft: #3B1618;
+  --ewd-warning-soft: #3A2A0C;
+  --ewd-success-soft: #12301F;
+  --ewd-info-soft: #172A4D;
+}
+
+/* Plain .dark-theme without a mode (safety net) = Navy Night */
+html.dark-theme:not([data-ew-theme]) {
+  color-scheme: dark;
+  /* Existing names (overrides the light values) */
+  --ew-page-bg: #0B1220;
+  --ew-card-bg: #121C2E;
+  --ew-text: #E8EEF6;
+  --ew-text-secondary: #B8C5D6;
+  --ew-text-muted: #8FA3BC;
+  --ew-border: #2A3A52;
+  --ew-border-light: #243044;
+  --ew-navy: #7EC8E8;
+  --ew-navy-light: #A5D8F0;
+  --ew-navy-deep: #042C4A;
+  --ew-primary-light: #1A2840;
+  --rail-bg: #0A1628;
+  --rail-hover-bg: #152238;
+  --panel-bg: #0E1829;
+  --panel-head-bg: #0A1424;
+  --panel-link-hover: #1A2840;
+  --panel-border: #2A3A52;
+  --rail-panel-divider: #2A3A52;
+  --ew-shadow: 0 4px 16px rgba(0,0,0,.35);
+  /* Surfaces */
+  --ew-surface-2: #172338;
+  --ew-surface-sunken: #0E1626;
+  /* Text and links */
+  --ew-link: #7EC8E8;
+  --ew-accent-text: #FF7A82;
+  /* Focus and inputs */
+  --ew-focus: #5CC8E6;
+  --ew-input-bg: #0F172A;
+  --ew-input-border: #3D4F6A;
+  /* Buttons (new components) */
+  --ew-btn-primary-bg: #7EC8E8;
+  --ew-primary-hover: #A5D8F0;
+  --ew-on-primary: #04223A;
+  --ew-btn-accent-bg: #D42A35;
+  --ew-btn-accent-hover: #E5343F;
+  --ew-on-accent: #FFFFFF;
+  /* Status */
+  --ew-success: #4ADE80;
+  --ew-success-soft: #12301F;
+  --ew-warning: #FBBF24;
+  --ew-warning-soft: #3A2A0C;
+  --ew-danger: #F87171;
+  --ew-danger-soft: #3B1618;
+  --ew-info: #93C5FD;
+  --ew-info-soft: #172A4D;
+  /* Header and menu */
+  --ew-topbar-bg: #0E1829;
+  --ew-topbar-border: #2A3A52;
+  --rail-active-bg: #1E3A5F;
+  /* Tables */
+  --ew-table-head-bg: #152035;
+  --ew-row-hover: #1E2D45;
+  --ew-row-selected: #12364A;
+  /* Transport modes */
+  --ew-mode-road: #3DB8D6;
+  --ew-mode-rail: #F59E4B;
+  --ew-mode-air: #A99BF2;
+  --ew-overlay: rgba(2,6,14,.62);
+  --ew-topbar-glass: rgba(10,20,36,.94);
+  /* Dark-only roles: converted stylesheets use var(--ewd-*, <original colour>) */
+  --ewd-card: #121C2E;
+  --ewd-surface: #172338;
+  --ewd-surface3: #1E2D45;
+  --ewd-text: #E8EEF6;
+  --ewd-text2: #B8C5D6;
+  --ewd-muted: #8FA3BC;
+  --ewd-link: #7EC8E8;
+  --ewd-border: #2A3A52;
+  --ewd-border-light: #243044;
+  --ewd-danger: #F87171;
+  --ewd-warning: #FBBF24;
+  --ewd-success: #4ADE80;
+  --ewd-info: #93C5FD;
+  --ewd-violet: #A99BF2;
+  --ewd-danger-soft: #3B1618;
+  --ewd-warning-soft: #3A2A0C;
+  --ewd-success-soft: #12301F;
+  --ewd-info-soft: #172A4D;
+}

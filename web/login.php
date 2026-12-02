@@ -30,17 +30,17 @@ if (isset($_COOKIE['persistID'])) {
   :root{
     --blue:#0A6EF5;
     --blue-hover:#0858C7;
-    --blue-soft:#D9E8FA;
+    --blue-soft:var(--ewd-info-soft, #D9E8FA);
     --red:#C8232A;
-    --ink:#111827;
-    --muted:#64748B;
+    --ink:var(--ewd-text, #111827);
+    --muted:var(--ewd-muted, #64748B);
     --line:#CBD5E1;
     --error:#D8455A;
-    --error-bg:#FCEAEC;
+    --error-bg:var(--ewd-surface, #FCEAEC);
     --success:#1D9E75;
-    --success-bg:#E8F8F1;
+    --success-bg:var(--ewd-surface, #E8F8F1);
     --glass-fill:rgba(255,255,255,0.5);
-    --glass-border:rgba(255,255,255,0.92);
+    --glass-border:var(--ewd-border-light, rgba(255,255,255,0.92));
     --glass-outer:rgba(255,255,255,0.38);
     --glass-highlight:rgba(255,255,255,0.98);
     /* Outer glass ring + light lift (no heavy drop shade) */
@@ -50,7 +50,7 @@ if (isset($_COOKIE['persistID'])) {
       0 8px 24px rgba(15,23,42,0.06),
       inset 0 1px 0 var(--glass-highlight),
       inset 1px 0 0 rgba(255,255,255,0.45);
-    --label-ink:#0F172A;
+    --label-ink:var(--ewd-text, #0F172A);
   }
 
   *, *::before, *::after{ box-sizing:border-box; margin:0; padding:0; }
@@ -220,7 +220,7 @@ if (isset($_COOKIE['persistID'])) {
 
   .subtitle{
     font-size:12.5px;
-    color:#475569;
+    color:var(--ewd-text2, #475569);
     text-align:left;
     margin:0;
     line-height:1.55;
@@ -248,7 +248,7 @@ if (isset($_COOKIE['persistID'])) {
     left:14px;
     top:50%;
     transform:translateY(-50%);
-    color:#475569;
+    color:var(--ewd-text2, #475569);
     pointer-events:none;
     z-index:1;
   }
@@ -267,8 +267,8 @@ if (isset($_COOKIE['persistID'])) {
     height:46px;
     padding:0 44px 0 42px;
     border-radius:10px;
-    border:1px solid rgba(255,255,255,0.65);
-    background:#fff;
+    border:1px solid var(--ewd-border-light, rgba(255,255,255,0.65));
+    background:var(--ewd-card, #fff);
     color:var(--ink);
     font-size:14px;
     font-family:'Inter', sans-serif;
@@ -278,11 +278,11 @@ if (isset($_COOKIE['persistID'])) {
 
   .input.input-password input{ padding-right:46px; }
 
-  .input input::placeholder{ color:#94A3B8; }
+  .input input::placeholder{ color:var(--ewd-muted, #94A3B8); }
 
   .input input:focus{
     border-color:var(--blue);
-    background:rgba(255,255,255,0.95);
+    background:var(--ewd-card, rgba(255,255,255,0.95));
     box-shadow:0 0 0 3px rgba(10,110,245,0.15);
   }
 
@@ -300,7 +300,7 @@ if (isset($_COOKIE['persistID'])) {
     height:32px;
     border:none;
     background:transparent;
-    color:#94A3B8;
+    color:var(--ewd-muted, #94A3B8);
     cursor:pointer;
     display:flex;
     align-items:center;
@@ -405,7 +405,7 @@ if (isset($_COOKIE['persistID'])) {
     height:46px;
     border:1px solid rgba(203,213,225,0.9);
     border-radius:10px;
-    background:rgba(255,255,255,0.92);
+    background:var(--ewd-card, rgba(255,255,255,0.92));
     backdrop-filter:blur(10px);
     -webkit-backdrop-filter:blur(10px);
     color:var(--ink);
@@ -419,16 +419,16 @@ if (isset($_COOKIE['persistID'])) {
     gap:10px;
   }
 
-  .btn-microsoft:hover{ background:rgba(255,255,255,0.72); }
+  .btn-microsoft:hover{ background:var(--ewd-card, rgba(255,255,255,0.72)); }
 
   .support-box{
     margin-top:18px;
     padding:12px 12px;
     border-radius:12px;
-    background:linear-gradient(145deg, rgba(255,255,255,0.62) 0%, rgba(217,232,250,0.45) 100%);
+    background:linear-gradient(145deg, var(--ewd-card, rgba(255,255,255,0.62)) 0%, rgba(217,232,250,0.45) 100%);
     backdrop-filter:blur(16px) saturate(1.25);
     -webkit-backdrop-filter:blur(16px) saturate(1.25);
-    border:1px solid rgba(255,255,255,0.72);
+    border:1px solid var(--ewd-border-light, rgba(255,255,255,0.72));
     box-shadow:
       0 0 0 1px rgba(255,255,255,0.28),
       inset 0 1px 0 rgba(255,255,255,0.75);
@@ -442,7 +442,7 @@ if (isset($_COOKIE['persistID'])) {
     width:36px;
     height:36px;
     border-radius:8px;
-    background:rgba(255,255,255,0.85);
+    background:var(--ewd-card, rgba(255,255,255,0.85));
     color:var(--blue);
     display:flex;
     align-items:center;
@@ -476,7 +476,7 @@ if (isset($_COOKIE['persistID'])) {
     padding:0 12px;
     border-radius:7px;
     border:1px solid rgba(255,255,255,0.55);
-    background:rgba(255,255,255,0.75);
+    background:var(--ewd-card, rgba(255,255,255,0.75));
     backdrop-filter:blur(8px);
     color:var(--blue);
     font-size:12px;
@@ -491,12 +491,12 @@ if (isset($_COOKIE['persistID'])) {
     border-top:1px solid rgba(148,163,184,0.35);
     text-align:center;
     font-size:12px;
-    color:#64748B;
+    color:var(--ewd-muted, #64748B);
     line-height:1.65;
   }
 
   .login-page-footer a{
-    color:#475569;
+    color:var(--ewd-text2, #475569);
     text-decoration:none;
     font-weight:600;
     font-size:12px;
@@ -516,7 +516,7 @@ if (isset($_COOKIE['persistID'])) {
   .footer-copy{
     display:block;
     font-size:11.5px;
-    color:#64748B;
+    color:var(--ewd-muted, #64748B);
   }
 
   /* Tablet landscape & small laptop — keep side card, tune banner + ticker */
@@ -592,7 +592,7 @@ if (isset($_COOKIE['persistID'])) {
       flex:1;
       justify-content:center;
       padding:20px 20px max(28px, env(safe-area-inset-bottom));
-      background:linear-gradient(180deg, #e8eef6 0%, #f1f5f9 28%, #f8fafc 100%);
+      background:linear-gradient(180deg, var(--ewd-surface, #e8eef6) 0%, var(--ewd-surface, #f1f5f9) 28%, var(--ewd-surface, #f8fafc) 100%);
     }
 
     .glass-card{

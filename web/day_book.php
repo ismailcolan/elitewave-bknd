@@ -20,9 +20,9 @@ $voucher_types = day_book_voucher_type_options();
 			font-weight: 600;
 			font-size: 13px;
 			margin-bottom: 6px;
-			color: #333;
+			color: var(--ewd-text, #333);
 		}
-		.required-star { color: #DD111E; font-weight: bold; }
+		.required-star { color: var(--ewd-danger, #DD111E); font-weight: bold; }
 		.table-scroll-wrapper {
 			overflow-x: auto;
 			overflow-y: visible;
@@ -30,8 +30,8 @@ $voucher_types = day_book_voucher_type_options();
 		}
 		#day_book_table { min-width: 1100px; }
 		#day_book_table th {
-			background: var(--rail-bg, #DDE7F0);
-			color: var(--ew-text, #1A2332);
+			background: var(--rail-bg, var(--ewd-surface, #DDE7F0));
+			color: var(--ew-text, var(--ewd-text, #1A2332));
 			font-size: 11px;
 			font-weight: 700;
 			white-space: nowrap;
@@ -46,7 +46,7 @@ $voucher_types = day_book_voucher_type_options();
 		#day_book_table .num { text-align: right !important; }
 		#day_book_table tfoot td.num { text-align: right !important; }
 		#day_book_table tfoot td {
-			background: #F4F7FB;
+			background: var(--ewd-surface, #F4F7FB);
 			border-top: 2px solid var(--panel-border, #C5D3E0);
 			font-weight: 700;
 		}
@@ -55,7 +55,7 @@ $voucher_types = day_book_voucher_type_options();
 		.ew-page-v2 .report-count {
 			font-size: 13px;
 			font-weight: 600;
-			color: #64748B;
+			color: var(--ewd-muted, #64748B);
 		}
 		.ew-page-v2--mis-report .ew-mis-filter-grid.daybook-filter-grid {
 			grid-template-columns: minmax(140px, 1fr) minmax(140px, 1fr) minmax(180px, 1.2fr);

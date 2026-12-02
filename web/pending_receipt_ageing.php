@@ -22,9 +22,9 @@ $customers_q = mysqli_query($conn, 'SELECT client_id, client_company_name FROM c
 			font-weight: 600;
 			font-size: 13px;
 			margin-bottom: 6px;
-			color: #333;
+			color: var(--ewd-text, #333);
 		}
-		.required-star { color: #DD111E; font-weight: bold; }
+		.required-star { color: var(--ewd-danger, #DD111E); font-weight: bold; }
 		.table-scroll-wrapper {
 			overflow-x: auto;
 			overflow-y: visible;
@@ -33,8 +33,8 @@ $customers_q = mysqli_query($conn, 'SELECT client_id, client_company_name FROM c
 		/* Table already has its own borders — do not frame the wrapper again */
 		#pending_receipt_ageing_table { min-width: 1300px; }
 		#pending_receipt_ageing_table th {
-			background: var(--rail-bg, #DDE7F0);
-			color: var(--ew-text, #1A2332);
+			background: var(--rail-bg, var(--ewd-surface, #DDE7F0));
+			color: var(--ew-text, var(--ewd-text, #1A2332));
 			font-size: 11px;
 			font-weight: 700;
 			white-space: nowrap;
@@ -49,7 +49,7 @@ $customers_q = mysqli_query($conn, 'SELECT client_id, client_company_name FROM c
 		#pending_receipt_ageing_table .num { text-align: right !important; }
 		#pending_receipt_ageing_table tfoot td.num { text-align: right !important; }
 		#pending_receipt_ageing_table tfoot td {
-			background: #F4F7FB;
+			background: var(--ewd-surface, #F4F7FB);
 			border-top: 2px solid var(--panel-border, #C5D3E0);
 			font-weight: 700;
 		}
@@ -59,10 +59,10 @@ $customers_q = mysqli_query($conn, 'SELECT client_id, client_company_name FROM c
 		.ew-page-v2 .report-count {
 			font-size: 13px;
 			font-weight: 600;
-			color: #64748B;
+			color: var(--ewd-muted, #64748B);
 		}
-		.days-overdue-high { color: #B91C1C; font-weight: 700; }
-		.days-overdue-mid { color: #B45309; font-weight: 600; }
+		.days-overdue-high { color: var(--ewd-danger, #B91C1C); font-weight: 700; }
+		.days-overdue-mid { color: var(--ewd-warning, #B45309); font-weight: 600; }
 	</style>
 </head>
 <body class="page-header-fixed bg-1">

@@ -160,7 +160,7 @@
 		});
 
 		function saveDestMaster($btn, forceReplace) {
-			var maxRows = parseInt(window.QUOTATION_DEST_MASTER_MAX_ROWS, 10) || 200;
+			var maxRows = parseInt(window.QUOTATION_DEST_MASTER_MAX_ROWS, 10) || 2000;
 			var rowCount = $('#md_dest_tbody tr.md-row').length;
 			if (rowCount > maxRows) {
 				alert('Maximum ' + maxRows + ' destination rows allowed.');

@@ -1,27 +1,7 @@
-/* Light/dark — transactions create + list only (html.dark-theme) */
+/* Dark-mode component styles for pages that opt in ($ew_theme_ready = true).
+   Works for every dark mode: colours come from stylesheets/ew-tokens.css; fallbacks = Navy Night. */
 
-html.dark-theme {
-  color-scheme: dark;
-  /* Match Elite Wave navy stack (header/menu) on dark surfaces */
-  --ew-page-bg: #0b1220;
-  --ew-card-bg: #121c2e;
-  --ew-text: #e8eef6;
-  --ew-text-secondary: #b8c5d6;
-  --ew-text-muted: #8fa3bc;
-  --ew-border: #2a3a52;
-  --ew-border-light: #243044;
-  --ew-navy: #7ec8e8;
-  --ew-navy-light: #a5d8f0;
-  --ew-navy-deep: #042c4a;
-  --ew-primary-light: #1a2840;
-  --rail-bg: #0a1628;
-  --rail-hover-bg: #152238;
-  --panel-bg: #0e1829;
-  --panel-head-bg: #0a1424;
-  --panel-link-hover: #1a2840;
-  --panel-border: #2a3a52;
-  --rail-panel-divider: #2a3a52;
-}
+/* Colour tokens for every mode now live in stylesheets/ew-tokens.css */
 
 html.dark-theme body.page-header-fixed,
 html.dark-theme body.bg-1 {
@@ -35,22 +15,19 @@ html.dark-theme .main-content {
 
 /* Top bar */
 html.dark-theme .top-bar {
-  background: rgba(10, 20, 36, 0.94) !important;
+  background: var(--ew-topbar-glass, rgba(10, 20, 36, 0.94)) !important;
   border-bottom-color: var(--ew-border) !important;
 }
 
-html.dark-theme .top-bar .notif-bell:hover,
-html.dark-theme .top-bar .ew-theme-toggle:hover {
-  background: #1e3a5f !important;
+html.dark-theme .top-bar .notif-bell:hover {
+  background: var(--rail-active-bg, #1e3a5f) !important;
 }
 
-html.dark-theme .top-bar .notif-bell i,
-html.dark-theme .top-bar .ew-theme-toggle i {
-  color: #93c5fd !important;
+html.dark-theme .top-bar .notif-bell i {
+  color: var(--ew-info, #93c5fd) !important;
 }
 
-html.dark-theme .top-bar .notif-bell:hover i,
-html.dark-theme .top-bar .ew-theme-toggle:hover i {
+html.dark-theme .top-bar .notif-bell:hover i {
   color: #fff !important;
 }
 
@@ -68,8 +45,8 @@ html.dark-theme .top-bar .top-left .user-caret {
 }
 
 html.dark-theme .top-bar .top-left:hover {
-  background: #1e3a5f;
-  border-color: #1e3a5f;
+  background: var(--rail-active-bg, #1e3a5f);
+  border-color: var(--rail-active-bg, #1e3a5f);
 }
 
 html.dark-theme .top-bar .top-left .user-dropdown-menu {
@@ -141,12 +118,6 @@ html.dark-theme .top-bar .notif-bell .notif-count {
   box-shadow: none;
 }
 
-html.dark-theme .top-bar .ew-theme-toggle {
-  border: none;
-  background: transparent;
-  padding: 0;
-}
-
 /* Sidebar */
 html.dark-theme .dual-sidebar {
   box-shadow: 4px 0 24px rgba(0, 0, 0, 0.35);
@@ -157,12 +128,12 @@ html.dark-theme .icon-rail {
 }
 
 html.dark-theme .rail-item {
-  color: #93c5fd;
+  color: var(--ew-info, #93c5fd);
 }
 
 html.dark-theme .rail-item:hover:not(.active) {
   background: #1f2937;
-  color: #e2e8f0;
+  color: var(--ew-text, #e2e8f0);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
 }
 
@@ -174,7 +145,7 @@ html.dark-theme .rail-item.active:hover {
 
 html.dark-theme .rail-icon .fa,
 html.dark-theme .rail-icon svg {
-  color: #cbd5e1;
+  color: var(--ew-text-secondary, #cbd5e1);
 }
 
 html.dark-theme .rail-item.active .rail-icon .fa,
@@ -194,12 +165,12 @@ html.dark-theme .panel-head {
 }
 
 html.dark-theme .panel-link {
-  color: #c5d4e8 !important;
+  color: var(--ew-text-secondary, #c5d4e8) !important;
 }
 
 html.dark-theme .panel-link:hover {
   background: var(--panel-link-hover) !important;
-  color: #e8eef6 !important;
+  color: var(--ew-text, #e8eef6) !important;
 }
 
 html.dark-theme .panel-link.active,
@@ -210,9 +181,9 @@ html.dark-theme .panel-link.active:hover {
 }
 
 html.dark-theme .panel-pill {
-  background: #1a2840 !important;
-  color: #a5d8f0 !important;
-  border-color: #2a3a52 !important;
+  background: var(--panel-link-hover, #1a2840) !important;
+  color: var(--ew-navy-light, #a5d8f0) !important;
+  border-color: var(--ew-border, #2a3a52) !important;
 }
 
 html.dark-theme .panel-search,
@@ -222,7 +193,7 @@ html.dark-theme .panel-search-close {
 }
 
 html.dark-theme .panel-search {
-  background: #0f172a;
+  background: var(--ew-input-bg, #0f172a);
   border-color: var(--ew-border);
   color: var(--ew-text);
 }
@@ -242,7 +213,7 @@ html.dark-theme .ew-page-v2 .ew-back-btn {
 }
 
 html.dark-theme .ew-page-v2 .ew-search-input {
-  background: #0f172a;
+  background: var(--ew-input-bg, #0f172a);
   border-color: var(--ew-border);
   color: var(--ew-text);
 }
@@ -263,40 +234,40 @@ html.dark-theme .ew-page-v2 .ew-table-wrap table thead th,
 html.dark-theme .ew-page-v2 .ew-table-wrap .dataTable thead th,
 html.dark-theme .ew-page-v2 .ew-table-wrap table.dataTable thead th,
 html.dark-theme .trans_list_table thead th {
-  background: #0a1424 !important;
-  color: #e2e8f0 !important;
-  border-bottom-color: #2a3a52 !important;
+  background: var(--panel-head-bg, #0a1424) !important;
+  color: var(--ew-text, #e2e8f0) !important;
+  border-bottom-color: var(--ew-border, #2a3a52) !important;
 }
 
 html.dark-theme .ew-page-v2 .ew-table-wrap table tbody td,
 html.dark-theme .ew-page-v2 .ew-table-wrap .dataTable tbody td {
-  color: #e2e8f0 !important;
-  background: #121c2e !important;
-  border-bottom-color: #243044 !important;
+  color: var(--ew-text, #e2e8f0) !important;
+  background: var(--ew-card-bg, #121c2e) !important;
+  border-bottom-color: var(--ew-border-light, #243044) !important;
 }
 
 /* Transaction list — override inline styles in transaction_list.php */
 html.dark-theme .txn-toolbar .control-label {
-  color: #8fa3bc !important;
+  color: var(--ew-text-muted, #8fa3bc) !important;
 }
 
 html.dark-theme .trans_list_table tbody td {
-  color: #e2e8f0 !important;
-  border-color: #243044 !important;
-  background: #121c2e !important;
+  color: var(--ew-text, #e2e8f0) !important;
+  border-color: var(--ew-border-light, #243044) !important;
+  background: var(--ew-card-bg, #121c2e) !important;
 }
 
 html.dark-theme .trans_list_table tbody tr:nth-child(even) td {
-  background: #0e1829 !important;
+  background: var(--panel-bg, #0e1829) !important;
 }
 
 html.dark-theme .trans_list_table tbody tr:hover td {
-  background: #1e2d45 !important;
+  background: var(--ew-row-hover, #1e2d45) !important;
   color: #f1f5f9 !important;
 }
 
 html.dark-theme .trans_list_table .txn-gcn-no {
-  color: #93c5fd !important;
+  color: var(--ew-info, #93c5fd) !important;
 }
 
 html.dark-theme .trans_list_table .txn-pnr {
@@ -304,7 +275,7 @@ html.dark-theme .trans_list_table .txn-pnr {
 }
 
 html.dark-theme .trans_list_table .txn-mode {
-  color: #cbd5e1 !important;
+  color: var(--ew-text-secondary, #cbd5e1) !important;
 }
 
 html.dark-theme .trans_list_table .txn-dest-empty {
@@ -312,25 +283,25 @@ html.dark-theme .trans_list_table .txn-dest-empty {
 }
 
 html.dark-theme .txn-party-name {
-  color: #e2e8f0 !important;
+  color: var(--ew-text, #e2e8f0) !important;
 }
 
 html.dark-theme .txn-datatable-area .dataTables_scrollHead,
 html.dark-theme .txn-datatable-area .dataTables_scrollBody {
-  border-bottom-color: #2a3a52 !important;
+  border-bottom-color: var(--ew-border, #2a3a52) !important;
 }
 
 html.dark-theme .txn-table-footer {
-  background: #0a1424 !important;
-  border-top-color: #2a3a52 !important;
-  color: #8fa3bc !important;
+  background: var(--panel-head-bg, #0a1424) !important;
+  border-top-color: var(--ew-border, #2a3a52) !important;
+  color: var(--ew-text-muted, #8fa3bc) !important;
 }
 
 html.dark-theme .txn-action-group .table-actions,
 html.dark-theme .txn-page-wrap .txn-action-group .table-actions {
-  background: #2a3a52 !important;
+  background: var(--ew-border, #2a3a52) !important;
   color: #f1f5f9 !important;
-  border-color: #3d4f6a !important;
+  border-color: var(--ew-input-border, #3d4f6a) !important;
 }
 
 html.dark-theme .txn-action-group .table-actions:hover:not(.disable_action):not(.no-attach) {
@@ -343,24 +314,24 @@ html.dark-theme .txn-action-group .table-actions.disable_action,
 html.dark-theme .txn-action-group .table-actions.no-attach {
   background: #1a2332 !important;
   color: #64748b !important;
-  border-color: #2a3a52 !important;
+  border-color: var(--ew-border, #2a3a52) !important;
 }
 
 html.dark-theme .txn-action-group .dropdown.table-actions .dropdown-menu,
 html.dark-theme .dropdown-menu.txn-print-floating {
-  background: #121c2e !important;
-  border-color: #2a3a52 !important;
+  background: var(--ew-card-bg, #121c2e) !important;
+  border-color: var(--ew-border, #2a3a52) !important;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
 }
 
 html.dark-theme .txn-action-group .dropdown.table-actions .dropdown-menu li a,
 html.dark-theme .dropdown-menu.txn-print-floating li a {
-  color: #e2e8f0 !important;
+  color: var(--ew-text, #e2e8f0) !important;
 }
 
 html.dark-theme .txn-action-group .dropdown.table-actions .dropdown-menu li a:hover,
 html.dark-theme .dropdown-menu.txn-print-floating li a:hover {
-  background: #1e2d45 !important;
+  background: var(--ew-row-hover, #1e2d45) !important;
 }
 
 html.dark-theme .txn-print-dd.open {
@@ -372,25 +343,25 @@ html.dark-theme .txn-print-dd.open {
 /* DataTables odd/even + hover (legacy datatables.css) */
 html.dark-theme table.dataTable tbody tr,
 html.dark-theme table.dataTable.display tbody tr {
-  background-color: #121c2e !important;
+  background-color: var(--ew-card-bg, #121c2e) !important;
 }
 
 html.dark-theme table.dataTable.stripe tbody tr.odd,
 html.dark-theme table.dataTable.display tbody tr.odd,
 html.dark-theme table.dataTable.row-border tbody tr.odd {
-  background-color: #121c2e !important;
+  background-color: var(--ew-card-bg, #121c2e) !important;
 }
 
 html.dark-theme table.dataTable.stripe tbody tr.even,
 html.dark-theme table.dataTable.display tbody tr.even,
 html.dark-theme table.dataTable.row-border tbody tr.even {
-  background-color: #0e1829 !important;
+  background-color: var(--panel-bg, #0e1829) !important;
 }
 
 html.dark-theme table.dataTable tbody tr td,
 html.dark-theme table.dataTable.display tbody tr td {
   background-color: inherit !important;
-  color: #e2e8f0 !important;
+  color: var(--ew-text, #e2e8f0) !important;
 }
 
 html.dark-theme table.dataTable.display tbody tr.odd > .sorting_1,
@@ -403,12 +374,12 @@ html.dark-theme table.dataTable.order-column tbody tr > .sorting_3 {
 
 html.dark-theme table.dataTable.hover tbody tr:hover,
 html.dark-theme table.dataTable.display tbody tr:hover {
-  background-color: #1e2d45 !important;
+  background-color: var(--ew-row-hover, #1e2d45) !important;
 }
 
 html.dark-theme table.dataTable.hover tbody tr:hover td,
 html.dark-theme table.dataTable.display tbody tr:hover td {
-  background-color: #1e2d45 !important;
+  background-color: var(--ew-row-hover, #1e2d45) !important;
   color: #f8fafc !important;
 }
 
@@ -421,21 +392,21 @@ html.dark-theme .dataTables_wrapper .dataTables_paginate {
 
 html.dark-theme .txn-datatable-area .dataTables_filter input,
 html.dark-theme .txn-datatable-area .dataTables_length select {
-  background: #0a1424 !important;
-  color: #e2e8f0 !important;
-  border-color: #2a3a52 !important;
+  background: var(--panel-head-bg, #0a1424) !important;
+  color: var(--ew-text, #e2e8f0) !important;
+  border-color: var(--ew-border, #2a3a52) !important;
 }
 
 html.dark-theme .dataTables_wrapper .dataTables_paginate .paginate_button {
-  color: #cbd5e1 !important;
-  background: #121c2e !important;
-  border-color: #2a3a52 !important;
+  color: var(--ew-text-secondary, #cbd5e1) !important;
+  background: var(--ew-card-bg, #121c2e) !important;
+  border-color: var(--ew-border, #2a3a52) !important;
 }
 
 html.dark-theme .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
-  background: #1e2d45 !important;
+  background: var(--ew-row-hover, #1e2d45) !important;
   color: #fff !important;
-  border-color: #3d4f6a !important;
+  border-color: var(--ew-input-border, #3d4f6a) !important;
 }
 
 html.dark-theme .dataTables_wrapper .dataTables_paginate .paginate_button.disabled,
@@ -445,13 +416,13 @@ html.dark-theme .dataTables_wrapper .dataTables_paginate .paginate_button.disabl
 }
 
 html.dark-theme .txn-page-wrap .table-actions-click {
-  background: #1e3a5f;
+  background: var(--rail-active-bg, #1e3a5f);
   border-color: var(--ew-border);
-  color: #e2e8f0;
+  color: var(--ew-text, #e2e8f0);
 }
 
 html.dark-theme #csv_import {
-  background-color: #0f172a;
+  background-color: var(--ew-input-bg, #0f172a);
   border-color: var(--ew-border);
   color: var(--ew-text);
 }
@@ -461,7 +432,7 @@ html.dark-theme .form-control,
 html.dark-theme input.form-control,
 html.dark-theme textarea.form-control,
 html.dark-theme select.form-control {
-  background: #0f172a !important;
+  background: var(--ew-input-bg, #0f172a) !important;
   border-color: var(--ew-border) !important;
   color: var(--ew-text) !important;
 }
@@ -477,7 +448,7 @@ html.dark-theme .widget-content {
 }
 
 html.dark-theme .widget-container .tabs {
-  background: #0f172a !important;
+  background: var(--ew-input-bg, #0f172a) !important;
   border-bottom-color: var(--ew-border) !important;
 }
 
@@ -494,7 +465,7 @@ html.dark-theme .nav-tabs > li.active > a:focus {
 }
 
 html.dark-theme .select2-container .select2-choice {
-  background: #0f172a !important;
+  background: var(--ew-input-bg, #0f172a) !important;
   border-color: var(--ew-border) !important;
   color: var(--ew-text) !important;
 }
@@ -558,8 +529,8 @@ html.dark-theme .txn-status-default { background: #1e293b; color: #cbd5e1; borde
 
 /* Footer */
 html.dark-theme .ew-footer {
-  background: rgba(10, 20, 36, 0.92) !important;
-  border-top-color: #2a3a52 !important;
+  background: var(--ew-topbar-glass, rgba(10, 20, 36, 0.92)) !important;
+  border-top-color: var(--ew-border, #2a3a52) !important;
   box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.35) !important;
 }
 
@@ -567,21 +538,21 @@ html.dark-theme .ew-footer-bar,
 html.dark-theme .ew-footer p,
 html.dark-theme .ew-footer-center,
 html.dark-theme .ew-footer-center a {
-  color: #a5d8f0 !important;
+  color: var(--ew-navy-light, #a5d8f0) !important;
 }
 
 html.dark-theme .ew-footer-center a:hover {
-  color: #e8eef6 !important;
+  color: var(--ew-text, #e8eef6) !important;
 }
 
 html.dark-theme .ew-footer-chip {
   background: rgba(26, 40, 64, 0.85) !important;
-  border-color: #2a3a52 !important;
-  color: #c5d4e8 !important;
+  border-color: var(--ew-border, #2a3a52) !important;
+  color: var(--ew-text-secondary, #c5d4e8) !important;
 }
 
 html.dark-theme .ew-footer-chip:hover {
-  background: #1e2d45 !important;
+  background: var(--ew-row-hover, #1e2d45) !important;
   color: #fff !important;
 }
 

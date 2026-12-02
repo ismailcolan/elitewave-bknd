@@ -3,8 +3,6 @@
 require_once __DIR__ . '/vehicle_type_helpers.php';
 require_once __DIR__ . '/quotation_consignor_multi_dest.php';
 
-define('QUOTATION_DEST_MASTER_MAX_ROWS', 200);
-
 function quotation_dest_master_ensure_tables($conn)
 {
 	quotation_ensure_destination_rows_table($conn);
@@ -262,8 +260,9 @@ function quotation_dest_master_save($conn, $payload, $master_id, $user_id)
 		return $parsed;
 	}
 	$rows = $parsed['rows'];
-	if (count($rows) > QUOTATION_DEST_MASTER_MAX_ROWS) {
-		return array('ok' => false, 'message' => 'Maximum ' . QUOTATION_DEST_MASTER_MAX_ROWS . ' destination rows allowed per master.');
+	$max_rows = quotation_destination_max_rows();
+	if (count($rows) > $max_rows) {
+		return array('ok' => false, 'message' => 'Maximum ' . $max_rows . ' destination rows allowed per master.');
 	}
 	$now = date('Y-m-d H:i:s');
 	$esc = function ($v) use ($conn) {

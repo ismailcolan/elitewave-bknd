@@ -329,23 +329,32 @@ function sendAppMailWithAttachment($to_name, $to_mail, $subject, $msg, $attachme
 		$mail->addCC($cc_row[0], $cc_name);
 	}
 
-	if ($attachment_path !== '') {
-		if (!is_file($attachment_path) || filesize($attachment_path) < 64) {
-			return array('ok' => false, 'error' => 'Attachment file is missing or empty.');
-		}
-		$name = $attachment_name !== '' ? $attachment_name : basename($attachment_path);
-		$mime = 'application/octet-stream';
-		if (preg_match('/\.pdf$/i', $attachment_path) || preg_match('/\.pdf$/i', $name)) {
-			$mime = 'application/pdf';
-			if (!preg_match('/\.pdf$/i', $name)) {
-				$name .= '.pdf';
-			}
-		}
-		$mail->addAttachment($attachment_path, $name, 'base64', $mime);
-	}
-
+	$mail->CharSet = 'UTF-8';
 	$mail->isHTML(true);
 	$mail->Subject = $subject;
+
+	$pdf_attach = null;
+	if ($attachment_path !== '') {
+		$disp = $attachment_name !== '' ? $attachment_name : basename($attachment_path);
+		if (preg_match('/\.pdf$/i', $attachment_path) || preg_match('/\.pdf$/i', $disp)) {
+			$pdf_attach = ew_mail_read_valid_pdf_attachment($attachment_path, $disp);
+			if (empty($pdf_attach['ok'])) {
+				return array('ok' => false, 'error' => $pdf_attach['error'] ?? 'Invalid PDF attachment.');
+			}
+		} else {
+			if (!is_file($attachment_path) || filesize($attachment_path) < 64) {
+				return array('ok' => false, 'error' => 'Attachment file is missing or empty.');
+			}
+			$name = ew_mail_sanitize_attachment_filename($disp, '');
+			$mime = 'application/octet-stream';
+			$mail->addAttachment($attachment_path, $name, 'base64', $mime);
+		}
+	}
+
+	if ($pdf_attach !== null) {
+		// Base64 for the whole message avoids quoted-printable line quirks on Apple Mail with large HTML + PDF.
+		$mail->Encoding = 'base64';
+	}
 
 	$full_width = !empty($mail_cfg['full_width']);
 	if ($full_width) {
@@ -430,6 +439,15 @@ function sendAppMailWithAttachment($to_name, $to_mail, $subject, $msg, $attachme
     </tr>
     </table>
     </body>';
+	}
+
+	$mail->AltBody = ew_mail_plain_from_html($msg !== '' ? $msg : 'Please see the attached document.');
+	if (!empty($msg)) {
+		$mail->AltBody .= "\n\n-- EliteWave360 Logistics --";
+	}
+
+	if ($pdf_attach !== null) {
+		$mail->addStringAttachment($pdf_attach['bytes'], $pdf_attach['name'], 'base64', 'application/pdf');
 	}
 
 	if (!$mail->send()) {

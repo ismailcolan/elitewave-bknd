@@ -32,10 +32,10 @@
 	.status-progress .circle,
 	.status-progress .bar {
 	  display: inline-block;
-	  background: #fff;
+	  background: var(--ewd-card, #fff);
 	  width: 40px; height: 40px;
 	  border-radius: 40px;
-	  border: 1px solid #d5d5da;
+	  border: 1px solid var(--ewd-border, #d5d5da);
 	  font-family: sans-serif;
 	}
 	.status-progress .bar {
@@ -108,18 +108,18 @@
 	  line-height: 24px;
 	  border-radius: 32px;
 	  margin-top: 3px;
-	  color: #b5b5ba;
+	  color: var(--ewd-muted, #b5b5ba);
 	  font-size: 17px;
 	}
 	.status-progress .circle .title {
-	  color: #b5b5ba;
+	  color: var(--ewd-muted, #b5b5ba);
 		font-size: 13px;
 		line-height: 20px;
 		margin-left: -19px;
 		display: flex;
 		margin-top: 30px;
 		font-weight: 600;
-		background-color: #fff !important;
+		background-color: var(--ewd-card, #fff) !important;
 	}
 
 	/* Done / Active */
@@ -138,7 +138,7 @@
 	  box-shadow: inset 0 0 2px rgba(0,0,0,.2);
 	}
 	.status-progress .circle.done .title {
-	  color: #444;
+	  color: var(--ewd-text2, #444);
 	}
 	.status-progress .circle.active .label {
 	  color: #FFF;
@@ -147,7 +147,7 @@
 	  box-shadow: inset 0 0 2px rgba(0,0,0,.2);
 	}
 	.status-progress .circle.active .title {
-	  color: #0c95be;
+	  color: var(--ewd-info, #0c95be);
 	}
 
 	.track-orderme{

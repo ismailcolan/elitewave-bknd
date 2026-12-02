@@ -107,10 +107,10 @@ table{
 	width: 100%;
 	height: 38px;
 	min-height: 38px;
-	border: 1px solid #D8DDE5;
+	border: 1px solid var(--ewd-border, #D8DDE5);
 	border-radius: 8px;
 	padding: 6px 10px;
-	background: #fff;
+	background: var(--ewd-card, #fff);
 	font-size: 14px;
 }
 .widget-container.fluid-height {
@@ -156,10 +156,10 @@ table{
 	width: 100%;
 	height: 38px;
 	min-height: 38px;
-	border: 1px solid #D8DDE5;
+	border: 1px solid var(--ewd-border, #D8DDE5);
 	border-radius: 8px;
 	padding: 6px 10px;
-	background: #fff;
+	background: var(--ewd-card, #fff);
 }
 #transaction_form .select2-container {
 	margin-top: 0 !important;

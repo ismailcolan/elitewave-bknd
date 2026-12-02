@@ -17,7 +17,7 @@ $rows = chatbot_quote_request_list($conn, array(), 2000);
 		.ew-page-v2--chatbot-qr .ew-page-subtitle {
 			margin: 4px 0 0;
 			font-size: 13px;
-			color: var(--ew-text-muted, #64748b);
+			color: var(--ew-text-muted, var(--ewd-muted, #64748b));
 			font-weight: 500;
 		}
 		#chatbot_qr_table {

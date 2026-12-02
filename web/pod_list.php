@@ -30,7 +30,7 @@ include_once('include/function.php');
 		.pod-upload-hints {
 			margin-top: 10px;
 			font-size: 12px;
-			color: var(--ew-text-muted, #6B7A8D);
+			color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D));
 			line-height: 1.5;
 		}
 
@@ -44,10 +44,10 @@ include_once('include/function.php');
 		.pod-image-card {
 			width: 150px;
 			flex: 0 0 150px;
-			border: 1px solid var(--ew-border-light, #E9ECF0);
+			border: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0));
 			border-radius: 8px;
 			padding: 10px;
-			background: #FAFBFC;
+			background: var(--ewd-surface, #FAFBFC);
 			text-align: center;
 		}
 
@@ -56,15 +56,15 @@ include_once('include/function.php');
 			height: 120px;
 			object-fit: cover;
 			border-radius: 6px;
-			background: #fff;
-			border: 1px solid var(--ew-border-light, #E9ECF0);
+			background: var(--ewd-card, #fff);
+			border: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0));
 			cursor: pointer;
 		}
 
 		.pod-image-card p {
 			margin: 8px 0 0;
 			font-size: 11px;
-			color: var(--ew-text-muted, #6B7A8D);
+			color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D));
 			word-break: break-all;
 		}
 
@@ -75,7 +75,7 @@ include_once('include/function.php');
 		.pod-preview-empty {
 			padding: 24px;
 			text-align: center;
-			color: var(--ew-text-muted, #6B7A8D);
+			color: var(--ew-text-muted, var(--ewd-muted, #6B7A8D));
 		}
 
 	</style>

@@ -39,9 +39,9 @@ if ($vendors_q) {
 			font-weight: 600;
 			font-size: 13px;
 			margin-bottom: 6px;
-			color: #333;
+			color: var(--ewd-text, #333);
 		}
-		.required-star { color: #DD111E; font-weight: bold; }
+		.required-star { color: var(--ewd-danger, #DD111E); font-weight: bold; }
 		.table-scroll-wrapper {
 			overflow-x: auto;
 			overflow-y: visible;
@@ -49,8 +49,8 @@ if ($vendors_q) {
 		}
 		#soa_table { min-width: 900px; }
 		#soa_table th {
-			background: var(--rail-bg, #DDE7F0);
-			color: var(--ew-text, #1A2332);
+			background: var(--rail-bg, var(--ewd-surface, #DDE7F0));
+			color: var(--ew-text, var(--ewd-text, #1A2332));
 			font-size: 11px;
 			font-weight: 700;
 			white-space: nowrap;
@@ -66,7 +66,7 @@ if ($vendors_q) {
 		#soa_table tfoot td,
 		#soa_table tr.soa-open td,
 		#soa_table tr.soa-close td {
-			background: #F4F7FB;
+			background: var(--ewd-surface, #F4F7FB);
 			font-weight: 700;
 		}
 		#soa_table tr.soa-close td {
@@ -78,7 +78,7 @@ if ($vendors_q) {
 		.ew-page-v2 .report-count {
 			font-size: 13px;
 			font-weight: 600;
-			color: #64748B;
+			color: var(--ewd-muted, #64748B);
 		}
 		/* Keep Party Type + Party + From + To on one row */
 		.ew-page-v2--mis-report .ew-mis-filter-grid.soa-filter-grid {
@@ -101,10 +101,10 @@ if ($vendors_q) {
 		}
 		.soa-party-toggle {
 			display: inline-flex;
-			border: 1px solid var(--ew-border, #D8DDE5);
+			border: 1px solid var(--ew-border, var(--ewd-border, #D8DDE5));
 			border-radius: 8px;
 			overflow: hidden;
-			background: #fff;
+			background: var(--ewd-card, #fff);
 			width: 100%;
 		}
 		.soa-party-toggle button {
@@ -114,7 +114,7 @@ if ($vendors_q) {
 			padding: 8px 16px;
 			font-size: 13px;
 			font-weight: 600;
-			color: #64748B;
+			color: var(--ewd-muted, #64748B);
 			cursor: pointer;
 		}
 		.soa-party-toggle button.is-active {
@@ -128,7 +128,7 @@ if ($vendors_q) {
 			margin: 0 0 14px;
 		}
 		.soa-kpi {
-			background: #EEF3F8;
+			background: var(--ewd-surface, #EEF3F8);
 			border: 1px solid #C5D3E0;
 			border-radius: 8px;
 			padding: 10px 12px;
@@ -137,7 +137,7 @@ if ($vendors_q) {
 		.soa-kpi .lbl {
 			display: block;
 			font-size: 11px;
-			color: #64748B;
+			color: var(--ewd-muted, #64748B);
 			font-weight: 600;
 		}
 		.soa-kpi .val {
@@ -145,12 +145,12 @@ if ($vendors_q) {
 			margin-top: 2px;
 			font-size: 14px;
 			font-weight: 700;
-			color: #1A2332;
+			color: var(--ewd-text, #1A2332);
 		}
-		.soa-kpi.is-close .val { color: #B91C1C; }
+		.soa-kpi.is-close .val { color: var(--ewd-danger, #B91C1C); }
 		.soa-hint {
 			font-size: 12px;
-			color: #64748B;
+			color: var(--ewd-muted, #64748B);
 			margin: 0 0 12px;
 			line-height: 1.4;
 		}

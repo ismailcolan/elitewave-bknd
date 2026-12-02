@@ -117,33 +117,33 @@ $dest_master_singleton_id = $dest_masters ? (int) ($dest_masters[0]['master_id']
 		.ew-page-v2--invoice .ew-form-grid--quotation { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 		.ew-page-v2--invoice .ew-form-grid--quotation .span-2 { grid-column: span 2; }
 		.ew-page-v2--invoice .ew-form-grid--quotation .span-4 { grid-column: span 4; }
-		.ew-status-pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #e2e8f0; color: #334155; margin-right: 8px; }
+		.ew-status-pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--ewd-surface, #e2e8f0); color: var(--ewd-link, #334155); margin-right: 8px; }
 		.ew-quotation-layout { display: block; }
 		.ew-letter-preview-host { display: none !important; }
 		.ew-letter-preview,
-		#quotationPreviewModalBody.ew-letter-preview { background: #fff; border: 1px solid #d8e0ea; border-radius: 8px; padding: 20px 22px; font-size: 13px; line-height: 1.55; color: #1e293b; }
+		#quotationPreviewModalBody.ew-letter-preview { background: var(--ewd-card, #fff); border: 1px solid var(--ewd-border, #d8e0ea); border-radius: 8px; padding: 20px 22px; font-size: 13px; line-height: 1.55; color: var(--ewd-text, #1e293b); }
 		#quotationPreviewModal .ew-v2-modal-body.ew-letter-preview { border: none; border-radius: 0; max-height: min(75vh, 720px); overflow-y: auto; }
 		.ew-letter-preview h4 { text-align: center; font-size: 14px; font-weight: 700; text-decoration: underline; margin: 0 0 16px; }
 		.ew-letter-preview table.charges { width: 100%; border-collapse: collapse; font-size: 11px; }
-		.ew-letter-preview .pv-section { margin: 12px 0 6px; font-size: 12px; font-weight: 700; color: #021659; border-bottom: 2px solid #021659; }
+		.ew-letter-preview .pv-section { margin: 12px 0 6px; font-size: 12px; font-weight: 700; color: var(--ewd-text, #021659); border-bottom: 2px solid #021659; }
 		#md_dest_table input.form-control, #md_dest_table select.form-control { height: 34px; font-size: 12px; padding: 4px 6px; }
-		#md_dest_table .md-row-total { background: #f1f5f9; font-weight: 700; text-align: right; }
+		#md_dest_table .md-row-total { background: var(--ewd-surface, #f1f5f9); font-weight: 700; text-align: right; }
 		#md_dest_table .md-row-actions { width: 72px; white-space: nowrap; vertical-align: middle; }
 		.md-row-action .md-row-btn {
 			display: inline-flex; align-items: center; justify-content: center;
 			width: 28px; height: 28px; border: 1px solid #cbd5e1; border-radius: 6px;
-			background: #fff; cursor: pointer; padding: 0; line-height: 1;
+			background: var(--ewd-card, #fff); cursor: pointer; padding: 0; line-height: 1;
 		}
 		.md-row-action .md-row-btn + .md-row-btn { margin-left: 4px; }
-		.md-row-action .md-row-btn.is-add { color: #059669; border-color: #86efac; }
-		.md-row-action .md-row-btn.is-add:hover { background: #ecfdf5; }
-		.md-row-action .md-row-btn.is-remove { color: #dc2626; border-color: #fca5a5; }
-		.md-row-action .md-row-btn.is-remove:hover { background: #fef2f2; }
-		.quotation-readonly .form-control:not([readonly]) { pointer-events: none; background: #f8fafc; }
-		#md_dest_table .md-field-error { border-color: #dc2626 !important; background-color: #fef2f2 !important; }
+		.md-row-action .md-row-btn.is-add { color: var(--ewd-success, #059669); border-color: var(--ewd-border, #86efac); }
+		.md-row-action .md-row-btn.is-add:hover { background: var(--ewd-surface, #ecfdf5); }
+		.md-row-action .md-row-btn.is-remove { color: var(--ewd-danger, #dc2626); border-color: #fca5a5; }
+		.md-row-action .md-row-btn.is-remove:hover { background: var(--ewd-surface, #fef2f2); }
+		.quotation-readonly .form-control:not([readonly]) { pointer-events: none; background: var(--ewd-surface, #f8fafc); }
+		#md_dest_table .md-field-error { border-color: #dc2626 !important; background-color: var(--ewd-surface, #fef2f2) !important; }
 		#md_dest_table select.md-field-error.select2-hidden-accessible + .select2-container .select2-selection--single {
 			border-color: #dc2626 !important;
-			background-color: #fef2f2 !important;
+			background-color: var(--ewd-surface, #fef2f2) !important;
 		}
 	</style>
 </head>
@@ -341,6 +341,7 @@ window.QUOTATION_PAYMENT_LABELS = <?php echo json_encode(quotation_payment_terms
 window.QUOTATION_PREVIEW_IN_MODAL = true;
 window.QUOTATION_RETURN_PAGE = 'quotation_consignor_multi_dest.php';
 window.QUOTATION_DEST_MASTER_SINGLETON_ID = <?php echo (int) $dest_master_singleton_id; ?>;
+window.QUOTATION_DEST_MASTER_MAX_ROWS = <?php echo (int) quotation_destination_max_rows(); ?>;
 </script>
 <script src="javascripts/ew-remote-source.js?v=20261114search"></script>
 <script src="javascripts/quotation-consignor-multi-dest-form.js?v=20261130savefix"></script>

@@ -177,26 +177,26 @@ function ew_quotation_status_pill_class($status)
 		.ew-page-v2--invoice .ew-form-grid--quotation .span-2 { grid-column: span 2; }
 		.ew-page-v2--invoice .ew-form-grid--quotation .span-3 { grid-column: span 3; }
 		.ew-page-v2--invoice .ew-form-grid--quotation .span-4 { grid-column: span 4; }
-		.ew-status-pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #e2e8f0; color: #334155; margin-right: 8px; }
-		.ew-status-pill.pending_approval { background: #fef3c7; color: #92400e; }
-		.ew-status-pill.approved, .ew-status-pill.customer_confirmed { background: #dcfce7; color: #166534; }
-		.ew-status-pill.rejected { background: #fee2e2; color: #991b1b; }
+		.ew-status-pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--ewd-surface, #e2e8f0); color: var(--ewd-link, #334155); margin-right: 8px; }
+		.ew-status-pill.pending_approval { background: var(--ewd-warning-soft, #fef3c7); color: var(--ewd-warning, #92400e); }
+		.ew-status-pill.approved, .ew-status-pill.customer_confirmed { background: var(--ewd-success-soft, #dcfce7); color: var(--ewd-success, #166534); }
+		.ew-status-pill.rejected { background: var(--ewd-danger-soft, #fee2e2); color: var(--ewd-danger, #991b1b); }
 		.ew-quotation-layout { display: grid; grid-template-columns: 1fr 380px; gap: 16px; align-items: start; }
 		@media (max-width: 1200px) { .ew-quotation-layout { grid-template-columns: 1fr; } }
-		.ew-letter-preview { background: #fff; border: 1px solid #d8e0ea; border-radius: 8px; padding: 20px 22px; font-size: 13px; line-height: 1.55; color: #1e293b; max-height: calc(100vh - 120px); overflow-y: auto; position: sticky; top: 12px; }
+		.ew-letter-preview { background: var(--ewd-card, #fff); border: 1px solid var(--ewd-border, #d8e0ea); border-radius: 8px; padding: 20px 22px; font-size: 13px; line-height: 1.55; color: var(--ewd-text, #1e293b); max-height: calc(100vh - 120px); overflow-y: auto; position: sticky; top: 12px; }
 		.ew-letter-preview h4 { text-align: center; font-size: 14px; font-weight: 700; text-decoration: underline; margin: 0 0 16px; }
 		.ew-letter-preview table.charges { width: 100%; margin: 8px 0; border-collapse: collapse; }
-		.ew-letter-preview table.charges td { padding: 3px 0; border-bottom: 1px solid #e2e8f0; }
+		.ew-letter-preview table.charges td { padding: 3px 0; border-bottom: 1px solid var(--ewd-border, #e2e8f0); }
 		.ew-letter-preview table.charges td:last-child { text-align: right; white-space: nowrap; font-weight: 600; }
-		.ew-letter-preview .pv-section { margin: 12px 0 6px; font-size: 12px; font-weight: 700; color: #021659; border-bottom: 2px solid #021659; padding-bottom: 3px; }
+		.ew-letter-preview .pv-section { margin: 12px 0 6px; font-size: 12px; font-weight: 700; color: var(--ewd-text, #021659); border-bottom: 2px solid #021659; padding-bottom: 3px; }
 		.ew-letter-preview .pv-kv { margin: 4px 0; font-size: 12px; }
-		.ew-letter-preview .pv-kv b { color: #021659; }
+		.ew-letter-preview .pv-kv b { color: var(--ewd-text, #021659); }
 		.ew-field-pair { display: flex; gap: 8px; }
 		.ew-field-pair .form-control:first-child { flex: 1; min-width: 0; }
 		.ew-field-pair .uom-select { flex: 0 0 100px; max-width: 120px; }
-		.ew-dim-readonly { background: #f1f5f9; font-size: 12px; color: #475569; padding: 8px 10px; border-radius: 6px; border: 1px solid #e2e8f0; min-height: 34px; }
+		.ew-dim-readonly { background: var(--ewd-surface, #f1f5f9); font-size: 12px; color: var(--ewd-text2, #475569); padding: 8px 10px; border-radius: 6px; border: 1px solid var(--ewd-border, #e2e8f0); min-height: 34px; }
 		#charges_table input.form-control, #charges_table select.form-control { height: 34px; }
-		.quotation-readonly .form-control:not([readonly]) { pointer-events: none; background: #f8fafc; }
+		.quotation-readonly .form-control:not([readonly]) { pointer-events: none; background: var(--ewd-surface, #f8fafc); }
 		.ew-cfs-location-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
 		.ew-cfs-kind-select { flex: 0 0 132px; max-width: 160px; }
 		.ew-cfs-location-row .ew-cfs-value-field { flex: 1 1 180px; min-width: 0; }

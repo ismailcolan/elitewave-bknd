@@ -11,8 +11,8 @@ input.form-control[data-ew-datepicker],
 input.form-control[data-ew-datepicker][readonly] {
 	padding-right: 34px;
 	width: 100%;
-	background: #fff !important;
-	color: #1A2332 !important;
+	background: var(--ewd-card, #fff) !important;
+	color: var(--ewd-text, #1A2332) !important;
 	cursor: pointer !important;
 	opacity: 1 !important;
 }
@@ -20,8 +20,8 @@ input.form-control[data-ew-datepicker][readonly] {
 .ew-page-v2 .ew-field .form-control.ew-date-field[readonly],
 .ew-page-v2 .ew-field .form-control[data-ew-datepicker][readonly],
 .ew-page-v2 .date-input-inside .form-control[readonly] {
-	background: #fff !important;
-	color: #1A2332 !important;
+	background: var(--ewd-card, #fff) !important;
+	color: var(--ewd-text, #1A2332) !important;
 	cursor: pointer !important;
 }
 
@@ -30,7 +30,7 @@ input.form-control[data-ew-datepicker][readonly] {
 	right: 10px;
 	top: 50%;
 	transform: translateY(-50%);
-	color: #64748b;
+	color: var(--ewd-muted, #64748b);
 	font-size: 14px;
 	cursor: pointer;
 	z-index: 2;
@@ -39,7 +39,7 @@ input.form-control[data-ew-datepicker][readonly] {
 }
 
 .date-input-inside .date-field-icon:hover {
-	color: #0B1437;
+	color: var(--ewd-text, #0B1437);
 }
 
 .date-input-inside.ew-date-upgraded > .input-group-addon {
@@ -70,12 +70,12 @@ input.form-control[data-ew-datepicker][readonly] {
 }
 .datepicker .datepicker-days thead tr:nth-child(2) th,
 .datepicker-dropdown .datepicker-days thead tr:nth-child(2) th {
-	background: #f8fafc !important;
-	color: #64748b !important;
+	background: var(--ewd-surface, #f8fafc) !important;
+	color: var(--ewd-muted, #64748b) !important;
 	font-size: 11px !important;
 	font-weight: 600 !important;
 	text-transform: uppercase !important;
-	border-bottom: 1px solid #e2e8f0 !important;
+	border-bottom: 1px solid var(--ewd-border, #e2e8f0) !important;
 }
 .datepicker table tbody td,
 .datepicker-dropdown table tbody td {
@@ -167,8 +167,8 @@ input.form-control[data-ew-datepicker][readonly] {
 	border-radius: 6px;
 	cursor: pointer;
 	box-sizing: border-box;
-	background: #EEF2F7;
-	color: #0A1E3D;
+	background: var(--ewd-surface, #EEF2F7);
+	color: var(--ewd-text, #0A1E3D);
 }
 
 .datepicker table tr td span.active,
@@ -187,7 +187,7 @@ input.form-control[data-ew-datepicker][readonly] {
 
 .datepicker table tr td.day:hover,
 .datepicker table tr td span:hover {
-	background: #EEF2F7;
+	background: var(--ewd-surface, #EEF2F7);
 }
 
 .datepicker.ew-month-picker .datepicker-months thead tr:first-child th:hover {

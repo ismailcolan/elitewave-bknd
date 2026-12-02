@@ -12,11 +12,11 @@ $rows = chatbot_qa_list_rows($conn, 2000);
 	<?php include('include/css_js.php'); ?>
 	<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
 	<style>
-		.ew-chat-chip { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #e2e8f0; color: #334155; }
-		.ew-chat-chip--auto { background: #dbeafe; color: #1e40af; }
-		.ew-chat-chip--support { background: #fef3c7; color: #92400e; }
-		.ew-chat-chip--emailed { background: #dcfce7; color: #166534; }
-		.ew-chat-chip--failed { background: #fee2e2; color: #991b1b; }
+		.ew-chat-chip { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--ewd-surface, #e2e8f0); color: var(--ewd-link, #334155); }
+		.ew-chat-chip--auto { background: var(--ewd-info-soft, #dbeafe); color: var(--ewd-info, #1e40af); }
+		.ew-chat-chip--support { background: var(--ewd-warning-soft, #fef3c7); color: var(--ewd-warning, #92400e); }
+		.ew-chat-chip--emailed { background: var(--ewd-success-soft, #dcfce7); color: var(--ewd-success, #166534); }
+		.ew-chat-chip--failed { background: var(--ewd-danger-soft, #fee2e2); color: var(--ewd-danger, #991b1b); }
 		.ew-chat-qa-text { max-width: 360px; white-space: normal; word-break: break-word; }
 	</style>
 </head>

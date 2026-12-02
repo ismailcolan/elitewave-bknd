@@ -52,19 +52,19 @@ foreach ($vehicle_types as $vt) {
 		.md-row-action .md-row-btn {
 			display: inline-flex; align-items: center; justify-content: center;
 			width: 28px; height: 28px; border: 1px solid #cbd5e1; border-radius: 6px;
-			background: #fff; cursor: pointer; padding: 0; line-height: 1;
+			background: var(--ewd-card, #fff); cursor: pointer; padding: 0; line-height: 1;
 		}
 		.md-row-action .md-row-btn + .md-row-btn { margin-left: 4px; }
-		.md-row-action .md-row-btn.is-add { color: #059669; border-color: #86efac; }
-		.md-row-action .md-row-btn.is-add:hover { background: #ecfdf5; }
-		.md-row-action .md-row-btn.is-remove { color: #dc2626; border-color: #fca5a5; }
-		.md-row-action .md-row-btn.is-remove:hover { background: #fef2f2; }
-		.ew-dest-master-footer { padding: 16px 24px 24px; margin-top: 16px; border-top: 1px solid #e2e8f0; }
-		#md_dest_table th .req { color: #dc2626; font-weight: 700; }
-		#md_dest_table .md-field-error { border-color: #dc2626 !important; background-color: #fef2f2 !important; }
+		.md-row-action .md-row-btn.is-add { color: var(--ewd-success, #059669); border-color: var(--ewd-border, #86efac); }
+		.md-row-action .md-row-btn.is-add:hover { background: var(--ewd-surface, #ecfdf5); }
+		.md-row-action .md-row-btn.is-remove { color: var(--ewd-danger, #dc2626); border-color: #fca5a5; }
+		.md-row-action .md-row-btn.is-remove:hover { background: var(--ewd-surface, #fef2f2); }
+		.ew-dest-master-footer { padding: 16px 24px 24px; margin-top: 16px; border-top: 1px solid var(--ewd-border, #e2e8f0); }
+		#md_dest_table th .req { color: var(--ewd-danger, #dc2626); font-weight: 700; }
+		#md_dest_table .md-field-error { border-color: #dc2626 !important; background-color: var(--ewd-surface, #fef2f2) !important; }
 		#md_dest_table select.md-field-error.select2-hidden-accessible + .select2-container .select2-selection--single {
 			border-color: #dc2626 !important;
-			background-color: #fef2f2 !important;
+			background-color: var(--ewd-surface, #fef2f2) !important;
 		}
 		#md_dest_table tr.ew-dest-master-page-hidden { display: none; }
 		#md_dest_pagination .paginate_button {

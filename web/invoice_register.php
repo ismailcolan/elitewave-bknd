@@ -22,9 +22,9 @@ $customers_q = mysqli_query($conn, 'SELECT client_id, client_company_name FROM c
 			font-weight: 600;
 			font-size: 13px;
 			margin-bottom: 6px;
-			color: #333;
+			color: var(--ewd-text, #333);
 		}
-		.required-star { color: #DD111E; font-weight: bold; }
+		.required-star { color: var(--ewd-danger, #DD111E); font-weight: bold; }
 		.table-scroll-wrapper {
 			overflow-x: auto;
 			overflow-y: visible;
@@ -33,8 +33,8 @@ $customers_q = mysqli_query($conn, 'SELECT client_id, client_company_name FROM c
 		/* Table already has its own borders — do not frame the wrapper again */
 #invoice_register_table { min-width: 1100px; }
 		#invoice_register_table th {
-			background: var(--rail-bg, #DDE7F0);
-			color: var(--ew-text, #1A2332);
+			background: var(--rail-bg, var(--ewd-surface, #DDE7F0));
+			color: var(--ew-text, var(--ewd-text, #1A2332));
 			font-size: 11px;
 			font-weight: 700;
 			white-space: nowrap;
@@ -49,7 +49,7 @@ $customers_q = mysqli_query($conn, 'SELECT client_id, client_company_name FROM c
 		#invoice_register_table .num { text-align: right !important; }
 		#invoice_register_table tfoot td.num { text-align: right !important; }
 		#invoice_register_table tfoot td {
-			background: #F4F7FB;
+			background: var(--ewd-surface, #F4F7FB);
 			border-top: 2px solid var(--panel-border, #C5D3E0);
 			font-weight: 700;
 		}
@@ -59,7 +59,7 @@ $customers_q = mysqli_query($conn, 'SELECT client_id, client_company_name FROM c
 		.ew-page-v2 .report-count {
 			font-size: 13px;
 			font-weight: 600;
-			color: #64748B;
+			color: var(--ewd-muted, #64748B);
 		}
 	</style>
 </head>

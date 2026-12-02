@@ -38,12 +38,12 @@ if ($sum_gst_q && ($sum_row = mysqli_fetch_assoc($sum_gst_q))) {
 		.badge-final { background: #16a34a; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 11px; }
 		.badge-cancelled { background: #94a3b8; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 11px; }
 		.cn-view-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin-bottom: 16px; font-size: 13px; }
-		.cn-view-meta dt { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #64748b; margin: 0 0 4px; }
-		.cn-view-meta dd { margin: 0 0 10px; color: #021659; font-weight: 700; line-height: 1.35; }
+		.cn-view-meta dt { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ewd-muted, #64748b); margin: 0 0 4px; }
+		.cn-view-meta dd { margin: 0 0 10px; color: var(--ewd-text, #021659); font-weight: 700; line-height: 1.35; }
 		.cn-view-kpi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
-		.cn-view-kpi .kpi { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; }
-		.cn-view-kpi .kpi-label { font-size: 11px; font-weight: 600; text-transform: uppercase; color: #64748b; margin-bottom: 4px; }
-		.cn-view-kpi .kpi-value { font-size: 16px; font-weight: 700; color: #0A1E3D; }
+		.cn-view-kpi .kpi { background: var(--ewd-surface, #f8fafc); border: 1px solid var(--ewd-border, #e2e8f0); border-radius: 10px; padding: 12px 14px; }
+		.cn-view-kpi .kpi-label { font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--ewd-muted, #64748b); margin-bottom: 4px; }
+		.cn-view-kpi .kpi-value { font-size: 16px; font-weight: 700; color: var(--ewd-text, #0A1E3D); }
 		.cn-view-kpi .kpi-value.kpi-value-split { font-size: 13px; line-height: 1.4; font-weight: 700; }
 		.table-scroll-wrapper {
 			overflow-x: auto;
@@ -59,8 +59,8 @@ if ($sum_gst_q && ($sum_row = mysqli_fetch_assoc($sum_gst_q))) {
 		}
 		#credit_note_list_table { font-size: 13px; margin-bottom: 0; border-collapse: collapse; width: 100% !important; }
 		#credit_note_list_table th {
-			background: var(--rail-bg, #DDE7F0) !important;
-			color: var(--ew-text, #1A2332) !important;
+			background: var(--rail-bg, var(--ewd-surface, #DDE7F0)) !important;
+			color: var(--ew-text, var(--ewd-text, #1A2332)) !important;
 			font-size: 11px;
 			font-weight: 700;
 			white-space: nowrap;
@@ -73,10 +73,10 @@ if ($sum_gst_q && ($sum_row = mysqli_fetch_assoc($sum_gst_q))) {
 			vertical-align: middle;
 			padding: 6px 6px;
 			border: none !important;
-			border-bottom: 1px solid #e9ecef !important;
-			background: #fff;
+			border-bottom: 1px solid var(--ewd-border, #e9ecef) !important;
+			background: var(--ewd-card, #fff);
 		}
-		#credit_note_list_table tbody tr:nth-child(even) td { background: #f9fafb; }
+		#credit_note_list_table tbody tr:nth-child(even) td { background: var(--ewd-surface, #f9fafb); }
 		#credit_note_list_table .num { text-align: right; white-space: nowrap; }
 		#credit_note_list_table th.col-actions,
 		#credit_note_list_table td.col-actions {
@@ -110,21 +110,21 @@ if ($sum_gst_q && ($sum_row = mysqli_fetch_assoc($sum_gst_q))) {
 			font-size: 14px;
 			line-height: 1;
 		}
-		#credit_note_list_table .col-actions .act-edit { background: #fef3c7; color: #d97706; }
-		#credit_note_list_table .col-actions .act-edit:hover { background: #fde68a; color: #b45309; }
-		#credit_note_list_table .col-actions .act-view { background: #e8edf3; color: #0A1E3D; }
-		#credit_note_list_table .col-actions .act-view:hover { background: #d5dde8; }
-		#credit_note_list_table .col-actions .act-delete { background: #fee2e2; color: #dc2626; }
-		#credit_note_list_table .col-actions .act-delete:hover { background: #fecaca; color: #b91c1c; }
-		#credit_note_list_table .col-actions .act-pdf { background: #dcfce7; color: #16a34a; }
-		#credit_note_list_table .col-actions .act-pdf:hover { background: #bbf7d0; color: #15803d; }
-		#credit_note_list_table .col-actions .act-mail { background: #dbeafe; color: #2563eb; }
-		#credit_note_list_table .col-actions .act-mail:hover { background: #bfdbfe; color: #1d4ed8; }
+		#credit_note_list_table .col-actions .act-edit { background: var(--ewd-warning-soft, #fef3c7); color: var(--ewd-warning, #d97706); }
+		#credit_note_list_table .col-actions .act-edit:hover { background: var(--ewd-warning-soft, #fde68a); color: var(--ewd-warning, #b45309); }
+		#credit_note_list_table .col-actions .act-view { background: var(--ewd-surface, #e8edf3); color: var(--ewd-text, #0A1E3D); }
+		#credit_note_list_table .col-actions .act-view:hover { background: var(--ewd-surface3, #d5dde8); }
+		#credit_note_list_table .col-actions .act-delete { background: var(--ewd-danger-soft, #fee2e2); color: var(--ewd-danger, #dc2626); }
+		#credit_note_list_table .col-actions .act-delete:hover { background: var(--ewd-danger-soft, #fecaca); color: var(--ewd-danger, #b91c1c); }
+		#credit_note_list_table .col-actions .act-pdf { background: var(--ewd-success-soft, #dcfce7); color: var(--ewd-success, #16a34a); }
+		#credit_note_list_table .col-actions .act-pdf:hover { background: var(--ewd-success-soft, #bbf7d0); color: var(--ewd-success, #15803d); }
+		#credit_note_list_table .col-actions .act-mail { background: var(--ewd-info-soft, #dbeafe); color: var(--ewd-info, #2563eb); }
+		#credit_note_list_table .col-actions .act-mail:hover { background: var(--ewd-info-soft, #bfdbfe); color: var(--ewd-info, #1d4ed8); }
 		#credit_note_list_table .col-actions .act-mail.is-sent { box-shadow: inset 0 0 0 1px #93c5fd; }
-		#credit_note_list_table tr.row-cancelled td { color: #64748b; }
+		#credit_note_list_table tr.row-cancelled td { color: var(--ewd-muted, #64748b); }
 		table.dataTable#credit_note_list_table thead th {
-			background: var(--rail-bg, #DDE7F0) !important;
-			color: var(--ew-text, #1A2332) !important;
+			background: var(--rail-bg, var(--ewd-surface, #DDE7F0)) !important;
+			color: var(--ew-text, var(--ewd-text, #1A2332)) !important;
 			border: none !important;
 			border-bottom: 2px solid var(--panel-border, #C5D3E0) !important;
 		}

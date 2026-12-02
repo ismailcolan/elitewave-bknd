@@ -98,7 +98,7 @@ $bank_rows = ew_company_bank_options($conn);
 
 		.pv-lines .line-gst-amt,
 		.pv-lines .line-total {
-			background: #F3F7FB;
+			background: var(--ewd-surface, #F3F7FB);
 		}
 
 		.pv-totals {
@@ -113,7 +113,7 @@ $bank_rows = ew_company_bank_options($conn);
 			align-items: center;
 			padding: 6px 0;
 			font-size: 13px;
-			border-bottom: 1px solid var(--ew-border-light, #E9ECF0);
+			border-bottom: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0));
 		}
 
 		.pv-totals-row strong {
@@ -137,10 +137,10 @@ $bank_rows = ew_company_bank_options($conn);
 		.pv-attach-card {
 			width: 160px;
 			flex: 0 0 160px;
-			border: 1px solid var(--ew-border-light, #E9ECF0);
+			border: 1px solid var(--ew-border-light, var(--ewd-border, #E9ECF0));
 			border-radius: 8px;
 			padding: 10px;
-			background: #FAFBFC;
+			background: var(--ewd-surface, #FAFBFC);
 			text-align: center;
 		}
 

@@ -1,43 +1,48 @@
+<?php include(__DIR__ . '/ew_theme_boot.php'); ?>
+	<link href="stylesheets/ew-tokens.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
 	<link href="stylesheets/font-family.css" media="all" rel='stylesheet' type='text/css'>
-	<link href="stylesheets/bootstrap.min.css" media="all" rel="stylesheet" type="text/css" />
+	<link href="stylesheets/bootstrap.min.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
 	<link href="stylesheets/font-awesome.min.css" media="all" rel="stylesheet" type="text/css" />
 	<link href="stylesheets/hightop-font.css" media="all" rel="stylesheet" type="text/css" />
 	<link href="stylesheets/isotope.css" media="all" rel="stylesheet" type="text/css" />
-	<link href="stylesheets/jquery.fancybox.css" media="all" rel="stylesheet" type="text/css" />
-	<link href="stylesheets/fullcalendar.css" media="all" rel="stylesheet" type="text/css" />
-	<link href="stylesheets/wizard.css" media="all" rel="stylesheet" type="text/css" />
-	<link href="stylesheets/select2.css" media="all" rel="stylesheet" type="text/css" />
-	<link href="stylesheets/morris.css" media="all" rel="stylesheet" type="text/css" />
-	<link href="stylesheets/datatables.css" media="all" rel="stylesheet" type="text/css" />
-	<link href="stylesheets/datepicker.css" media="all" rel="stylesheet" type="text/css" />
-	<link href="stylesheets/timepicker.css" media="all" rel="stylesheet" type="text/css" />
-	<link href="stylesheets/colorpicker.css" media="all" rel="stylesheet" type="text/css" />
-	<link href="stylesheets/bootstrap-switch.css" media="all" rel="stylesheet" type="text/css" />
-	<link href="stylesheets/bootstrap-editable.css" media="all" rel="stylesheet" type="text/css" />
-	<link href="stylesheets/daterange-picker.css" media="all" rel="stylesheet" type="text/css" />
-	<link href="stylesheets/typeahead.css" media="all" rel="stylesheet" type="text/css" />
-	<link href="stylesheets/summernote.css" media="all" rel="stylesheet" type="text/css" />
-	<link href="stylesheets/ladda-themeless.min.css" media="all" rel="stylesheet" type="text/css" />
+	<link href="stylesheets/jquery.fancybox.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
+	<link href="stylesheets/fullcalendar.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
+	<link href="stylesheets/wizard.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
+	<link href="stylesheets/select2.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
+	<link href="stylesheets/morris.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
+	<link href="stylesheets/datatables.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
+	<link href="stylesheets/datepicker.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
+	<link href="stylesheets/timepicker.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
+	<link href="stylesheets/colorpicker.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
+	<link href="stylesheets/bootstrap-switch.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
+	<link href="stylesheets/bootstrap-editable.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
+	<link href="stylesheets/daterange-picker.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
+	<link href="stylesheets/typeahead.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
+	<link href="stylesheets/summernote.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
+	<link href="stylesheets/ladda-themeless.min.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
 	<link href="stylesheets/social-buttons.css" media="all" rel="stylesheet" type="text/css" />
-	<link href="stylesheets/jquery.fileupload-ui.css" media="screen" rel="stylesheet" type="text/css" />
-	<link href="stylesheets/dropzone.css" media="screen" rel="stylesheet" type="text/css" />
-	<link href="stylesheets/nestable.css" media="screen" rel="stylesheet" type="text/css" />
-	<link href="stylesheets/pygments.css" media="all" rel="stylesheet" type="text/css" />
-	<link href="stylesheets/style.css" media="all" rel="stylesheet" type="text/css" />
-	<link href="stylesheets/app_style.css" media="all" rel="stylesheet" type="text/css" />
-	<link href="stylesheets/jquery-ui.css" media="all" rel="stylesheet" type="text/css" />
+	<link href="stylesheets/jquery.fileupload-ui.css?v=20261201t" media="screen" rel="stylesheet" type="text/css" />
+	<link href="stylesheets/dropzone.css?v=20261201t" media="screen" rel="stylesheet" type="text/css" />
+	<link href="stylesheets/nestable.css?v=20261201t" media="screen" rel="stylesheet" type="text/css" />
+	<link href="stylesheets/pygments.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
+	<link href="stylesheets/style.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
+	<link href="stylesheets/app_style.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
+	<link href="stylesheets/jquery-ui.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
 	
-	<link href="stylesheets/bootstrap-multiselect.css" media="all" rel="stylesheet" type="text/css" />
+	<link href="stylesheets/bootstrap-multiselect.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
 	
-	<link href="stylesheets/jquery.timepicker.css" media="all" rel="stylesheet" type="text/css" />
+	<link href="stylesheets/jquery.timepicker.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
 	
 	<!-- Modern UI Layer (loaded last to override legacy styles) -->
-	<link href="stylesheets/modern-ui.css?v=20261023list-align" media="all" rel="stylesheet" type="text/css" />
-	<link href="stylesheets/ew-datepicker.css?v=20260918datefield" media="all" rel="stylesheet" type="text/css" />
-<link href="stylesheets/ew-design-system.css?v=20261112stickyaction18" media="all" rel="stylesheet" type="text/css" />
-<link href="stylesheets/ew-pages-v2.css?v=20261113tfoot-right" media="all" rel="stylesheet" type="text/css" />
-<link href="stylesheets/ew-form-validation.css?v=20260911valfix" media="all" rel="stylesheet" type="text/css" />
-<link href="stylesheets/ew-skeleton.css?v=20261013loader2" media="all" rel="stylesheet" type="text/css" />
+	<link href="stylesheets/modern-ui.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
+	<link href="stylesheets/ew-datepicker.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
+<link href="stylesheets/ew-design-system.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
+<link href="stylesheets/ew-pages-v2.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
+<link href="stylesheets/ew-form-validation.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
+<link href="stylesheets/ew-skeleton.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
+<link href="stylesheets/ew-theme-dark.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
+<link href="stylesheets/ew-theme-app.css?v=20261201t" media="all" rel="stylesheet" type="text/css" />
+<link href="stylesheets/ew-account.css?v=20261201w" media="all" rel="stylesheet" type="text/css" />
 	
 	
 	
@@ -113,6 +118,7 @@
 	<script src="javascripts/duplicate_check.js" type="text/javascript"></script>
 	<script src="javascripts/ew-datepicker.js?v=20261123dismiss" type="text/javascript"></script>
 	<script src="javascripts/ew-form-validation.js?v=20260911reload" type="text/javascript"></script>
+	<script src="javascripts/ew-theme.js?v=20261201w" type="text/javascript" defer></script>
 	
 	<!-- Modern UI Toast Notification System -->
 	<style>
@@ -142,7 +148,7 @@
 		min-width:380px !important;
 		max-width:520px !important;
 		width:100% !important;
-		background:#fff !important;
+		background:var(--ewd-card, #fff) !important;
 		border-radius:14px !important;
 		padding:0 !important;
 		margin:0 !important;
@@ -188,11 +194,11 @@
 		display:flex !important;
 		align-items:center !important;
 		justify-content:center !important;
-		background:#ecfdf5 !important;
+		background:var(--ewd-surface, #ecfdf5) !important;
 	}
-	#ewToastWrap .ew-toast.error .ew-toast-icon{background:#fef2f2 !important;}
-	#ewToastWrap .ew-toast.warning .ew-toast-icon{background:#fff7ed !important;}
-	#ewToastWrap .ew-toast.info .ew-toast-icon{background:#eff6ff !important;}
+	#ewToastWrap .ew-toast.error .ew-toast-icon{background:var(--ewd-surface, #fef2f2) !important;}
+	#ewToastWrap .ew-toast.warning .ew-toast-icon{background:var(--ewd-surface, #fff7ed) !important;}
+	#ewToastWrap .ew-toast.info .ew-toast-icon{background:var(--ewd-surface, #eff6ff) !important;}
 	#ewToastWrap .ew-toast-icon i.fa{
 		font-size:20px !important;
 		line-height:1 !important;
@@ -202,10 +208,10 @@
 		height:auto !important;
 		display:block !important;
 	}
-	#ewToastWrap .ew-toast.success .ew-toast-icon i.fa{color:#0f6659 !important;}
-	#ewToastWrap .ew-toast.error .ew-toast-icon i.fa{color:#DD111E !important;}
-	#ewToastWrap .ew-toast.warning .ew-toast-icon i.fa{color:#f2542d !important;}
-	#ewToastWrap .ew-toast.info .ew-toast-icon i.fa{color:#2563eb !important;}
+	#ewToastWrap .ew-toast.success .ew-toast-icon i.fa{color:var(--ewd-info, #0f6659) !important;}
+	#ewToastWrap .ew-toast.error .ew-toast-icon i.fa{color:var(--ewd-danger, #DD111E) !important;}
+	#ewToastWrap .ew-toast.warning .ew-toast-icon i.fa{color:var(--ewd-danger, #f2542d) !important;}
+	#ewToastWrap .ew-toast.info .ew-toast-icon i.fa{color:var(--ewd-info, #2563eb) !important;}
 	#ewToastWrap .ew-toast-msg{
 		flex:1 1 auto !important;
 		min-width:0 !important;
@@ -214,7 +220,7 @@
 		font-size:15px !important;
 		font-weight:600 !important;
 		line-height:1.5 !important;
-		color:#1e293b !important;
+		color:var(--ewd-text, #1e293b) !important;
 		word-break:break-word !important;
 	}
 	#ewToastWrap .ew-toast-close{
@@ -226,8 +232,8 @@
 		padding:0 !important;
 		border:none !important;
 		border-radius:10px !important;
-		background:#f1f5f9 !important;
-		color:#64748b !important;
+		background:var(--ewd-surface, #f1f5f9) !important;
+		color:var(--ewd-muted, #64748b) !important;
 		cursor:pointer !important;
 		display:inline-flex !important;
 		align-items:center !important;
@@ -246,8 +252,8 @@
 		font-weight:normal !important;
 	}
 	#ewToastWrap .ew-toast-close:hover{
-		background:#e2e8f0 !important;
-		color:#334155 !important;
+		background:var(--ewd-surface, #e2e8f0) !important;
+		color:var(--ewd-link, #334155) !important;
 	}
 	@media (max-width:480px){
 		#ewToastWrap .ew-toast{min-width:0 !important;max-width:100% !important;}

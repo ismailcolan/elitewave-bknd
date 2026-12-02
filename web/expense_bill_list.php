@@ -27,12 +27,12 @@ $list_rows = expense_bill_fetch_list($conn);
 		}
 
 		#dataTable1 .col-actions .act-view {
-			background: #e8edf3;
-			color: #0A1E3D;
+			background: var(--ewd-surface, #e8edf3);
+			color: var(--ewd-text, #0A1E3D);
 		}
 
 		#dataTable1 .col-actions .act-view:hover {
-			background: #d5dde8;
+			background: var(--ewd-surface3, #d5dde8);
 		}
 
 		.ebill-view-meta {
@@ -47,7 +47,7 @@ $list_rows = expense_bill_fetch_list($conn);
 			font-weight: 700;
 			text-transform: uppercase;
 			letter-spacing: .04em;
-			color: #64748b;
+			color: var(--ewd-muted, #64748b);
 			margin: 0 0 4px;
 		}
 
@@ -55,18 +55,18 @@ $list_rows = expense_bill_fetch_list($conn);
 			margin: 0;
 			font-size: 14px;
 			font-weight: 600;
-			color: #0f172a;
+			color: var(--ewd-text, #0f172a);
 		}
 
 		.ebill-view-desc {
 			margin: 0 0 16px;
 			padding: 12px 14px;
-			background: #f8fafc;
-			border: 1px solid #e2e8f0;
+			background: var(--ewd-surface, #f8fafc);
+			border: 1px solid var(--ewd-border, #e2e8f0);
 			border-radius: 8px;
 			font-size: 13px;
 			line-height: 1.5;
-			color: #334155;
+			color: var(--ewd-link, #334155);
 		}
 
 		.ebill-attach-list {
@@ -94,7 +94,7 @@ $list_rows = expense_bill_fetch_list($conn);
 		#dataTable1 td.ebill-col-attach a,
 		#dataTable1 td.ebill-col-entry a.ebill-bill-entry-link {
 			font-weight: 600;
-			color: #06416F;
+			color: var(--ewd-link, #06416F);
 			text-decoration: none;
 		}
 

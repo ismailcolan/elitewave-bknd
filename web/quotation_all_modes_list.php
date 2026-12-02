@@ -17,10 +17,10 @@ $quote_type_labels = quotation_multi_mode_quote_types();
 	<?php include('include/css_js.php'); ?>
 	<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
 	<style>
-		.ew-status-chip { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #e2e8f0; color: #334155; }
-		.ew-status-chip.pending_approval, .ew-status-chip.sent, .ew-status-chip.approved { background: #fef3c7; color: #92400e; }
-		.ew-status-chip.customer_confirmed, .ew-status-chip.converted { background: #dcfce7; color: #166534; }
-		.ew-status-chip.rejected { background: #fee2e2; color: #991b1b; }
+		.ew-status-chip { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--ewd-surface, #e2e8f0); color: var(--ewd-link, #334155); }
+		.ew-status-chip.pending_approval, .ew-status-chip.sent, .ew-status-chip.approved { background: var(--ewd-warning-soft, #fef3c7); color: var(--ewd-warning, #92400e); }
+		.ew-status-chip.customer_confirmed, .ew-status-chip.converted { background: var(--ewd-success-soft, #dcfce7); color: var(--ewd-success, #166534); }
+		.ew-status-chip.rejected { background: var(--ewd-danger-soft, #fee2e2); color: var(--ewd-danger, #991b1b); }
 		.ew-create-split { display: inline-flex; gap: 6px; flex-wrap: wrap; }
 		<?php echo quotation_list_tab_css(); ?>
 	</style>

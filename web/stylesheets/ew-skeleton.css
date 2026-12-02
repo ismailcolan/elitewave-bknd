@@ -7,7 +7,7 @@
 .ew-skel-line,
 .ew-skel-block,
 .ew-skel-circle {
-  background: linear-gradient(90deg, #E8EDF4 0%, #F4F7FB 40%, #E8EDF4 80%);
+  background: linear-gradient(90deg, var(--ewd-surface, #E8EDF4) 0%, var(--ewd-surface, #F4F7FB) 40%, var(--ewd-surface, #E8EDF4) 80%);
   background-size: 200% 100%;
   animation: ew-skel-shimmer 1.15s ease-in-out infinite;
 }
@@ -34,7 +34,7 @@
   height: 100%;
   top: 0;
   left: 0;
-  background: rgba(241, 243, 247, 0.92);
+  background: var(--ewd-surface, rgba(241, 243, 247, 0.92));
   z-index: 4000;
   display: none;
   align-items: center;
@@ -83,7 +83,7 @@
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: #06416F;
+  color: var(--ewd-link, #06416F);
 }
 @keyframes ew-logo-pulse {
   0%, 100% { opacity: 0.45; }
@@ -92,8 +92,8 @@
 
 .ew-skel-card {
   width: min(420px, 92vw);
-  background: #fff;
-  border: 1px solid #D8DDE5;
+  background: var(--ewd-card, #fff);
+  border: 1px solid var(--ewd-border, #D8DDE5);
   border-radius: 14px;
   padding: 22px 22px 18px;
   box-shadow: 0 10px 30px rgba(10, 30, 61, 0.08);
