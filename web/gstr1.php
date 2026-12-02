@@ -38,6 +38,8 @@ $crumbs = array(
 						</div>
 						<div class="ew-page-head-right">
 							<span class="report-count" id="gstr1_report_count"></span>
+							<button type="button" class="ew-btn-v2 ew-btn-v2-primary" id="gstr1_export_json" title="Live JSON from classified vouchers">Export GSTR-1 JSON</button>
+							<button type="button" class="ew-btn-v2 ew-btn-v2-outline" id="gstr1_export_json_ready" title="Excludes action-pending vouchers">Export (strict)</button>
 							<a href="gstr1_statistics.php?<?php echo htmlspecialchars(http_build_query($base), ENT_QUOTES, 'UTF-8'); ?>" class="ew-btn-v2 ew-btn-v2-outline">Statistics</a>
 						</div>
 					</div>
@@ -61,6 +63,7 @@ $crumbs = array(
 					</div>
 
 					<div id="gstr1_header_host"></div>
+					<div id="gstr1_filing_host"></div>
 					<div id="gstr1_counts_host"></div>
 					<div id="gstr1_return_host"></div>
 				</div>
@@ -122,6 +125,51 @@ $(function () {
 		$('#gstr1_header_host').html(html);
 	}
 
+	var lastFilingValidation = null;
+
+	function renderFilingPanel(data) {
+		var v = data.filing_validation || {};
+		var m = data.filing_meta || {};
+		lastFilingValidation = v;
+		var html = '<div class="ew-card" id="gstr1_filing_card"><div class="ew-card-toolbar"><h2>Portal JSON (live)</h2><span class="text-muted" style="font-size:12px;">Refreshes when you load the return</span></div><div class="ew-form-body">';
+		html += '<div class="gstr1-filing-grid">';
+		html += '<div><div class="filter-label">B2B invoices</div><strong>' + (v.counts && v.counts.b2b_invoices != null ? v.counts.b2b_invoices : '—') + '</strong></div>';
+		html += '<div><div class="filter-label">CDNR notes</div><strong>' + (v.counts && v.counts.cdnr_notes != null ? v.counts.cdnr_notes : '0') + '</strong></div>';
+		html += '<div><div class="filter-label">Skipped</div><strong>' + (v.counts && v.counts.skipped != null ? v.counts.skipped : '0') + '</strong></div>';
+		html += '</div>';
+		(v.errors || []).forEach(function (msg) {
+			html += '<div class="gstr1-filing-msg is-error">' + msg + '</div>';
+		});
+		if (v.ok && !(v.warnings || []).length) {
+			html += '<div class="gstr1-filing-msg is-ok">Ready for export. HSN is rolled up by SAC; doc issue uses exported invoice numbers only.</div>';
+		}
+		var warnShown = 0;
+		(v.warnings || []).forEach(function (msg) {
+			if (warnShown >= 8) { return; }
+			html += '<div class="gstr1-filing-msg is-warn">' + msg + '</div>';
+			warnShown++;
+		});
+		if ((v.warnings || []).length > 8) {
+			html += '<div class="gstr1-filing-msg is-warn">' + ((v.warnings.length - 8) + ' more warnings — review voucher register (action pending).') + '</div>';
+		}
+		if (data.filing_compare) {
+			var fc = data.filing_compare;
+			if (fc.match) {
+				html += '<div class="gstr1-filing-msg is-ok">Matches filed reference JSON for this period.</div>';
+			} else {
+				var d = fc.diff || {};
+				var extras = (d.b2b_invoices && d.b2b_invoices.extra_in_built) ? d.b2b_invoices.extra_in_built.join(', ') : '';
+				var missing = (d.b2b_invoices && d.b2b_invoices.missing_in_built) ? d.b2b_invoices.missing_in_built.join(', ') : '';
+				if (extras) { html += '<div class="gstr1-filing-msg is-warn">Extra vs filed B2B: ' + extras + '</div>'; }
+				if (missing) { html += '<div class="gstr1-filing-msg is-warn">Missing vs filed B2B: ' + missing + '</div>'; }
+			}
+		}
+		html += '<p class="gstr1-metric-footnote">Mark <code>gstr1_filing_exclude</code> on an invoice or credit note to omit it from JSON (same period still shows in MIS).</p>';
+		html += '<div class="gstr1-filing-actions"><button type="button" class="ew-btn-v2 ew-btn-v2-outline" id="gstr1_compare_filed">Compare to filed Oct-2026 sample</button></div>';
+		html += '</div></div>';
+		$('#gstr1_filing_host').html(html);
+	}
+
 	function renderReturn(data) {
 		var rv = data.return_view || {};
 		var rows = rv.rows || [];
@@ -160,17 +208,26 @@ $(function () {
 			return;
 		}
 		Gstr1Report.showSkeleton($('#gstr1_header_host'));
+		Gstr1Report.showSkeleton($('#gstr1_filing_host'));
 		Gstr1Report.showSkeleton($('#gstr1_counts_host'));
 		Gstr1Report.showSkeleton($('#gstr1_return_host'));
 		$('#gstr1_active_bar').show();
 		$('#gstr1_date_pill').text(datePill());
 		$('#gstr1_active_gstin').text(p.gstin || '');
 
-		Gstr1Report.fetch('summary', p, function (data) {
+		var pending = 0;
+		function tick() {
+			pending--;
+			if (pending > 0) { return; }
 			hideFullPageLoader();
+		}
+
+		pending = 2;
+		Gstr1Report.fetch('summary', p, function (data) {
 			if (!data.ok) {
 				Gstr1Report.showError($('#gstr1_counts_host'), data.error);
 				Gstr1Report.showError($('#gstr1_return_host'), data.error);
+				tick();
 				return;
 			}
 			var c = data.counts || {};
@@ -189,9 +246,27 @@ $(function () {
 				}
 				Gstr1Report.showError($('#gstr1_return_host'), msg);
 			}
+			tick();
 		}, function () {
-			hideFullPageLoader();
 			Gstr1Report.showError($('#gstr1_return_host'), 'Network error loading GSTR-1.');
+			tick();
+		});
+
+		Gstr1Report.fetch('filing_json', p, function (data) {
+			if (!data.ok) {
+				Gstr1Report.showError($('#gstr1_filing_host'), data.error || 'Filing JSON unavailable.');
+				tick();
+				return;
+			}
+			renderFilingPanel({
+				filing_validation: data.filing_validation,
+				filing_meta: data.filing_meta,
+				filing_compare: null
+			});
+			tick();
+		}, function () {
+			Gstr1Report.showError($('#gstr1_filing_host'), 'Network error loading filing preview.');
+			tick();
 		});
 	}
 
@@ -199,6 +274,46 @@ $(function () {
 	$(document).on('gstr1:reload', load);
 
 	Gstr1Report.bindDrillClicks($root, { source: 'gstr1' });
+
+	function exportFilingJson(filingReadyOnly) {
+		var p = Gstr1Report.periodParams($root);
+		if (!p.from_date || !p.to_date) {
+			if (typeof ewFormToast === 'function') {
+				ewFormToast('Please select From Date and To Date.', 'error', 5000);
+			}
+			return;
+		}
+		if (!filingReadyOnly && lastFilingValidation && lastFilingValidation.ok === false) {
+			if (typeof ewFormToast === 'function') {
+				ewFormToast('Fix filing errors before export.', 'error', 6000);
+			}
+			return;
+		}
+		if (!filingReadyOnly && lastFilingValidation && (lastFilingValidation.warnings || []).length) {
+			if (!window.confirm('There are filing warnings (e.g. action pending). Export anyway?')) {
+				return;
+			}
+		}
+		var q = $.param($.extend({}, p, {
+			filing_ready_only: filingReadyOnly ? 1 : 0,
+			allow_validation_errors: 1
+		}));
+		window.location.href = 'gstr1_export_json.php?' + q;
+	}
+
+	$root.on('click', '#gstr1_compare_filed', function () {
+		var p = Gstr1Report.periodParams($root);
+		Gstr1Report.fetch('filing_compare', p, function (data) {
+			if (!data.ok) {
+				if (typeof ewFormToast === 'function') { ewFormToast(data.error || 'Compare failed', 'error', 5000); }
+				return;
+			}
+			var payload = { filing_validation: lastFilingValidation, filing_meta: data.filing_meta, filing_compare: data.filing_compare };
+			renderFilingPanel(payload);
+		});
+	});
+	$('#gstr1_export_json').on('click', function () { exportFilingJson(false); });
+	$('#gstr1_export_json_ready').on('click', function () { exportFilingJson(true); });
 
 	$(window).on('load', function () {
 		hideFullPageLoader();

@@ -5,6 +5,8 @@ header('Content-Type: application/json; charset=utf-8');
 require_once 'include/connect.php';
 require_once 'include/function.php';
 require_once 'include/gstr1_aggregates.php';
+require_once 'include/gstr1_filing_json.php';
+require_once 'include/gstr1_filing_compare.php';
 
 $cmd = isset($_REQUEST['cmd']) ? trim((string) $_REQUEST['cmd']) : 'summary';
 $gstin = isset($_REQUEST['gstin']) ? gst_tax_normalize_gstin($_REQUEST['gstin']) : '';
@@ -65,6 +67,40 @@ switch ($cmd) {
 		break;
 	case 'not_relevant':
 		$response['not_relevant'] = gstr1_not_relevant_summary($vouchers);
+		break;
+	case 'filing_json':
+		$filing_opts = array(
+			'filing_ready_only' => !empty($_REQUEST['filing_ready_only']),
+		);
+		if (isset($_REQUEST['include_action_pending'])) {
+			$filing_opts['include_action_pending'] = !empty($_REQUEST['include_action_pending']);
+		}
+		$built = gstr1_build_filing_json($conn, $pack, $filing_opts);
+		$response['filing'] = $built['filing'];
+		$response['filing_validation'] = $built['validation'];
+		$response['filing_meta'] = $built['meta'];
+		break;
+	case 'filing_compare':
+		$built = gstr1_build_filing_json($conn, $pack, array());
+		$ref_path = isset($_REQUEST['reference_path']) ? trim((string) $_REQUEST['reference_path']) : '';
+		if ($ref_path === '') {
+			$ref_path = __DIR__ . '/qrcode/33AANFE0019N1ZG_GSTR1_OCT-2026_10112026_231117.json';
+		}
+		$ref_path = realpath($ref_path);
+		$web_root = realpath(__DIR__);
+		if (!$ref_path || strpos($ref_path, $web_root) !== 0) {
+			$response['ok'] = false;
+			$response['error'] = 'Invalid reference path.';
+			break;
+		}
+		$ref = gstr1_filing_load_reference_file($ref_path);
+		if (!empty($ref['error'])) {
+			$response['ok'] = false;
+			$response['error'] = $ref['error'];
+			break;
+		}
+		$response['filing_compare'] = gstr1_filing_compare($built['filing'], $ref['body']);
+		$response['filing_meta'] = $built['meta'];
 		break;
 	default:
 		$response['error'] = 'Unknown command';

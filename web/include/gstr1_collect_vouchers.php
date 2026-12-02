@@ -6,6 +6,7 @@ require_once __DIR__ . '/billing_receipt_functions.php';
 require_once __DIR__ . '/billing_proforma_functions.php';
 require_once __DIR__ . '/expense_bill_helpers.php';
 require_once __DIR__ . '/expense_general_helpers.php';
+require_once __DIR__ . '/gstr1_filing_policy.php';
 
 function gstr1_date_between_sql($column, $from_esc, $to_esc)
 {
@@ -28,6 +29,7 @@ function gstr1_collect_vouchers($conn, array $period)
 	$list = array();
 
 	ensure_billing_tables($conn);
+	gstr1_ensure_filing_schema($conn);
 	ensure_billing_note_tables($conn);
 	ensure_billing_receipt_tables($conn);
 	expense_bill_ensure_schema($conn);
@@ -36,7 +38,7 @@ function gstr1_collect_vouchers($conn, array $period)
 	$date_inv = gstr1_date_between_sql('m.invoice_date', $from_esc, $to_esc);
 	$sql = "SELECT m.billing_invoice_id, m.invoice_no, m.invoice_date, m.invoice_series, m.status, m.is_active,
 			m.taxable_value, m.total_freight, m.cgst_amount, m.sgst_amount, m.igst_amount, m.cess_amount,
-			m.gst_amount, m.grand_total, m.customer_id,
+			m.gst_amount, m.grand_total, m.customer_id, COALESCE(m.gstr1_filing_exclude, 0) AS gstr1_filing_exclude,
 			c.client_company_name, c.gst_no, c.pan_no, c.gst_registration_type, c.state AS client_state_id
 		FROM billing_invoice_master m
 		LEFT JOIN client c ON c.client_id = m.customer_id
@@ -56,7 +58,8 @@ function gstr1_collect_vouchers($conn, array $period)
 	$date_cn = gstr1_date_between_sql('n.note_date', $from_esc, $to_esc);
 	$sql = "SELECT n.billing_note_id, n.note_no, n.note_date, n.status, n.note_type, n.party_type,
 			n.taxable_value, n.cgst_amount, n.sgst_amount, n.igst_amount, n.gst_amount, n.grand_total,
-			n.against_invoice_id, n.party_id, inv.invoice_no AS against_invoice_no, inv.invoice_date AS against_invoice_date,
+			n.against_invoice_id, n.party_id, COALESCE(n.gstr1_filing_exclude, 0) AS gstr1_filing_exclude,
+			inv.invoice_no AS against_invoice_no, inv.invoice_date AS against_invoice_date,
 			c.client_company_name, c.gst_no, c.pan_no, c.gst_registration_type, c.state AS client_state_id
 		FROM billing_note_master n
 		LEFT JOIN client c ON c.client_id = n.party_id AND n.party_type='client'
@@ -235,6 +238,7 @@ function gstr1_raw_voucher(array $row, $type_key, $id_field, $date_field, $no_fi
 		'against_invoice_date' => trim((string) ($row['against_invoice_date'] ?? '')),
 		'receipt_type' => trim((string) ($row['receipt_type'] ?? '')),
 		'invoice_series' => strtoupper(trim((string) ($row['invoice_series'] ?? ''))),
+		'gstr1_filing_exclude' => !empty($row['gstr1_filing_exclude']),
 		'trans_table' => '',
 		'transaction_id' => 0,
 		'qty_inward' => 0,
