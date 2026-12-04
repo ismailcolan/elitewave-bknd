@@ -702,8 +702,9 @@ function quotation_multi_mode_rows_html_by_quotation_id($conn, $quotation_id, $f
 	if (empty($rows)) {
 		return '';
 	}
+	require_once __DIR__ . '/vehicle_type_helpers.php';
 	$mode_catalog = quotation_mode_transport_catalog($conn);
-	$vehicle_types = quotation_load_vehicle_types($conn);
+	$vehicle_types = ew_vehicle_type_list($conn, true);
 	$delivery_days_opts = quotation_delivery_days_options();
 	$html = '';
 	foreach ($rows as $mr) {

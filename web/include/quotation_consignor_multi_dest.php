@@ -680,8 +680,9 @@ function quotation_multi_dest_rows_html_by_quotation_id($conn, $quotation_id, $f
 	$city_catalog = $compact_cities
 		? quotation_city_state_catalog($conn, array_values($extra_city_ids), true)
 		: quotation_city_state_catalog($conn, array_values($extra_city_ids));
-	$modes = quotation_load_transport_modes($conn);
-	$vehicle_types = quotation_load_vehicle_types($conn);
+	require_once __DIR__ . '/vehicle_type_helpers.php';
+	$modes = quotation_mode_transport_catalog($conn);
+	$vehicle_types = ew_vehicle_type_list($conn, true);
 	$delivery_days_opts = quotation_delivery_days_options();
 	$html = '';
 	foreach ($rows as $dr) {
