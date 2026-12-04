@@ -1,0 +1,23 @@
+Migration snapshots — NOT used at runtime
+==========================================
+
+These folders hold copies of PHP files from BEFORE each module was moved under web/modules/.
+They exist only so you can undo one module without git.
+
+  .rollback-dashboard-module   → modules/dashboard/
+  .rollback-expense-module      → modules/expense/
+  .rollback-marketing-module    → modules/marketing/
+  .rollback-booking-module      → modules/booking/
+  .rollback-billing-module      → modules/billing/
+  .rollback-gst_tds-module       → modules/gst_tds/
+  .rollback-mis-module           → modules/mis/
+  .rollback-partners-module     → modules/partners/
+  .rollback-portal-module       → modules/portal/
+  .rollback-tools-module        → modules/tools/
+  .rollback-general-module      → modules/general/
+
+HTTP access to .rollback-* is blocked (.htaccess). Do not link from menu.
+
+When modules are stable for weeks, you may move all .rollback-* to php/_archive/ (outside web/).
+
+Per-module restore steps: see each .rollback-*/README.txt

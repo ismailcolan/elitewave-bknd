@@ -96,28 +96,9 @@
 	}
 
 	function refreshDestMasterPagination() {
-		if (!window.QUOTATION_DEST_MASTER_ONLY) {
-			return;
+		if (typeof window.refreshMdDestTablePagination === 'function') {
+			window.refreshMdDestTablePagination();
 		}
-		var $rows = $('#md_dest_tbody tr.md-row');
-		var total = $rows.length;
-		var pageSize = DEST_PAGE_SIZE;
-		var totalPages = Math.max(1, Math.ceil(total / pageSize));
-		if (destMasterPage > totalPages) {
-			destMasterPage = totalPages;
-		}
-		if (destMasterPage < 1) {
-			destMasterPage = 1;
-		}
-		var start = (destMasterPage - 1) * pageSize;
-		var end = start + pageSize;
-		$rows.each(function(i) {
-			$(this).toggleClass('ew-dest-master-page-hidden', !(i >= start && i < end));
-		});
-		var from = total === 0 ? 0 : start + 1;
-		var to = Math.min(end, total);
-		$('#md_dest_pager_info').text('Showing ' + from + ' to ' + to + ' of ' + total + ' entries');
-		$('#md_dest_pagination').html(destMasterPaginateHtml(totalPages));
 	}
 
 	window.refreshDestMasterPagination = refreshDestMasterPagination;
@@ -140,25 +121,6 @@
 			window.setTimeout(initDestMasterStickyActions, 50);
 		});
 
-		$(document).on('click', '#md_dest_pagination .paginate_button[data-page]', function() {
-			var page = $(this).data('page');
-			var total = $('#md_dest_tbody tr.md-row').length;
-			var totalPages = Math.max(1, Math.ceil(total / DEST_PAGE_SIZE));
-			if (page === 'prev') {
-				destMasterPage = Math.max(1, destMasterPage - 1);
-			} else if (page === 'next') {
-				destMasterPage = Math.min(totalPages, destMasterPage + 1);
-			} else {
-				destMasterPage = parseInt(page, 10) || 1;
-			}
-			refreshDestMasterPagination();
-		});
-		$(document).on('change', '#md_dest_page_size', function() {
-			DEST_PAGE_SIZE = parseInt($(this).val(), 10) || 25;
-			destMasterPage = 1;
-			refreshDestMasterPagination();
-		});
-
 		function saveDestMaster($btn, forceReplace) {
 			var maxRows = parseInt(window.QUOTATION_DEST_MASTER_MAX_ROWS, 10) || 2000;
 			var rowCount = $('#md_dest_tbody tr.md-row').length;
@@ -172,8 +134,11 @@
 					var $badRow = $('#md_dest_tbody tr.md-row').has('.md-field-error').first();
 					if ($badRow.length) {
 						var badIdx = $('#md_dest_tbody tr.md-row').index($badRow);
-						destMasterPage = Math.floor(badIdx / DEST_PAGE_SIZE) + 1;
-						refreshDestMasterPagination();
+						if (typeof window.ewMdDestGoToRowIndex === 'function') {
+							window.ewMdDestGoToRowIndex(badIdx);
+						} else {
+							refreshDestMasterPagination();
+						}
 					}
 					$('#response').hide();
 					return;

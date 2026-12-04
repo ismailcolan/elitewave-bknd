@@ -1387,6 +1387,107 @@ function billing_invoice_sync_gst_from_rules($conn, $billing_invoice_id, $user_i
     return true;
 }
 
+/**
+ * Push CGST/SGST/IGST from each linked GCN row onto invoice detail + master totals.
+ * Use when booking gst_type/amounts were corrected but invoice customer_id implies a different rule path.
+ */
+function billing_invoice_sync_gst_from_booking_stored($conn, $billing_invoice_id, $user_id = 0)
+{
+    $billing_invoice_id = (int) $billing_invoice_id;
+    $user_id = (int) $user_id;
+    if ($billing_invoice_id <= 0) {
+        return false;
+    }
+
+    $data = billing_get_invoice($conn, $billing_invoice_id);
+    if (!$data) {
+        return false;
+    }
+    if (($data['master']['status'] ?? '') === 'cancelled') {
+        return false;
+    }
+
+    $recalc_lines = array();
+    foreach ($data['details'] as $d) {
+        $tbl = preg_replace('/[^a-zA-Z0-9_]/', '', $d['trans_table'] ?? '');
+        $tid = (int) ($d['transaction_id'] ?? 0);
+        if ($tbl === '' || $tid <= 0) {
+            continue;
+        }
+        $q = mysqli_query($conn, "SELECT * FROM `$tbl` WHERE transaction_id='$tid' LIMIT 1");
+        if (!$q || !($row = mysqli_fetch_assoc($q))) {
+            continue;
+        }
+        $line_agg = billing_invoice_lines_aggregate($conn, $tbl, $tid);
+        $amounts = billing_amounts_from_booking_row($row, $line_agg);
+        $taxable = billing_format_money($amounts['taxable']);
+        $cgst = billing_format_money($row['cgst_amount'] ?? 0);
+        $sgst = billing_format_money($row['sgst_amount'] ?? 0);
+        $igst = billing_format_money($row['igst_amount'] ?? 0);
+        $cess = billing_format_money($row['cess_amount'] ?? 0);
+        $gst = billing_format_money($row['gst_amount'] ?? 0);
+        $line_total = billing_format_money((float) $taxable + (float) $gst);
+
+        $recalc_lines[] = array(
+            'detail_id' => (int) ($d['detail_id'] ?? 0),
+            'freight_amount' => billing_format_money($amounts['freight']),
+            'other_charges' => billing_format_money($amounts['other']),
+            'taxable_value' => $taxable,
+            'cgst_amount' => $cgst,
+            'sgst_amount' => $sgst,
+            'igst_amount' => $igst,
+            'cess_amount' => $cess,
+            'gst_amount' => $gst,
+            'total_amount' => $line_total,
+            'invoiced_amount' => $line_total,
+        );
+    }
+
+    if (empty($recalc_lines)) {
+        return false;
+    }
+
+    $totals = billing_sum_lines($recalc_lines);
+    $now = date('Y-m-d H:i:s');
+    $esc_words = mysqli_real_escape_string($conn, gst_tax_report_amount_in_words((float) $totals['grand_total']));
+
+    mysqli_query($conn, "UPDATE billing_invoice_master SET
+        total_freight='{$totals['total_freight']}',
+        total_other='{$totals['total_other']}',
+        taxable_value='{$totals['taxable_value']}',
+        cgst_amount='{$totals['cgst_amount']}',
+        sgst_amount='{$totals['sgst_amount']}',
+        igst_amount='{$totals['igst_amount']}',
+        cess_amount='{$totals['cess_amount']}',
+        gst_amount='{$totals['gst_amount']}',
+        grand_total='{$totals['grand_total']}',
+        total_words='$esc_words',
+        updated_at='$now',
+        updated_by='$user_id'
+        WHERE billing_invoice_id='$billing_invoice_id'");
+
+    foreach ($recalc_lines as $line) {
+        $detail_id = (int) ($line['detail_id'] ?? 0);
+        if ($detail_id <= 0) {
+            continue;
+        }
+        mysqli_query($conn, "UPDATE billing_invoice_details SET
+            freight_amount='{$line['freight_amount']}',
+            other_charges='{$line['other_charges']}',
+            taxable_value='{$line['taxable_value']}',
+            cgst_amount='{$line['cgst_amount']}',
+            sgst_amount='{$line['sgst_amount']}',
+            igst_amount='{$line['igst_amount']}',
+            cess_amount='{$line['cess_amount']}',
+            gst_amount='{$line['gst_amount']}',
+            total_amount='{$line['total_amount']}',
+            invoiced_amount='{$line['invoiced_amount']}'
+            WHERE detail_id='$detail_id'");
+    }
+
+    return true;
+}
+
 function billing_get_invoice($conn, $billing_invoice_id)
 {
     $billing_invoice_id = (int) $billing_invoice_id;

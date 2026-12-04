@@ -116,7 +116,7 @@ function gcn_gst_invoice_base_url()
         : 'elitewave360.in';
     $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'https';
 
-    return $scheme . '://' . $host . '/web/';
+    return $scheme . '://' . $host . '/admin/';
 }
 
 /**

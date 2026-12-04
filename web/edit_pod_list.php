@@ -1,3 +1,1 @@
-<?php
-header('Location:pod_list.php');
-exit;
+routes/dispatch.php

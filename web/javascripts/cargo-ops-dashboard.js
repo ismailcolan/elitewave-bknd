@@ -265,16 +265,16 @@
   function syncFilterButtons() {
     var fs = document.getElementById('trkFilters');
     if (fs) {
-      fs.querySelectorAll('[data-f-status]').forEach(function (btn) {
+    fs.querySelectorAll('[data-f-status]').forEach(function (btn) {
         var st = btn.getAttribute('data-f-status');
         var on = state.filterView !== 'need' && st === state.filterStatus;
         btn.classList.toggle('on', on);
       });
       fs.querySelectorAll('[data-f-view]').forEach(function (btn) {
         btn.classList.toggle('on', btn.getAttribute('data-f-view') === state.filterView);
-      });
-      fs.querySelectorAll('[data-f-mode]').forEach(function (btn) {
-        btn.classList.toggle('on', btn.getAttribute('data-f-mode') === state.filterMode);
+    });
+    fs.querySelectorAll('[data-f-mode]').forEach(function (btn) {
+      btn.classList.toggle('on', btn.getAttribute('data-f-mode') === state.filterMode);
       });
     }
     document.querySelectorAll('#trkKpis .trk-k[data-filter-status]').forEach(function (btn) {
@@ -646,10 +646,10 @@
     var destHtml = '';
 
     active.forEach(function (item, idx) {
-      var A = xyPair(item.origin_coords);
-      var B = xyPair(item.dest_coords);
+    var A = xyPair(item.origin_coords);
+    var B = xyPair(item.dest_coords);
       if (!A || !B) return;
-      var mkey = modeKey(item);
+    var mkey = modeKey(item);
       var col = ROUTE_PALETTE[idx % ROUTE_PALETTE.length] || MODE_ROUTE_COL[mkey] || '#0A8FB0';
       var isSel = selectedGrn && item.grn_no === selectedGrn;
       if (isSel) selectedOnMap = item;
@@ -1109,7 +1109,7 @@
         if (e.key === '/' && document.activeElement && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
           var inp = document.getElementById('trkSearch');
           if (inp) {
-            e.preventDefault();
+        e.preventDefault();
             inp.focus();
           }
         }

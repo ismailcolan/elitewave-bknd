@@ -1,0 +1,10 @@
+# Apache: hub files at root; other screens → single dispatch.php + ew_app_routes.php
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /admin/
+
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+RewriteRule ^([A-Za-z0-9_\-\.]+\.php)$ routes/dispatch.php?ew_script=$1 [L,QSA]
+</IfModule>
