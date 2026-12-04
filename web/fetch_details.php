@@ -1631,6 +1631,7 @@ if ($cmd == 'get_quotation_dest_rows_by_id') {
 		echo json_encode(array('ok' => false, 'message' => 'Rate Quotation module is not enabled.'));
 		exit;
 	}
+	require_once __DIR__ . '/include/quotation_functions.php';
 	require_once __DIR__ . '/include/quotation_consignor_multi_dest.php';
 	$src_qid = (int) ($_REQUEST['quotation_id'] ?? 0);
 	if ($src_qid <= 0) {
@@ -1661,6 +1662,7 @@ if ($cmd == 'get_quotation_mode_rows_by_id') {
 		echo json_encode(array('ok' => false, 'message' => 'Rate Quotation module is not enabled.'));
 		exit;
 	}
+	require_once __DIR__ . '/include/quotation_functions.php';
 	require_once __DIR__ . '/include/quotation_multi_mode.php';
 	$src_qid = (int) ($_REQUEST['quotation_id'] ?? 0);
 	if ($src_qid <= 0) {
