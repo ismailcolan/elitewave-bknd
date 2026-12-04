@@ -2421,11 +2421,14 @@ if ($form_name == 'add_new_consignment') {
         $bill_to_branch_id = isset($_POST['bill_to_branch']) ? (int) $_POST['bill_to_branch'] : 0;
         $consignee_branch_id = isset($_POST['consignee_branch']) ? (int) $_POST['consignee_branch'] : 0;
         $ship_to_client_id = ew_booking_normalize_ship_to_client_id($_POST['ship_to_client'] ?? 0, $consignee);
+        ew_booking_apply_client_branch($conn, $consignor_branch_id, $address1, $address2, $city, $state, $pincode, $phone, $gst_no);
+        ew_booking_apply_client_branch($conn, $consignee_branch_id, $con_address1, $con_address2, $con_city, $con_state, $con_pincode, $con_phone, $con_gst);
         if ($ship_to_client_id > 0) {
             ew_booking_fill_party_address_from_client($conn, $ship_to_client_id, $con_address1, $con_address2, $con_city, $con_state, $con_pincode, $con_phone, $con_gst);
-            ew_booking_apply_client_branch($conn, $consignee_branch_id, $con_address1, $con_address2, $con_city, $con_state, $con_pincode, $con_phone, $con_gst);
             ew_booking_apply_ship_to_route($conn, $ship_to_client_id, $consignee_branch_id, $_POST);
             $destination = $_POST['destination'];
+        } else {
+            ew_booking_sync_destination_from_consignee($ship_to_client_id, $con_city, $destination);
         }
         $ftl_type = $_POST['truck_type'];
 
@@ -4006,6 +4009,8 @@ if ($form_name == 'edit_consignment_details') {
     if ($ship_to_client_id > 0) {
         ew_booking_apply_ship_to_route($conn, $ship_to_client_id, $consignee_branch_id, $_POST);
         $destination = $_POST['destination'];
+    } else {
+        ew_booking_sync_destination_from_consignee($ship_to_client_id, $con_city, $destination);
     }
     // Volumetric Values
     $len = $_POST['length'] ? $_POST['length'] : null;
@@ -4494,6 +4499,18 @@ if ($form_name == 'edit_consignment_details_manual') {
     $vehicle_loading_unloading = isset($_POST['vehicle_loading_unloading']) ? $_POST['vehicle_loading_unloading'] : null;
     $consignor_branch_id = isset($_POST['consignor_branch']) ? (int) $_POST['consignor_branch'] : 0;
     $consignee_branch_id = isset($_POST['consignee_branch']) ? (int) $_POST['consignee_branch'] : 0;
+    ew_booking_apply_client_branch($conn, $consignor_branch_id, $address1, $address2, $city, $state, $pincode, $phone, $gst_no);
+    ew_booking_apply_client_branch($conn, $consignee_branch_id, $con_address1, $con_address2, $con_city, $con_state, $con_pincode, $con_phone, $con_gst);
+    $ship_to_client_id = isset($ship_to_client_id) ? (int) $ship_to_client_id : 0;
+    if ($ship_to_client_id <= 0 && !empty($_POST['ship_to_client'])) {
+        $ship_to_client_id = ew_booking_normalize_ship_to_client_id($_POST['ship_to_client'], $consignee);
+    }
+    if ($ship_to_client_id > 0) {
+        ew_booking_apply_ship_to_route($conn, $ship_to_client_id, $consignee_branch_id, $_POST);
+        $destination = $_POST['destination'];
+    } else {
+        ew_booking_sync_destination_from_consignee($ship_to_client_id, $con_city, $destination);
+    }
     $supplier_invoice_value = isset($_POST['supplier_invoice_value']) ? $_POST['supplier_invoice_value'] : '';
     $description_of_goods = isset($_POST['description_of_goods']) ? $_POST['description_of_goods'] : '';
     $quotation_approval = isset($_POST['quotation_approval']) ? $_POST['quotation_approval'] : '';
@@ -8265,5 +8282,72 @@ if ($form_name == 'restore_gst_tax_master') {
         'status' => $ok ? 1 : 0,
         'message' => $ok ? 'GST tax profile restored.' : 'Restore failed.',
     ));
+    exit;
+}
+
+if ($form_name == 'add_website_faq' || $form_name == 'edit_website_faq') {
+    require_once __DIR__ . '/include/public_website_helpers.php';
+    header('Content-Type: application/json; charset=utf-8');
+    public_website_ensure_tables($conn);
+    $question = trim((string) ($_POST['question'] ?? ''));
+    $answer = trim((string) ($_POST['answer'] ?? ''));
+    $category = trim((string) ($_POST['category'] ?? 'general'));
+    $sort = (int) ($_POST['sort_order'] ?? 0);
+    if ($question === '' || $answer === '') {
+        echo json_encode(array('status' => 0, 'message' => 'Question and answer are required.'));
+        exit;
+    }
+    $qEsc = mysqli_real_escape_string($conn, $question);
+    $aEsc = mysqli_real_escape_string($conn, $answer);
+    $cEsc = mysqli_real_escape_string($conn, $category === '' ? 'general' : $category);
+    $now = date('Y-m-d H:i:s');
+    if ($form_name === 'add_website_faq') {
+        $ok = mysqli_query($conn, "INSERT INTO website_faq (question, answer, category, sort_order, status, created_at, updated_at)
+            VALUES ('$qEsc', '$aEsc', '$cEsc', '$sort', 0, '$now', '$now')");
+    } else {
+        $faqId = (int) ($_POST['faq_id'] ?? 0);
+        if ($faqId <= 0) {
+            echo json_encode(array('status' => 0, 'message' => 'Invalid FAQ.'));
+            exit;
+        }
+        $ok = mysqli_query($conn, "UPDATE website_faq SET question='$qEsc', answer='$aEsc', category='$cEsc',
+            sort_order='$sort', updated_at='$now' WHERE faq_id='$faqId' LIMIT 1");
+    }
+    echo json_encode(array('status' => $ok ? 1 : 0, 'message' => $ok ? 'FAQ saved.' : 'Save failed.'));
+    exit;
+}
+
+if ($form_name == 'toggle_website_faq') {
+    require_once __DIR__ . '/include/public_website_helpers.php';
+    header('Content-Type: application/json; charset=utf-8');
+    public_website_ensure_tables($conn);
+    $faqId = (int) ($_POST['faq_id'] ?? 0);
+    $status = (int) ($_POST['status'] ?? 0);
+    $newStatus = $status === 0 ? 1 : 0;
+    $ok = mysqli_query($conn, "UPDATE website_faq SET status='$newStatus' WHERE faq_id='$faqId' LIMIT 1");
+    echo json_encode(array('status' => $ok ? 1 : 0, 'message' => $ok ? 'Status updated.' : 'Update failed.', 'new_status' => $newStatus));
+    exit;
+}
+
+if ($form_name == 'del_website_faq') {
+    require_once __DIR__ . '/include/public_website_helpers.php';
+    header('Content-Type: application/json; charset=utf-8');
+    public_website_ensure_tables($conn);
+    $faqId = (int) ($_POST['faq_id'] ?? 0);
+    $ok = mysqli_query($conn, "DELETE FROM website_faq WHERE faq_id='$faqId' LIMIT 1");
+    echo json_encode(array('status' => $ok ? 1 : 0, 'message' => $ok ? 'FAQ deleted.' : 'Delete failed.'));
+    exit;
+}
+
+if ($form_name == 'save_website_content') {
+    require_once __DIR__ . '/include/public_website_helpers.php';
+    header('Content-Type: application/json; charset=utf-8');
+    $keys = array('company_story', 'company_story_short', 'mission', 'vision', 'founded_year');
+    foreach ($keys as $key) {
+        if (array_key_exists($key, $_POST)) {
+            public_website_content_set($conn, $key, (string) $_POST[$key], (int) $updated_by);
+        }
+    }
+    echo json_encode(array('status' => 1, 'message' => 'Website content saved.'));
     exit;
 }

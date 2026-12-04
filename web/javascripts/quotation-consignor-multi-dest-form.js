@@ -101,9 +101,305 @@
 		return $.trim($('#party_name').val()) || '—';
 	}
 
+	var mdOriginFilterActive = false;
+	var mdOriginCatalog = [];
+	var mdSelectedOrigins = {};
+	var mdModeCatalog = [];
+	var mdSelectedModes = {};
+
+	function mdIncludedRows() {
+		return $('#md_dest_tbody tr.md-row').not('.ew-md-origin-excluded');
+	}
+
+	function mdRowOriginMeta($tr) {
+		var val = mdRowFieldVal($tr, '.md-origin-city');
+		var lbl = mdSelectLabel($tr.find('.md-origin-city'), '');
+		if (lbl === '—') {
+			lbl = '';
+		}
+		var key = val !== '' ? String(val) : (lbl !== '' ? '__lbl__' + lbl : '');
+		return { key: key, label: lbl || String(val || '') };
+	}
+
+	function mdRowModeMeta($tr) {
+		var val = mdRowFieldVal($tr, '.md-mode');
+		var lbl = mdSelectLabel($tr.find('.md-mode'), '');
+		if (lbl === '—') {
+			lbl = '';
+		}
+		var key = val !== '' ? String(val) : (lbl !== '' ? '__lbl__' + lbl : '');
+		return { key: key, label: lbl || String(val || '') };
+	}
+
+	function syncMdOriginEmptyState(isEmpty, msg) {
+		var blocked = mdOriginFilterActive && isEmpty;
+		if (msg) {
+			$('#md_origin_empty_warn_text').text(msg);
+		}
+		$('#md_origin_empty_warn').toggle(blocked);
+		$('#md_origin_count_badge').toggleClass('is-empty', blocked);
+		$('.btn-quotation-action, #btn_quotation_preview, .btn-quotation-workflow[data-action="approve"], .btn-quotation-workflow[data-action="resend_email"], .btn-quotation-workflow[data-action="mark_sent"]').prop('disabled', blocked);
+	}
+
+	function renderMdOriginFilterList() {
+		var $list = $('#md_origin_dd_list');
+		if (!$list.length) {
+			return;
+		}
+		var q = $.trim($('#md_origin_dd_search').val() || '').toLowerCase();
+		var html = '';
+		var shown = 0;
+		for (var i = 0; i < mdOriginCatalog.length; i++) {
+			var item = mdOriginCatalog[i];
+			if (q !== '' && item.label.toLowerCase().indexOf(q) === -1) {
+				continue;
+			}
+			shown++;
+			var checked = mdSelectedOrigins[item.key] ? ' checked' : '';
+			html += '<label class="md-origin-dd-item">'
+				+ '<input type="checkbox" class="md-origin-cb" value="' + escHtml(item.key) + '"' + checked + ' />'
+				+ '<span class="md-origin-dd-item-name" title="' + escHtml(item.label) + '">' + escHtml(item.label) + '</span>'
+				+ '<span class="md-origin-dd-item-count">(' + item.count + ')</span>'
+				+ '</label>';
+		}
+		$list.html(html);
+		$('#md_origin_dd_empty').toggle(shown === 0);
+	}
+
+	function renderMdModeFilterList() {
+		var $list = $('#md_mode_dd_list');
+		if (!$list.length) {
+			return;
+		}
+		var q = $.trim($('#md_mode_dd_search').val() || '').toLowerCase();
+		var html = '';
+		var shown = 0;
+		for (var i = 0; i < mdModeCatalog.length; i++) {
+			var item = mdModeCatalog[i];
+			if (q !== '' && item.label.toLowerCase().indexOf(q) === -1) {
+				continue;
+			}
+			shown++;
+			var checked = mdSelectedModes[item.key] ? ' checked' : '';
+			html += '<label class="md-origin-dd-item">'
+				+ '<input type="checkbox" class="md-mode-cb" value="' + escHtml(item.key) + '"' + checked + ' />'
+				+ '<span class="md-origin-dd-item-name" title="' + escHtml(item.label) + '">' + escHtml(item.label) + '</span>'
+				+ '<span class="md-origin-dd-item-count">(' + item.count + ')</span>'
+				+ '</label>';
+		}
+		$list.html(html);
+		$('#md_mode_dd_empty').toggle(shown === 0);
+	}
+
+	function applyMdDestinationOverride() {
+		var destId = $.trim($('#md_dest_filter_select').val() || '');
+		var destLabel = destId !== '' ? $.trim($('#md_dest_filter_select option:selected').text() || '') : '';
+		$('#md_dest_tbody tr.md-row').each(function() {
+			var $tr = $(this);
+			var $sel = $tr.find('select.md-dest-city').first();
+			if (!$sel.length) {
+				return;
+			}
+			var targetId = destId !== '' ? destId : String($tr.attr('data-orig-dest-id') || '');
+			var targetLabel = destId !== '' ? destLabel : String($tr.attr('data-orig-dest-label') || '');
+			if (targetId !== '' && $sel.find('option[value="' + targetId + '"]').length === 0) {
+				$sel.append($('<option></option>').val(targetId).text(targetLabel));
+			}
+			$sel.val(targetId);
+			if ($sel.data('select2')) {
+				$sel.trigger('change.select2');
+			}
+		});
+		renderPreview();
+	}
+
+	function applyMdOriginFilter() {
+		if (!mdOriginFilterActive) {
+			$('#md_dest_tbody tr.md-row').removeClass('ew-md-origin-excluded');
+			syncMdOriginEmptyState(false);
+			return;
+		}
+		var hasModes = mdModeCatalog.length > 0;
+		var includedCount = 0;
+		$('#md_dest_tbody tr.md-row').each(function() {
+			var $tr = $(this);
+			var oMeta = mdRowOriginMeta($tr);
+			var mMeta = mdRowModeMeta($tr);
+			var originOk = oMeta.key !== '' && !!mdSelectedOrigins[oMeta.key];
+			var modeOk = !hasModes || (mMeta.key !== '' && !!mdSelectedModes[mMeta.key]);
+			var include = originOk && modeOk;
+			$tr.toggleClass('ew-md-origin-excluded', !include);
+			if (include) {
+				includedCount++;
+			}
+		});
+		var selectedOrigins = 0;
+		var singleOriginLabel = '';
+		for (var i = 0; i < mdOriginCatalog.length; i++) {
+			if (mdSelectedOrigins[mdOriginCatalog[i].key]) {
+				selectedOrigins++;
+				singleOriginLabel = mdOriginCatalog[i].label;
+			}
+		}
+		var selectedModes = 0;
+		var singleModeLabel = '';
+		for (var j = 0; j < mdModeCatalog.length; j++) {
+			if (mdSelectedModes[mdModeCatalog[j].key]) {
+				selectedModes++;
+				singleModeLabel = mdModeCatalog[j].label;
+			}
+		}
+		var originWord = selectedOrigins === 1 ? 'origin' : 'origins';
+		var modeWord = selectedModes === 1 ? 'mode' : 'modes';
+		var rowWord = includedCount === 1 ? 'row' : 'rows';
+		$('#md_origin_count_badge').text(
+			selectedOrigins + ' ' + originWord + ' · ' + selectedModes + ' ' + modeWord + ' · ' + includedCount + ' ' + rowWord + ' included'
+		);
+		if (selectedOrigins === 0) {
+			$('#md_origin_dd_label').text('No origins selected');
+		} else if (selectedOrigins === mdOriginCatalog.length) {
+			$('#md_origin_dd_label').text('All origins (' + selectedOrigins + ')');
+		} else if (selectedOrigins === 1) {
+			$('#md_origin_dd_label').text(singleOriginLabel);
+		} else {
+			$('#md_origin_dd_label').text(selectedOrigins + ' origins selected');
+		}
+		if (selectedModes === 0) {
+			$('#md_mode_dd_label').text('No modes selected');
+		} else if (selectedModes === mdModeCatalog.length) {
+			$('#md_mode_dd_label').text('All modes (' + selectedModes + ')');
+		} else if (selectedModes === 1) {
+			$('#md_mode_dd_label').text(singleModeLabel);
+		} else {
+			$('#md_mode_dd_label').text(selectedModes + ' modes selected');
+		}
+		var emptyMsg = '';
+		if (selectedOrigins === 0 && hasModes && selectedModes === 0) {
+			emptyMsg = 'Select at least one origin and one mode';
+		} else if (selectedOrigins === 0) {
+			emptyMsg = 'Select at least one origin';
+		} else if (hasModes && selectedModes === 0) {
+			emptyMsg = 'Select at least one mode';
+		} else if (includedCount === 0) {
+			emptyMsg = 'No rows match the selected origins and modes';
+		}
+		mdDestPage = 1;
+		syncMdOriginEmptyState(includedCount === 0, emptyMsg);
+		refreshMdDestTablePagination();
+		initMdSelect2VisibleRows();
+		renderPreview();
+	}
+
+	function initMdOriginFilterFromDom() {
+		if (!$('#md_origin_filter_wrap').length) {
+			return;
+		}
+		var originMap = {};
+		var modeMap = {};
+		mdOriginCatalog = [];
+		mdSelectedOrigins = {};
+		mdModeCatalog = [];
+		mdSelectedModes = {};
+		$('#md_dest_tbody tr.md-row').each(function() {
+			var $tr = $(this);
+			$tr.attr('data-orig-dest-id', String(mdRowFieldVal($tr, '.md-dest-city') || ''));
+			$tr.attr('data-orig-dest-label', mdSelectLabel($tr.find('.md-dest-city'), ''));
+			var oMeta = mdRowOriginMeta($tr);
+			if (oMeta.key) {
+				if (!originMap[oMeta.key]) {
+					originMap[oMeta.key] = { key: oMeta.key, label: oMeta.label, count: 0 };
+					mdOriginCatalog.push(originMap[oMeta.key]);
+				}
+				originMap[oMeta.key].count++;
+			}
+			var mMeta = mdRowModeMeta($tr);
+			if (mMeta.key) {
+				if (!modeMap[mMeta.key]) {
+					modeMap[mMeta.key] = { key: mMeta.key, label: mMeta.label, count: 0 };
+					mdModeCatalog.push(modeMap[mMeta.key]);
+				}
+				modeMap[mMeta.key].count++;
+			}
+		});
+		mdOriginCatalog.sort(function(a, b) {
+			return a.label.localeCompare(b.label);
+		});
+		mdModeCatalog.sort(function(a, b) {
+			return a.label.localeCompare(b.label);
+		});
+		for (var i = 0; i < mdOriginCatalog.length; i++) {
+			mdSelectedOrigins[mdOriginCatalog[i].key] = true;
+		}
+		for (var j = 0; j < mdModeCatalog.length; j++) {
+			mdSelectedModes[mdModeCatalog[j].key] = true;
+		}
+		mdOriginFilterActive = mdOriginCatalog.length > 0;
+		$('#md_origin_dd_search, #md_mode_dd_search').val('');
+		var $destSel = $('#md_dest_filter_select');
+		if ($destSel.length) {
+			$destSel.val('');
+			if ($.fn.select2) {
+				if (!$destSel.data('select2')) {
+					$destSel.select2({ placeholder: 'Default Destination (Master)', allowClear: true, width: '100%' });
+				} else {
+					$destSel.trigger('change.select2');
+				}
+			}
+		}
+		var $copySel = $('#md_copy_prev_quote_select');
+		if ($copySel.length && $.fn.select2 && !$copySel.data('select2')) {
+			$copySel.select2({ placeholder: 'Copy from previous quotation...', allowClear: true, width: '100%' });
+		}
+		$('#md_origin_dd, #md_mode_dd').removeClass('is-open');
+		$('#md_origin_dd_toggle, #md_mode_dd_toggle').attr('aria-expanded', 'false');
+		$('#md_origin_filter_wrap .md-filter-only-item').toggle(mdOriginFilterActive);
+		$('#md_mode_dd').toggle(mdOriginFilterActive && mdModeCatalog.length > 0);
+		$('#md_filter_bar_label').text(mdOriginFilterActive ? 'Filter by Origin, Destination & Mode / Copy Previous' : 'Copy from previous quotation');
+		renderMdOriginFilterList();
+		renderMdModeFilterList();
+		applyMdOriginFilter();
+	}
+
+	function resetMdOriginFilter() {
+		mdOriginFilterActive = false;
+		mdOriginCatalog = [];
+		mdSelectedOrigins = {};
+		mdModeCatalog = [];
+		mdSelectedModes = {};
+		$('#md_origin_dd_search, #md_mode_dd_search').val('');
+		var $destSel = $('#md_dest_filter_select');
+		if ($destSel.length) {
+			$destSel.val('');
+			if ($.fn.select2) {
+				if (!$destSel.data('select2')) {
+					$destSel.select2({ placeholder: 'Default Destination (Master)', allowClear: true, width: '100%' });
+				} else {
+					$destSel.trigger('change.select2');
+				}
+			}
+		}
+		var $copySel = $('#md_copy_prev_quote_select');
+		if ($copySel.length) {
+			$copySel.val('');
+			if ($.fn.select2) {
+				if (!$copySel.data('select2')) {
+					$copySel.select2({ placeholder: 'Copy from previous quotation...', allowClear: true, width: '100%' });
+				} else {
+					$copySel.trigger('change.select2');
+				}
+			}
+		}
+		$('#md_origin_dd, #md_mode_dd').removeClass('is-open');
+		$('#md_origin_dd_toggle, #md_mode_dd_toggle').attr('aria-expanded', 'false');
+		$('#md_origin_filter_wrap .md-filter-only-item').hide();
+		$('#md_filter_bar_label').text('Copy from previous quotation');
+		$('#md_dest_tbody tr.md-row').removeClass('ew-md-origin-excluded');
+		syncMdOriginEmptyState(false);
+	}
+
 	function recalcDestRowTotals() {
 		var sum = 0;
-		$('#md_dest_tbody tr.md-row').each(function() {
+		mdIncludedRows().each(function() {
 			var $tr = $(this);
 			var rowSum = num($tr.find('.md-amt[name="md_freight[]"]').val()) + num($tr.find('.md-amt[name="md_tempo[]"]').val());
 			rowSum = Math.round(rowSum * 100) / 100;
@@ -123,8 +419,101 @@
 		return { taxable: taxable, gst: gst, total: total, gstPct: gstPct };
 	}
 
+	var MD_DEST_PAGE_SIZE = 25;
+	var mdDestPage = 1;
+	var MD_BULK_SELECT2_MAX = 40;
+
+	function mdDestPaginationActive() {
+		return mdDestRowCount() > 25 && $('#md_dest_pagination').length;
+	}
+
+	function mdDestPaginateHtml(totalPages) {
+		if (totalPages <= 1) {
+			return '';
+		}
+		var html = '';
+		html += '<button type="button" class="paginate_button md-dest-pager-btn" data-page="prev"' + (mdDestPage <= 1 ? ' disabled' : '') + '>Previous</button>';
+		var leftGap = false;
+		var rightGap = false;
+		var p;
+		for (p = 1; p <= totalPages; p++) {
+			var near = Math.abs(p - mdDestPage) <= 1;
+			var edge = p === 1 || p === totalPages;
+			if (totalPages <= 7 || edge || near) {
+				var cls = 'paginate_button md-dest-pager-btn' + (p === mdDestPage ? ' paginate_active' : '');
+				html += '<button type="button" class="' + cls + '" data-page="' + p + '">' + p + '</button>';
+				continue;
+			}
+			if (p < mdDestPage && !leftGap) {
+				html += '<span class="paginate_button paginate_ellipsis">…</span>';
+				leftGap = true;
+			} else if (p > mdDestPage && !rightGap) {
+				html += '<span class="paginate_button paginate_ellipsis">…</span>';
+				rightGap = true;
+			}
+		}
+		html += '<button type="button" class="paginate_button md-dest-pager-btn" data-page="next"' + (mdDestPage >= totalPages ? ' disabled' : '') + '>Next</button>';
+		return html;
+	}
+
+	function refreshMdDestTablePagination() {
+		var $rows = mdIncludedRows();
+		var total = $rows.length;
+		var $footer = $('#md_dest_table_footer');
+		if (!$footer.length) {
+			return;
+		}
+		if (total <= 25) {
+			$footer.addClass('md-dest-bulk-hidden');
+			$rows.removeClass('ew-dest-master-page-hidden');
+			return;
+		}
+		$footer.removeClass('md-dest-bulk-hidden');
+		var $size = $('#md_dest_page_size');
+		if ($size.length) {
+			MD_DEST_PAGE_SIZE = parseInt($size.val(), 10) || 25;
+		}
+		var totalPages = Math.max(1, Math.ceil(total / MD_DEST_PAGE_SIZE));
+		if (mdDestPage > totalPages) {
+			mdDestPage = totalPages;
+		}
+		if (mdDestPage < 1) {
+			mdDestPage = 1;
+		}
+		var start = (mdDestPage - 1) * MD_DEST_PAGE_SIZE;
+		var end = start + MD_DEST_PAGE_SIZE;
+		$rows.each(function(i) {
+			$(this).toggleClass('ew-dest-master-page-hidden', !(i >= start && i < end));
+		});
+		var from = total === 0 ? 0 : start + 1;
+		var to = Math.min(end, total);
+		$('#md_dest_pager_info').text('Showing ' + from + ' to ' + to + ' of ' + total + ' entries');
+		$('#md_dest_pagination').html(mdDestPaginateHtml(totalPages));
+	}
+
+	window.refreshMdDestTablePagination = refreshMdDestTablePagination;
+	window.refreshDestMasterPagination = refreshMdDestTablePagination;
+
+	window.ewMdDestGoToRowIndex = function(zeroBasedIndex) {
+		var pageSize = parseInt($('#md_dest_page_size').val(), 10) || MD_DEST_PAGE_SIZE;
+		mdDestPage = Math.floor(zeroBasedIndex / pageSize) + 1;
+		refreshMdDestTablePagination();
+		initMdSelect2VisibleRows();
+	};
+
+	function initMdSelect2VisibleRows() {
+		if (!$.fn.select2 || mdDestRowCount() > MD_BULK_SELECT2_MAX) {
+			return;
+		}
+		var $scope = mdIncludedRows().not('.ew-dest-master-page-hidden');
+		if (!$scope.length) {
+			$scope = mdIncludedRows();
+		}
+		initMdSelect2($scope);
+	}
+
 	function initMdSelect2($scope) {
-		if (!$.fn.select2) {
+		if (!$.fn.select2 || mdDestRowCount() > MD_BULK_SELECT2_MAX) {
 			return;
 		}
 		$scope.find('select.md-city').each(function() {
@@ -170,7 +559,7 @@
 
 	function destPreviewTable() {
 		var html = '<table class="charges" style="font-size:11px;"><tr><th align="left">Origin</th><th align="left">Destination</th><th>Mode</th><th>Source of transport</th><th>Days</th><th align="right">Freight</th><th align="right">Pickup &amp; Delivery</th></tr>';
-		$('#md_dest_tbody tr.md-row').each(function() {
+		mdIncludedRows().each(function() {
 			var $tr = $(this);
 			var origin = mdSelectLabel($tr.find('.md-origin-city'), 'Origin — State');
 			var dest = mdSelectLabel($tr.find('.md-dest-city'), 'Destination — State');
@@ -292,9 +681,13 @@
 
 	function validateMdDestinationRows() {
 		clearMdFieldErrors();
+		if (mdOriginFilterActive && mdIncludedRows().length === 0) {
+			$('#md_origin_empty_warn').show();
+			return { ok: false, message: 'Select at least one origin' };
+		}
 		var seen = 0;
 		var $firstBad = null;
-		$('#md_dest_tbody tr.md-row').each(function() {
+		mdIncludedRows().each(function() {
 			var $tr = $(this);
 			if (!mdRowIsActive($tr)) {
 				return;
@@ -371,7 +764,7 @@
 
 	function collectMdRowsFromDom() {
 		var rows = [];
-		$('#md_dest_tbody tr.md-row').each(function() {
+		mdIncludedRows().each(function() {
 			var $tr = $(this);
 			if (!mdRowIsActive($tr)) {
 				return;
@@ -397,7 +790,7 @@
 	}
 
 	function mdDestRowCount() {
-		return $('#md_dest_tbody tr.md-row').length;
+		return mdIncludedRows().length;
 	}
 
 	function mdBlockIfOverRowLimit() {
@@ -421,6 +814,9 @@
 		var idx = parseInt(m[1], 10) - 1;
 		if (idx < 0) {
 			return;
+		}
+		if (typeof window.ewMdDestGoToRowIndex === 'function') {
+			window.ewMdDestGoToRowIndex(idx);
 		}
 		var $row = $('#md_dest_tbody tr.md-row').eq(idx);
 		if (!$row.length) {
@@ -540,6 +936,7 @@
 			initMdSelect2($clone);
 			syncMdRowVehicle($clone);
 			renderPreview();
+			window.setTimeout(refreshMdDestTablePagination, 0);
 		});
 
 		$(document).on('change input', '#md_dest_tbody .md-origin-city, #md_dest_tbody .md-dest-city, #md_dest_tbody .md-mode, #md_dest_tbody .md-days, #md_dest_tbody .md-amt', function() {
@@ -556,6 +953,7 @@
 			}
 			$(this).closest('tr.md-row').remove();
 			renderPreview();
+			window.setTimeout(refreshMdDestTablePagination, 0);
 		});
 
 		function resolveDestMasterId() {
@@ -590,14 +988,16 @@
 			var $tbody = $('#md_dest_tbody');
 			destroyMdCitySelect2($tbody);
 			$tbody.html(html || '');
-			if ($.fn.select2) {
-				initMdSelect2($tbody);
-			}
-			syncMdVehicleFields();
-			renderPreview();
+			mdDestPage = 1;
+			window.setTimeout(function() {
+				initMdOriginFilterFromDom();
+				syncMdVehicleFields();
+				$('.loading-page, .form-data-saving').hide();
+			}, 0);
 		}
 
 		function resetManualDestRows() {
+			resetMdOriginFilter();
 			var $tbody = $('#md_dest_tbody');
 			destroyMdCitySelect2($tbody);
 			var $clone = cloneEmptyDestRow();
@@ -609,6 +1009,7 @@
 				initMdSelect2($clone);
 			}
 			syncMdRowVehicle($clone);
+			refreshMdDestTablePagination();
 			renderPreview();
 		}
 
@@ -624,6 +1025,7 @@
 			if (destMasterLoadXhr && destMasterLoadXhr.readyState !== 4) {
 				destMasterLoadXhr.abort();
 			}
+			$('.loading-page').show();
 			destMasterLoadXhr = $.ajax({
 				url: 'fetch_details.php',
 				type: 'POST',
@@ -660,9 +1062,36 @@
 						}
 					} catch (e) { /* use raw */ }
 					alert(msg);
+				},
+				complete: function() {
+					$('.loading-page, .form-data-saving').hide();
 				}
 			});
 		}
+
+		$(document).on('click', '#md_dest_pagination .paginate_button[data-page]', function() {
+			if (!mdDestPaginationActive()) {
+				return;
+			}
+			var page = $(this).data('page');
+			var total = mdDestRowCount();
+			var totalPages = Math.max(1, Math.ceil(total / MD_DEST_PAGE_SIZE));
+			if (page === 'prev') {
+				mdDestPage = Math.max(1, mdDestPage - 1);
+			} else if (page === 'next') {
+				mdDestPage = Math.min(totalPages, mdDestPage + 1);
+			} else {
+				mdDestPage = parseInt(page, 10) || 1;
+			}
+			refreshMdDestTablePagination();
+			initMdSelect2VisibleRows();
+		});
+		$(document).on('change', '#md_dest_page_size', function() {
+			MD_DEST_PAGE_SIZE = parseInt($(this).val(), 10) || 25;
+			mdDestPage = 1;
+			refreshMdDestTablePagination();
+			initMdSelect2VisibleRows();
+		});
 
 		$('input[name=md_dest_entry_mode]').on('change', function() {
 			if ($('input[name=md_dest_entry_mode]:checked').val() === 'master') {
@@ -675,17 +1104,271 @@
 			resetManualDestRows();
 		});
 
-		if (masterOnly) {
-			if ($.fn.select2) {
-				initMdSelect2($('#md_dest_tbody'));
+		$(document).on('click', '#md_origin_dd_toggle', function(e) {
+			e.stopPropagation();
+			$('#md_mode_dd').removeClass('is-open');
+			$('#md_mode_dd_toggle').attr('aria-expanded', 'false');
+			var $dd = $('#md_origin_dd');
+			var open = !$dd.hasClass('is-open');
+			$dd.toggleClass('is-open', open);
+			$(this).attr('aria-expanded', open ? 'true' : 'false');
+			if (open) {
+				setTimeout(function() {
+					$('#md_origin_dd_search').trigger('focus');
+				}, 0);
 			}
+		});
+
+		$(document).on('click', '#md_mode_dd_toggle', function(e) {
+			e.stopPropagation();
+			$('#md_origin_dd').removeClass('is-open');
+			$('#md_origin_dd_toggle').attr('aria-expanded', 'false');
+			var $dd = $('#md_mode_dd');
+			var open = !$dd.hasClass('is-open');
+			$dd.toggleClass('is-open', open);
+			$(this).attr('aria-expanded', open ? 'true' : 'false');
+			if (open) {
+				setTimeout(function() {
+					$('#md_mode_dd_search').trigger('focus');
+				}, 0);
+			}
+		});
+
+		$(document).on('click', '#md_origin_dd_panel, #md_mode_dd_panel', function(e) {
+			e.stopPropagation();
+		});
+
+		$(document).on('click', function() {
+			if ($('#md_origin_dd').hasClass('is-open')) {
+				$('#md_origin_dd').removeClass('is-open');
+				$('#md_origin_dd_toggle').attr('aria-expanded', 'false');
+			}
+			if ($('#md_mode_dd').hasClass('is-open')) {
+				$('#md_mode_dd').removeClass('is-open');
+				$('#md_mode_dd_toggle').attr('aria-expanded', 'false');
+			}
+		});
+
+		$(document).on('keydown', function(e) {
+			if (e.key === 'Escape') {
+				if ($('#md_origin_dd').hasClass('is-open')) {
+					$('#md_origin_dd').removeClass('is-open');
+					$('#md_origin_dd_toggle').attr('aria-expanded', 'false').trigger('focus');
+				}
+				if ($('#md_mode_dd').hasClass('is-open')) {
+					$('#md_mode_dd').removeClass('is-open');
+					$('#md_mode_dd_toggle').attr('aria-expanded', 'false').trigger('focus');
+				}
+			}
+		});
+
+		$(document).on('input', '#md_origin_dd_search', function() {
+			renderMdOriginFilterList();
+		});
+
+		$(document).on('input', '#md_mode_dd_search', function() {
+			renderMdModeFilterList();
+		});
+
+		$(document).on('change', '.md-origin-cb', function() {
+			var key = $(this).val();
+			if (this.checked) {
+				mdSelectedOrigins[key] = true;
+			} else {
+				delete mdSelectedOrigins[key];
+			}
+			applyMdOriginFilter();
+		});
+
+		$(document).on('change', '.md-mode-cb', function() {
+			var key = $(this).val();
+			if (this.checked) {
+				mdSelectedModes[key] = true;
+			} else {
+				delete mdSelectedModes[key];
+			}
+			applyMdOriginFilter();
+		});
+
+		$(document).on('click', '#md_origin_select_all', function() {
+			for (var i = 0; i < mdOriginCatalog.length; i++) {
+				mdSelectedOrigins[mdOriginCatalog[i].key] = true;
+			}
+			renderMdOriginFilterList();
+			applyMdOriginFilter();
+		});
+
+		$(document).on('click', '#md_origin_clear_all', function() {
+			mdSelectedOrigins = {};
+			renderMdOriginFilterList();
+			applyMdOriginFilter();
+		});
+
+		$(document).on('click', '#md_mode_select_all', function() {
+			for (var i = 0; i < mdModeCatalog.length; i++) {
+				mdSelectedModes[mdModeCatalog[i].key] = true;
+			}
+			renderMdModeFilterList();
+			applyMdOriginFilter();
+		});
+
+		$(document).on('click', '#md_mode_clear_all', function() {
+			mdSelectedModes = {};
+			renderMdModeFilterList();
+			applyMdOriginFilter();
+		});
+
+		$(document).on('change', '#md_dest_filter_select', function() {
+			applyMdDestinationOverride();
+		});
+
+		$(document).on('change', '#md_copy_prev_quote_select', function() {
+			var srcQid = $.trim($(this).val() || '');
+			if (!srcQid) {
+				return;
+			}
+			$('.loading-page').show();
+			$.ajax({
+				url: 'fetch_details.php',
+				type: 'POST',
+				dataType: 'json',
+				data: { cmd: 'get_quotation_dest_rows_by_id', quotation_id: srcQid },
+				success: function(data) {
+					if (!data || !data.ok || !data.html || String(data.html).indexOf('md-row') === -1) {
+						alert((data && data.message) || 'Selected quotation has no destination rows.');
+						return;
+					}
+					var $tbody = $('#md_dest_tbody');
+					destroyMdCitySelect2($tbody);
+					$tbody.html(data.html);
+					mdDestPage = 1;
+					window.setTimeout(function() {
+						initMdOriginFilterFromDom();
+						mergeMasterOriginsForEdit();
+						syncMdVehicleFields();
+						$('.loading-page, .form-data-saving').hide();
+						if (typeof ewToast === 'function') {
+							ewToast('Copied destination rows from ' + (data.quote_no || 'previous quotation') + '.', 'success');
+						}
+					}, 0);
+				},
+				error: function() {
+					alert('Could not load rows from selected quotation.');
+				},
+				complete: function() {
+					$('.loading-page, .form-data-saving').hide();
+				}
+			});
+		});
+
+		if (masterOnly) {
+			refreshMdDestTablePagination();
+			initMdSelect2VisibleRows();
 			syncMdVehicleFields();
+			$('.loading-page, .form-data-saving').hide();
 			return;
+		}
+
+		refreshMdDestTablePagination();
+
+		function mergeMasterOriginsForEdit() {
+			var masterId = resolveDestMasterId();
+			if (!masterId) {
+				return;
+			}
+			$.ajax({
+				url: 'fetch_details.php',
+				type: 'POST',
+				dataType: 'json',
+				data: { cmd: 'get_quotation_dest_master_rows', master_id: masterId },
+				success: function(data) {
+					if (!data || !data.ok || !data.html || String(data.html).indexOf('md-row') === -1) {
+						return;
+					}
+					var savedOriginKeys = {};
+					var originMap = {};
+					var modeMap = {};
+					for (var i = 0; i < mdOriginCatalog.length; i++) {
+						savedOriginKeys[mdOriginCatalog[i].key] = true;
+						originMap[mdOriginCatalog[i].key] = mdOriginCatalog[i];
+					}
+					for (var j = 0; j < mdModeCatalog.length; j++) {
+						modeMap[mdModeCatalog[j].key] = mdModeCatalog[j];
+					}
+					var $tmp = $('<table><tbody></tbody></table>').find('tbody').html(data.html);
+					var $tbody = $('#md_dest_tbody');
+					var destOverrideId = $.trim($('#md_dest_filter_select').val() || '');
+					var destOverrideLabel = destOverrideId !== '' ? $.trim($('#md_dest_filter_select option:selected').text() || '') : '';
+					var addedAny = false;
+					$tmp.find('tr.md-row').each(function() {
+						var $tr = $(this);
+						var oMeta = mdRowOriginMeta($tr);
+						if (!oMeta.key || savedOriginKeys[oMeta.key]) {
+							return;
+						}
+						$tr.attr('data-orig-dest-id', String(mdRowFieldVal($tr, '.md-dest-city') || ''));
+						$tr.attr('data-orig-dest-label', mdSelectLabel($tr.find('.md-dest-city'), ''));
+						if (destOverrideId !== '') {
+							var $sel = $tr.find('select.md-dest-city').first();
+							if ($sel.length) {
+								if ($sel.find('option[value="' + destOverrideId + '"]').length === 0) {
+									$sel.append($('<option></option>').val(destOverrideId).text(destOverrideLabel));
+								}
+								$sel.val(destOverrideId);
+							}
+						}
+						$tr.addClass('ew-md-origin-excluded');
+						$tbody.append($tr);
+						addedAny = true;
+						if (!originMap[oMeta.key]) {
+							originMap[oMeta.key] = { key: oMeta.key, label: oMeta.label, count: 0 };
+							mdOriginCatalog.push(originMap[oMeta.key]);
+						}
+						originMap[oMeta.key].count++;
+						var mMeta = mdRowModeMeta($tr);
+						if (mMeta.key) {
+							if (!modeMap[mMeta.key]) {
+								modeMap[mMeta.key] = { key: mMeta.key, label: mMeta.label, count: 0 };
+								mdModeCatalog.push(modeMap[mMeta.key]);
+								mdSelectedModes[mMeta.key] = true;
+							}
+							modeMap[mMeta.key].count++;
+						}
+					});
+					if (!addedAny) {
+						return;
+					}
+					mdOriginCatalog.sort(function(a, b) {
+						return a.label.localeCompare(b.label);
+					});
+					mdModeCatalog.sort(function(a, b) {
+						return a.label.localeCompare(b.label);
+					});
+					mdOriginFilterActive = mdOriginCatalog.length > 0;
+					$('#md_origin_filter_wrap .md-filter-only-item').toggle(mdOriginFilterActive);
+					$('#md_mode_dd').toggle(mdOriginFilterActive && mdModeCatalog.length > 0);
+					$('#md_filter_bar_label').text(mdOriginFilterActive ? 'Filter by Origin, Destination & Mode / Copy Previous' : 'Copy from previous quotation');
+					renderMdOriginFilterList();
+					renderMdModeFilterList();
+					applyMdOriginFilter();
+					syncMdVehicleFields();
+				}
+			});
+		}
+
+		// Always initialize the "Copy from previous quotation" dropdown (works in Manual, Master, and Edit modes).
+		if ($('#md_copy_prev_quote_select').length && $.fn.select2 && !$('#md_copy_prev_quote_select').data('select2')) {
+			$('#md_copy_prev_quote_select').select2({ placeholder: 'Copy from previous quotation...', allowClear: true, width: '100%' });
 		}
 
 		// New quotation: if "Pre-filled from Quotation Master" is selected, load a copy (never mutates master).
 		if ($('input[name=md_dest_entry_mode]:checked').val() === 'master' && resolveDestMasterId()) {
 			loadDestMasterRows(false);
+		} else if ($('input[name=md_dest_entry_mode]').length === 0 && $('#md_origin_filter_wrap').length) {
+			// Editing an existing quotation: initialize Origin, Destination & Mode dropdowns from saved rows,
+			// then merge remaining Quotation Master origins as unchecked so they can be added on demand.
+			initMdOriginFilterFromDom();
+			mergeMasterOriginsForEdit();
 		}
 
 		$('#btn_quotation_preview').on('click', function() {

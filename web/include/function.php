@@ -537,6 +537,55 @@ function ew_booking_apply_ship_to_route($conn, $ship_to_client_id, $branch_id, &
 }
 
 /**
+ * Destination city id for list/PDF when consignee branch defines delivery city (ship-to unchanged).
+ */
+function ew_booking_resolve_destination_city_id($conn, $row)
+{
+	$dest = (int) ($row['destination'] ?? 0);
+	$ship_to = (int) ($row['ship_to_client_id'] ?? 0);
+	if ($ship_to > 0) {
+		return $dest;
+	}
+	$branch_id = (int) ($row['consignee_branch_id'] ?? 0);
+	if ($branch_id > 0) {
+		$q = mysqli_query(
+			$conn,
+			"SELECT city FROM client_branch WHERE client_branch_id='" . $branch_id . "' AND status='0' LIMIT 1"
+		);
+		if ($q && ($br = mysqli_fetch_assoc($q))) {
+			$branch_city = (int) ($br['city'] ?? 0);
+			if ($branch_city > 0) {
+				return $branch_city;
+			}
+		}
+	}
+	$con_city = (int) ($row['con_city'] ?? 0);
+	if ($con_city > 0) {
+		return $con_city;
+	}
+	return $dest;
+}
+
+function ew_booking_destination_display_name($conn, $row)
+{
+	return get_city_name($conn, ew_booking_resolve_destination_city_id($conn, $row));
+}
+
+/**
+ * After consignee branch address is applied, align route destination when not ship-to another client.
+ */
+function ew_booking_sync_destination_from_consignee($ship_to_client_id, $con_city, &$destination)
+{
+	if ((int) $ship_to_client_id > 0) {
+		return;
+	}
+	$con_city = (int) $con_city;
+	if ($con_city > 0) {
+		$destination = $con_city;
+	}
+}
+
+/**
  * 0 means pickup is the consignor.
  */
 function ew_booking_normalize_pickup_client_id($pickup_client_id, $consignor_id)

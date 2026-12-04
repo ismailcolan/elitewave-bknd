@@ -632,6 +632,42 @@
 			renderPreview();
 		});
 
+		if ($('#mm_copy_prev_quote_select').length && $.fn.select2 && !$('#mm_copy_prev_quote_select').data('select2')) {
+			$('#mm_copy_prev_quote_select').select2({ placeholder: 'Copy from previous quotation...', allowClear: true, width: '100%' });
+		}
+
+		$(document).on('change', '#mm_copy_prev_quote_select', function() {
+			var srcQid = $.trim($(this).val() || '');
+			if (!srcQid) {
+				return;
+			}
+			$('.loading-page').show();
+			$.ajax({
+				url: 'fetch_details.php',
+				type: 'POST',
+				dataType: 'json',
+				data: { cmd: 'get_quotation_mode_rows_by_id', quotation_id: srcQid },
+				success: function(data) {
+					if (!data || !data.ok || !data.html || String(data.html).indexOf('mm-row') === -1) {
+						alert((data && data.message) || 'Selected quotation has no mode rows.');
+						return;
+					}
+					$('#multi_mode_tbody').html(data.html);
+					syncMultiModeVehicleFields();
+					renderPreview();
+					if (typeof ewToast === 'function') {
+						ewToast('Copied mode rows from ' + (data.quote_no || 'previous quotation') + '.', 'success');
+					}
+				},
+				error: function() {
+					alert('Could not load rows from selected quotation.');
+				},
+				complete: function() {
+					$('.loading-page, .form-data-saving').hide();
+				}
+			});
+		});
+
 		$(document).on('change', '#cfs_kind', function() {
 			applyQuotationCfsKindUi();
 			renderPreview();

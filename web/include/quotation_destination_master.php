@@ -346,13 +346,17 @@ function quotation_dest_master_toggle_status($conn, $master_id, $status, $user_i
 function quotation_dest_master_rows_html($conn, $master_id, $form_editable = true)
 {
 	$rows = quotation_dest_master_hydrate_rows_for_form($conn, $master_id);
-	$city_catalog = quotation_city_state_catalog($conn, quotation_dest_master_city_ids($conn, $master_id));
+	$city_ids = quotation_dest_master_city_ids($conn, $master_id);
+	$compact = quotation_destination_rows_use_compact_cities(count($rows));
+	$city_catalog = $compact
+		? quotation_city_state_catalog($conn, $city_ids, true)
+		: quotation_city_state_catalog($conn, $city_ids);
 	$modes = quotation_mode_transport_catalog($conn);
 	$vehicle_types = ew_vehicle_type_list($conn, true);
 	$delivery_days_opts = quotation_delivery_days_options();
 	$html = '';
 	foreach ($rows as $dr) {
-		$html .= quotation_render_destination_row_html($conn, $dr, $city_catalog, $modes, $vehicle_types, $delivery_days_opts, $form_editable);
+		$html .= quotation_render_destination_row_html($conn, $dr, $city_catalog, $modes, $vehicle_types, $delivery_days_opts, $form_editable, array(), array(), $compact);
 	}
 	return $html;
 }

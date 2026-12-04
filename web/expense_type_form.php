@@ -1,3 +1,1 @@
-<?php
-header('Location:expense_type_master.php');
-exit;
+routes/dispatch.php

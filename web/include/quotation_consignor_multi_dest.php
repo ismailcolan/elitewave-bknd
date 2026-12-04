@@ -67,8 +67,53 @@ function quotation_ensure_destination_rows_table($conn)
 	quotation_ensure_table_weight_column($conn, 'rate_quotation_destination_rows');
 }
 
-function quotation_city_state_catalog($conn, $extra_city_ids = null)
+if (!defined('QUOTATION_DEST_BULK_ROW_THRESHOLD')) {
+	define('QUOTATION_DEST_BULK_ROW_THRESHOLD', 25);
+}
+
+function quotation_destination_rows_use_compact_cities($row_count)
 {
+	return (int) $row_count > QUOTATION_DEST_BULK_ROW_THRESHOLD;
+}
+
+function quotation_city_state_catalog($conn, $extra_city_ids = null, $ids_only = false)
+{
+	if ($ids_only && is_array($extra_city_ids) && $extra_city_ids !== array()) {
+		$ids = array();
+		foreach ($extra_city_ids as $id) {
+			$id = (int) $id;
+			if ($id > 0) {
+				$ids[$id] = $id;
+			}
+		}
+		if ($ids === array()) {
+			return array();
+		}
+		$id_list = implode(',', $ids);
+		$rows = array();
+		$q = @mysqli_query($conn, "SELECT c.city_id, c.city_name, c.state AS state_id, s.state_name
+			FROM city c
+			LEFT JOIN state s ON s.state_id = c.state
+			WHERE c.city_id IN ($id_list)
+			ORDER BY s.state_name ASC, c.city_name ASC");
+		if ($q) {
+			while ($r = mysqli_fetch_assoc($q)) {
+				$city = trim((string) ($r['city_name'] ?? ''));
+				$state = trim((string) ($r['state_name'] ?? ''));
+				$label = $state !== '' ? ($city . ' — ' . $state) : $city;
+				if ($label === '') {
+					$label = 'City #' . (int) $r['city_id'];
+				}
+				$rows[] = array(
+					'city_id' => (int) $r['city_id'],
+					'state_id' => (int) ($r['state_id'] ?? 0),
+					'label' => $label,
+				);
+			}
+		}
+		return $rows;
+	}
+
 	$rows = array();
 	$seen = array();
 	$sql = "SELECT c.city_id, c.city_name, c.state AS state_id, s.state_name
@@ -487,7 +532,37 @@ function quotation_consignor_multi_dest_email_table_html($conn, $quotation_id, $
 	return $html;
 }
 
-function quotation_render_destination_row_html($conn, $row, $city_catalog, $modes, $vehicle_types, $delivery_days_opts, $form_editable, $trains = array(), $flights = array())
+function quotation_md_city_select_options($conn, $city_catalog, $selected_id, $compact_cities)
+{
+	echo '<option value="">City — State</option>';
+	$selected_id = (int) $selected_id;
+	if ($compact_cities) {
+		if ($selected_id <= 0) {
+			return;
+		}
+		$label = '';
+		foreach ($city_catalog as $c) {
+			if ((int) ($c['city_id'] ?? 0) === $selected_id) {
+				$label = (string) ($c['label'] ?? '');
+				break;
+			}
+		}
+		if ($label === '' && $conn && function_exists('quotation_city_state_label')) {
+			$label = quotation_city_state_label($conn, $selected_id);
+		}
+		if ($label === '' || $label === '—') {
+			$label = 'City #' . $selected_id;
+		}
+		echo '<option value="' . $selected_id . '" selected>' . htmlspecialchars($label, ENT_QUOTES, 'UTF-8') . '</option>';
+		return;
+	}
+	foreach ($city_catalog as $c) {
+		$sel = ($selected_id === (int) $c['city_id']) ? ' selected' : '';
+		echo '<option value="' . (int) $c['city_id'] . '"' . $sel . '>' . htmlspecialchars($c['label']) . '</option>';
+	}
+}
+
+function quotation_render_destination_row_html($conn, $row, $city_catalog, $modes, $vehicle_types, $delivery_days_opts, $form_editable, $trains = array(), $flights = array(), $compact_cities = false)
 {
 	$origin_id = (int) ($row['origin_city_id'] ?? 0);
 	$city_id = (int) ($row['destination_city_id'] ?? 0);
@@ -507,20 +582,12 @@ function quotation_render_destination_row_html($conn, $row, $city_catalog, $mode
 	<tr class="md-row" data-mode-group="<?php echo htmlspecialchars($mode_group, ENT_QUOTES, 'UTF-8'); ?>">
 		<td>
 			<select name="md_origin_city_id[]" class="form-control md-origin-city md-city" <?php echo $form_editable ? '' : 'disabled'; ?>>
-				<option value="">City — State</option>
-				<?php foreach ($city_catalog as $c) {
-					$sel = ($origin_id === (int) $c['city_id']) ? ' selected' : '';
-					echo '<option value="' . (int) $c['city_id'] . '"' . $sel . '>' . htmlspecialchars($c['label']) . '</option>';
-				} ?>
+				<?php quotation_md_city_select_options($conn, $city_catalog, $origin_id, $compact_cities); ?>
 			</select>
 		</td>
 		<td>
 			<select name="md_city_id[]" class="form-control md-dest-city md-city" <?php echo $form_editable ? '' : 'disabled'; ?>>
-				<option value="">City — State</option>
-				<?php foreach ($city_catalog as $c) {
-					$sel = ($city_id === (int) $c['city_id']) ? ' selected' : '';
-					echo '<option value="' . (int) $c['city_id'] . '"' . $sel . '>' . htmlspecialchars($c['label']) . '</option>';
-				} ?>
+				<?php quotation_md_city_select_options($conn, $city_catalog, $city_id, $compact_cities); ?>
 			</select>
 		</td>
 		<td>
@@ -559,4 +626,66 @@ function quotation_render_destination_row_html($conn, $row, $city_catalog, $mode
 	</tr>
 	<?php
 	return ob_get_clean();
+}
+
+function quotation_multi_dest_copy_picker_list($conn, $exclude_quotation_id = 0, $limit = 100)
+{
+	quotation_ensure_destination_rows_table($conn);
+	$exclude_quotation_id = (int) $exclude_quotation_id;
+	$limit = max(1, min(300, (int) $limit));
+	$where = $exclude_quotation_id > 0 ? "AND q.quotation_id <> '$exclude_quotation_id'" : '';
+	$sql = "SELECT q.quotation_id, q.quote_no, q.party_name, q.quote_date, COUNT(r.row_id) AS row_count
+		FROM rate_quotation_master q
+		INNER JOIN rate_quotation_destination_rows r ON r.quotation_id = q.quotation_id
+		WHERE q.status <> 'cancelled' $where
+		GROUP BY q.quotation_id
+		ORDER BY q.quotation_id DESC
+		LIMIT $limit";
+	$res = @mysqli_query($conn, $sql);
+	$out = array();
+	if ($res) {
+		while ($r = mysqli_fetch_assoc($res)) {
+			$out[] = array(
+				'quotation_id' => (int) ($r['quotation_id'] ?? 0),
+				'quote_no' => trim((string) ($r['quote_no'] ?? '')),
+				'party_name' => trim((string) ($r['party_name'] ?? '')),
+				'quote_date' => trim((string) ($r['quote_date'] ?? '')),
+				'row_count' => (int) ($r['row_count'] ?? 0),
+			);
+		}
+	}
+	return $out;
+}
+
+function quotation_multi_dest_rows_html_by_quotation_id($conn, $quotation_id, $form_editable = true)
+{
+	$quotation_id = (int) $quotation_id;
+	if ($quotation_id <= 0) {
+		return '';
+	}
+	$rows = quotation_hydrate_destination_rows_for_form($conn, $quotation_id);
+	if (empty($rows)) {
+		return '';
+	}
+	$extra_city_ids = array();
+	foreach ($rows as $dr) {
+		if (!empty($dr['origin_city_id'])) {
+			$extra_city_ids[(int) $dr['origin_city_id']] = (int) $dr['origin_city_id'];
+		}
+		if (!empty($dr['destination_city_id'])) {
+			$extra_city_ids[(int) $dr['destination_city_id']] = (int) $dr['destination_city_id'];
+		}
+	}
+	$compact_cities = quotation_destination_rows_use_compact_cities(count($rows));
+	$city_catalog = $compact_cities
+		? quotation_city_state_catalog($conn, array_values($extra_city_ids), true)
+		: quotation_city_state_catalog($conn, array_values($extra_city_ids));
+	$modes = quotation_load_transport_modes($conn);
+	$vehicle_types = quotation_load_vehicle_types($conn);
+	$delivery_days_opts = quotation_delivery_days_options();
+	$html = '';
+	foreach ($rows as $dr) {
+		$html .= quotation_render_destination_row_html($conn, $dr, $city_catalog, $modes, $vehicle_types, $delivery_days_opts, $form_editable, array(), array(), $compact_cities);
+	}
+	return $html;
 }

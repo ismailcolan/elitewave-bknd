@@ -249,9 +249,213 @@ function ew_public_vehicle_suggest($conn, array $input)
     return array_slice($fits, 0, 12);
 }
 
-function ew_public_vehicle_featured_codes()
+/**
+ * Usage-weighted type codes from quotations, chatbot quotes, and recent bookings.
+ */
+function ew_public_vehicle_usage_ranked_codes($conn, $limit = 12)
+{
+    static $ranked = null;
+    if ($ranked !== null) {
+        return array_slice($ranked, 0, max(1, (int) $limit));
+    }
+
+    $counts = array();
+
+    $addCount = function ($code, $n) use (&$counts) {
+        $code = strtoupper(trim((string) $code));
+        if ($code === '' || $n <= 0) {
+            return;
+        }
+        if (!isset($counts[$code])) {
+            $counts[$code] = 0;
+        }
+        $counts[$code] += (int) $n;
+    };
+
+    $q = @mysqli_query(
+        $conn,
+        'SELECT r.vehicle_type_id, COUNT(*) AS c
+         FROM rate_quotation_destination_rows r
+         WHERE r.vehicle_type_id > 0
+         GROUP BY r.vehicle_type_id'
+    );
+    if ($q) {
+        while ($row = mysqli_fetch_assoc($q)) {
+            $vt = ew_vehicle_type_get($conn, (int) ($row['vehicle_type_id'] ?? 0));
+            if ($vt && !empty($vt['type_code'])) {
+                $addCount($vt['type_code'], (int) ($row['c'] ?? 0));
+            }
+        }
+    }
+
+    $tblCheck = @mysqli_query($conn, "SHOW TABLES LIKE 'quotation_destination_master'");
+    if ($tblCheck && mysqli_num_rows($tblCheck) > 0) {
+        $q2 = @mysqli_query(
+            $conn,
+            'SELECT vehicle_type_id, COUNT(*) AS c
+             FROM quotation_destination_master
+             WHERE vehicle_type_id > 0
+             GROUP BY vehicle_type_id'
+        );
+        if ($q2) {
+            while ($row = mysqli_fetch_assoc($q2)) {
+                $vt = ew_vehicle_type_get($conn, (int) ($row['vehicle_type_id'] ?? 0));
+                if ($vt && !empty($vt['type_code'])) {
+                    $addCount($vt['type_code'], (int) ($row['c'] ?? 0));
+                }
+            }
+        }
+    }
+
+    $q3 = @mysqli_query(
+        $conn,
+        "SELECT UPPER(TRIM(vehicle_type_code)) AS code, COUNT(*) AS c
+         FROM chatbot_quote_request
+         WHERE TRIM(vehicle_type_code) != ''
+         GROUP BY UPPER(TRIM(vehicle_type_code))"
+    );
+    if ($q3) {
+        while ($row = mysqli_fetch_assoc($q3)) {
+            $addCount($row['code'] ?? '', (int) ($row['c'] ?? 0));
+        }
+    }
+
+    require_once __DIR__ . '/transaction_list_query.php';
+    $minYear = (int) date('Y') - 4;
+    foreach (transaction_list_booking_tables($conn, 0) as $meta) {
+        if ((int) ($meta['year'] ?? 0) < $minYear) {
+            continue;
+        }
+        $tbl = preg_replace('/[^a-zA-Z0-9_]/', '', (string) ($meta['name'] ?? ''));
+        if ($tbl === '') {
+            continue;
+        }
+        $sql = "SELECT ftl_type, COUNT(*) AS c FROM `$tbl`
+            WHERE TRIM(IFNULL(ftl_type, '')) != ''
+            GROUP BY ftl_type";
+        $tq = @mysqli_query($conn, $sql);
+        if (!$tq) {
+            continue;
+        }
+        while ($row = mysqli_fetch_assoc($tq)) {
+            $code = ew_public_vehicle_code_from_ftl_type($conn, $row['ftl_type'] ?? '');
+            if ($code !== '') {
+                $addCount($code, (int) ($row['c'] ?? 0));
+            }
+        }
+    }
+
+    arsort($counts, SORT_NUMERIC);
+    $ranked = array_keys($counts);
+    return array_slice($ranked, 0, max(1, (int) $limit));
+}
+
+function ew_public_vehicle_code_from_ftl_type($conn, $ftl_type)
+{
+    $raw = trim((string) $ftl_type);
+    if ($raw === '') {
+        return '';
+    }
+    if (preg_match('/\b(EWVT\d{3,})\b/i', $raw, $m)) {
+        return strtoupper($m[1]);
+    }
+    $upper = strtoupper($raw);
+    if (preg_match('/^EWVT\d+$/', $upper)) {
+        return $upper;
+    }
+    if (ctype_digit($raw) && (int) $raw > 0) {
+        $vt = ew_vehicle_type_get($conn, (int) $raw);
+        return $vt && !empty($vt['type_code']) ? strtoupper(trim((string) $vt['type_code'])) : '';
+    }
+    $esc = mysqli_real_escape_string($conn, $raw);
+    $q = @mysqli_query(
+        $conn,
+        "SELECT type_code FROM vehicle_type_master
+         WHERE status=0 AND (type_code='$esc' OR type_name='$esc')
+         ORDER BY vehicle_type_id ASC LIMIT 1"
+    );
+    if ($q && ($row = mysqli_fetch_assoc($q)) && !empty($row['type_code'])) {
+        return strtoupper(trim((string) $row['type_code']));
+    }
+    return '';
+}
+
+function ew_public_vehicle_pick_featured_road(array $vehicles, array $rankedCodes, $limit = 4)
+{
+    $limit = max(1, (int) $limit);
+    $byCode = array();
+    foreach ($vehicles as $v) {
+        $code = strtoupper(trim((string) ($v['type_code'] ?? '')));
+        if ($code !== '') {
+            $byCode[$code] = $v;
+        }
+    }
+    $featured = array();
+    foreach ($rankedCodes as $code) {
+        $code = strtoupper(trim((string) $code));
+        if ($code === '' || !isset($byCode[$code])) {
+            continue;
+        }
+        $featured[] = $byCode[$code];
+        if (count($featured) >= $limit) {
+            break;
+        }
+    }
+    if (count($featured) < $limit) {
+        foreach (ew_public_vehicle_featured_codes_fallback() as $code) {
+            if (count($featured) >= $limit) {
+                break;
+            }
+            if (!isset($byCode[$code])) {
+                continue;
+            }
+            $exists = false;
+            foreach ($featured as $f) {
+                if (strtoupper((string) ($f['type_code'] ?? '')) === $code) {
+                    $exists = true;
+                    break;
+                }
+            }
+            if (!$exists) {
+                $featured[] = $byCode[$code];
+            }
+        }
+    }
+    if (count($featured) < $limit) {
+        foreach ($vehicles as $item) {
+            if (count($featured) >= $limit) {
+                break;
+            }
+            $exists = false;
+            foreach ($featured as $f) {
+                if (($f['type_code'] ?? '') === ($item['type_code'] ?? '')) {
+                    $exists = true;
+                    break;
+                }
+            }
+            if (!$exists) {
+                $featured[] = $item;
+            }
+        }
+    }
+    return array_slice($featured, 0, $limit);
+}
+
+function ew_public_vehicle_featured_road_list($conn, array $vehicles, $limit = 4)
+{
+    $ranked = ew_public_vehicle_usage_ranked_codes($conn, 12);
+    return ew_public_vehicle_pick_featured_road($vehicles, $ranked, $limit);
+}
+
+/** Fallback when usage data is sparse (legacy homepage defaults). */
+function ew_public_vehicle_featured_codes_fallback()
 {
     return array('EWVT001', 'EWVT003', 'EWVT032', 'EWVT002');
+}
+
+function ew_public_vehicle_featured_codes()
+{
+    return ew_public_vehicle_featured_codes_fallback();
 }
 
 function ew_public_rail_service_manifest()
@@ -260,7 +464,6 @@ function ew_public_rail_service_manifest()
         array('slug' => 'rajdhani-express', 'title' => 'Rajdhani Express', 'subtitle' => 'Premium long-distance rail freight'),
         array('slug' => 'shatabdi-express', 'title' => 'Shatabdi Express', 'subtitle' => 'Day-time intercity cargo service'),
         array('slug' => 'duronto-express', 'title' => 'Duronto Express', 'subtitle' => 'Non-stop point-to-point trains'),
-        array('slug' => 'vande-bharat', 'title' => 'Vande Bharat', 'subtitle' => 'Semi-high-speed train corridor'),
         array('slug' => 'garib-rath', 'title' => 'Garib Rath', 'subtitle' => 'Value-focused long-distance option'),
         array('slug' => 'humsafar-express', 'title' => 'Humsafar Express', 'subtitle' => 'Fully air-conditioned rake service'),
         array('slug' => 'superfast-express', 'title' => 'Superfast Express', 'subtitle' => 'Faster schedule priority trains'),
@@ -331,7 +534,7 @@ function ew_public_flight_catalog_list()
 
 function ew_public_rail_featured_slugs()
 {
-    return array('rajdhani-express', 'vande-bharat', 'shatabdi-express', 'duronto-express');
+    return array('rajdhani-express', 'humsafar-express', 'shatabdi-express', 'duronto-express');
 }
 
 function ew_public_flight_featured_slugs()

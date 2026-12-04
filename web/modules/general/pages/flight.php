@@ -1,0 +1,471 @@
+<?php
+require_once dirname(__DIR__, 3) . '/include/connect.php';
+require_once EW_WEB_ROOT . '/include/function.php';
+require_once EW_WEB_ROOT . '/include/ew_master_usage_helpers.php';
+ew_geo_scope_ensure_column($conn, 'flight');
+$geo_scope = ew_geo_scope_from_request();
+?>
+<!DOCTYPE html>
+<html>
+
+<head>
+    <?php include EW_WEB_ROOT . '/include/title.php'; ?>
+    <?php include EW_WEB_ROOT . '/include/css_js.php'; ?>
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+    <style>
+        .dataTable th.sorting:after,
+        .dataTable th.sorting_desc:after {
+            top: 17px;
+            right: 3px;
+        }
+
+        .dataTable th.sorting:before,
+        .dataTable th.sorting_asc:after {
+            top: 10px;
+            right: 3px;
+        }
+        @media (min-width: 360px) and (max-width:575.98px) { 
+div#dataTable1_filter {
+    display: block;
+}
+
+
+div#dataTable1_length {
+    display: block;
+}
+.dataTables_filter input {
+    width: 112px;
+ 
+}
+.dataTables_length {
+    width: 43%;
+    float: left;
+    margin: 5px 0 10px;
+}
+.dataTables_filter {
+    width: 56%;
+    float: right;
+    text-align: right;
+    color: var(--ewd-text2, #5f5f5f);
+}
+.flight_tabl{
+	margin: 0 auto;
+	width: max-content!important;
+    max-width: unset!important;
+
+    clear: both;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+th.table-title.sorting {
+    width: 139px!important;
+}
+th.table-title.sorting_disabled {
+    width: 55px!important;
+}
+}
+    </style>
+</head>
+
+<body class="page-header-fixed bg-1">
+    <div class="modal-shiftfix">
+        <!-- Navigation -->
+        <div class="navbar navbar-fixed-top scroll-hide">
+            <?php
+            require_once EW_WEB_ROOT . '/include/header.php';
+            require_once EW_WEB_ROOT . '/include/menu.php';
+
+            ?>
+
+        </div>
+        <div class="container-fluid main-content new_dpt_bottom">
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="ew-page-v2 ew-page-v2--wide-table">
+                        <div class="ew-page-head">
+                            <div class="ew-page-head-left">
+                                <h1 class="ew-page-title">Airlines Lists</h1>
+                            </div>
+                        </div>
+                        <div class="ew-card">
+                            <style><?php echo ew_geo_scope_tabs_css(); ?></style>
+                            <?php echo ew_geo_scope_tabs_html('flight.php'); ?>
+                            <div class="ew-card-toolbar">
+                                <h2>Flight List</h2>
+                                <div class="ew-toolbar-right">
+                                    <a href="flight_export.php?scope=<?php echo htmlspecialchars(ew_geo_scope_from_request(), ENT_QUOTES, 'UTF-8'); ?>" class="ew-btn-v2 ew-btn-v2-outline btn-export-excel" title="Download Excel copy">
+                                        <span class="ew-icon-excel" aria-hidden="true"></span> Export Excel
+                                    </a>
+                                    <button type="button" class="ew-btn-v2 ew-btn-v2-primary" id="openCreateFlight">
+                                        Create <i class="fa fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="ew-table-wrap widget-content padded clearfix new_dept ew-no-drag-scroll ew-carrier-list-wrap">
+                            <table class="table table-bordered table-striped flight_tabl ew-ss-datatable ew-no-drag-scroll" id="dataTable1">
+                                <thead>
+                                    <th class="table-title" style="width:8%">S.No</th>
+                                    <th class="table-title" style="width:24%">Flight Name</th>
+                                    <th class="table-title" style="width:16%">Flight Number</th>
+                                    <th class="table-title" style="width:32%">Journey Hours</th>
+                                    <th class="table-title" style="width:15%">Action</th>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <?php require_once EW_WEB_ROOT . '/include/footer.php'; ?>
+        </div>
+
+
+        <script type="text/javascript">
+            $(document).ready(function() {
+                var flightScope = <?php echo json_encode(ew_geo_scope_from_request()); ?>;
+                $('#dataTable1').dataTable({
+                    bProcessing: true,
+                    bServerSide: true,
+                    bAutoWidth: false,
+                    sAjaxSource: 'master_carrier_list_data.php',
+                    sServerMethod: 'GET',
+                    sPaginationType: 'full_numbers',
+                    iDisplayLength: 10,
+                    aLengthMenu: [[10, 25, 50, 100], [10, 25, 50, 100]],
+                    aaSorting: [[1, 'asc']],
+                    oSearch: {
+                        sSearch: '',
+                        bSmart: false,
+                        bRegex: false,
+                        bCaseInsensitive: true
+                    },
+                    aoColumnDefs: [
+                        { bSortable: false, aTargets: [0, -1] }
+                    ],
+                    fnServerParams: function(aoData) {
+                        aoData.push({ name: 'entity', value: 'flight' });
+                        aoData.push({ name: 'scope', value: flightScope });
+                    }
+                });
+
+                $('#cities').multiselect({
+                    buttonWidth: '100%',
+                    buttonClass: 'btn btn-default',
+                    maxHeight: 250
+                });
+                $('#cities').multiselect('rebuild');
+
+                //Duplication
+                var dup_chk = true;
+
+                function duplicate_check() {
+                    var department_name = $("#department_name").val();
+                    var edit_id = $("#edit_id").val();
+                    $.ajax({
+                        cache: false,
+                        url: 'check_existing.php', // url where to submit the request
+                        type: "GET", //type of action POST || GET
+                        dataType: 'json', // data type
+                        async: false,
+                        data: {
+                            cmd: "chk_department",
+                            department_name: department_name,
+                            edit_id: edit_id
+                        }, // post data || get data
+                        success: function(result) {
+                            $(".form-data-saving").hide();
+                            dup_chk = true;
+                            console.log(result);
+                            if (result[0] == 1) {
+                                $(".dup-check").html(result[1]).css("color", "#f00");
+                                dup_chk = false;
+                            } else {
+                                $(".dup-check").html(result[1]).css("color", "green");
+                            }
+                        },
+                        error: function(jqxhr) {
+                            console.log(jqxhr.responseText);
+                        }
+                    });
+                }
+
+                $(document).on('change', '.route', function() {
+                    if ($(this).val() == "Via")
+                        $("#main_hub").prop('disabled', false);
+                    else
+                        $("#main_hub").prop('disabled', true);
+
+                });
+
+                //button Save
+                $(document).on('click', '#save', function() {
+                    var data = $('#train_form').serialize();
+
+                    if ($('#train_form').valid() == true) {
+                        //$(this).attr("disabled",true);
+                        $.ajax({
+                            url: "save_details.php",
+                            type: "post",
+                            dataType: "json",
+                            data: data,
+                            success: function(result) {
+                                console.log(result);
+                                if (result == 1) {
+                                    $(".form-data-saving").hide();
+                                    $("#alert-status").text("");
+                                    $("#alert-message").text("Saved Successfully please wait until page refresh");
+                                    $("#alert-container").addClass("alert-success").slideDown(800).fadeTo(1000, 500).slideUp(800, function() {
+                                        $("#alert-container").hide();
+                                        $("#alert-container").removeClass("alert-success");
+                                        location.reload();
+                                    });
+                                } else {
+                                    $(".form-data-saving").hide();
+                                    $("#alert-status").text("Alert !!! ");
+                                    $("#alert-message").text("Data Saving Failed");
+                                    $("#alert-container").addClass("alert-danger").slideDown(800).fadeTo(1000, 500).slideUp(800, function() {
+                                        $("#alert-container").hide();
+                                        $("#alert-container").removeClass("alert-danger");
+                                    });
+                                }
+                            },
+                            error: function(jqxhr) {
+                                console.log(jqxhr.responseText);
+                            }
+                        });
+                    }
+                });
+                $(document).on('click', '.close-popup', function() {
+                    $(".form-data-saving").hide();
+                    $("#alert-status").text("");
+                    $("#alert-message").text("Saved Successfully please wait until page refresh");
+                    $("#alert-container").addClass("alert-success").slideDown(800).fadeTo(1000, 500).slideUp(800, function() {
+                        $("#alert-container").hide();
+                        $("#alert-container").removeClass("alert-success");
+                        location.reload();
+                    });
+                });
+                //Button Delete
+                $(document).on('click', '.btn-trash', function(ev) {
+                    var del_id = $(this).attr("id");
+                    $(".btn-confirm-delete").attr("id", del_id);
+                });
+                $(document).on('click', '.delete-error-popup-close', function(ev) {
+                    $(".delete-error-popup").hide();
+                });
+                $(document).on('click', '.btn-confirm-delete', function(ev) {
+                    $(".form-data-saving").show();
+                    $.post('save_details.php', {
+                        form_name: "del_flight",
+                        tbl_id: $(this).attr("id")
+                    }, function(data, status) {
+                        console.log(data);
+                        if (data == 1) {
+                            $(".form-data-saving").hide();
+                            $("#alert-status").text("");
+                            $("#alert-message").text("Flight Deleted successfully...");
+                            $("#alert-container").addClass("alert-success").slideDown(800).fadeTo(1000, 500).slideUp(800, function() {
+                                $("#alert-container").hide();
+                                $("#alert-container").removeClass("alert-success");
+                                location.reload();
+                            });
+                        } else if (data == "404-del") {
+                            $(".delete-error-popup").show();
+                            $(".form-data-saving").hide();
+                        } else {
+                            $(".form-data-saving").hide();
+                            $("#alert-status").text("Alert !!! ");
+                            $("#alert-message").text("Flight deletion failed");
+                            $("#alert-container").addClass("alert-danger").slideDown(800).fadeTo(1000, 500).slideUp(800, function() {
+                                $("#alert-container").hide();
+                                $("#alert-container").removeClass("alert-danger");
+                            });
+                        }
+                    });
+                });
+                //Active Inactive
+                $(document).on('click', '.btn-active', function(ev) {
+                    $(".form-data-saving").show();
+                    var status1 = '';
+                    var msg = '';
+                    var status = $(this).attr('data-status');
+                    if (status == '1') {
+                        status1 = '0';
+                        msg = "Activated";
+                    } else {
+                        status1 = '1';
+                        msg = "In-Activated";
+                    }
+                    $.post('save_details.php', {
+                        form_name: "inacv_flight",
+                        tbl_id: $(this).attr("id"),
+                        status: status1
+                    }, function(data, status) {
+                        console.log(data);
+                        if (data == 1) {
+                            $(".form-data-saving").hide();
+                            $("#alert-status").text("");
+                            $("#alert-message").text("Flight Is " + msg + "...");
+                            $("#alert-container").addClass("alert-success").slideDown(800).fadeTo(1000, 500).slideUp(800, function() {
+                                $("#alert-container").hide();
+                                $("#alert-container").removeClass("alert-success");
+                                location.reload();
+                            });
+                        } else if (data == 2) {
+                            $(".form-data-saving").hide();
+                            $("#alert-status").text("");
+                            $("#alert-message").text("Flight Is " + msg + "...");
+                            $("#alert-container").addClass("alert-danger").slideDown(800).fadeTo(1000, 500).slideUp(800, function() {
+                                $("#alert-container").hide();
+                                $("#alert-container").removeClass("alert-danger");
+                                location.reload();
+                            });
+                        } else if (data == "404-del") {
+                            $(".delete-error-popup").show();
+                            $(".form-data-saving").hide();
+                        }
+
+                    });
+                });
+
+                $('#openCreateFlight').on('click', function() {
+                    $('#form_name').val('add_flight');
+                    $('#edit_id').val('');
+                    $('#flight_name').val('');
+                    $('#flight_number').val('');
+                    $('#journey_hours').val('');
+                    $('#flightModalTitle').text('Create Flight');
+                    ewV2OpenModal('flightModal');
+                });
+
+                //	Button Edit
+                $(document).on('click', '.btn-edit', function(ev) {
+                    $(".form-data-saving").show();
+                    var tbl_id = $(this).attr("id");
+                    $.ajax({
+                        cache: false,
+                        url: 'fetch_details.php', // url where to submit the request
+                        type: "GET", // type of action POST || GET
+                        dataType: 'json', // data type
+                        data: {
+                            cmd: "get_flight_details",
+                            tbl_id: tbl_id
+                        }, // post data || get data
+                        success: function(result) {
+                            console.log(result);
+                            $(".form-data-saving").hide();
+                            $("#form_name").val("edit_flight");
+                            $("#edit_id").val(result['flight_id']);
+                            $("#flight_name").val(result['flight_name']);
+                            $("#flight_number").val(result['flight_number']);
+                            $("#journey_hours").val(result['journey_hours']);
+                            $('#flightModalTitle').text('Edit Flight');
+                            ewV2OpenModal('flightModal');
+                        },
+                        error: function(jqxhr) {
+                            console.log(jqxhr.responseText);
+                        }
+                    });
+                });
+
+
+                //Button Reset
+                $(document).on('click', '.btn-reset', function(ev) {
+                    $('#form_name').val('add_flight');
+                    $('#edit_id').val('');
+                    $('#flight_name').val('');
+                    $('#flight_number').val('');
+                    $('#journey_hours').val('');
+                    ewV2CloseModal('flightModal');
+                });
+
+
+            });
+            $(window).load(function() {
+                $(".loading-page").hide();
+            });
+        </script>
+        <div class="alert" id="alert-container" style="display:none;">
+            <button type="button" class="close" data-dismiss="alert">x</button>
+            <strong id="alert-status"></strong>
+            <span id="alert-message"></span>
+        </div>
+
+
+        <div class="modal fade popup_close" id="myModal">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button aria-hidden="true" class="close" data-dismiss="modal" type="button">&times;</button>
+                        <h4 class="modal-title" style="color:#fff">
+                            Alert!
+                        </h4>
+                    </div>
+
+                    <div class="modal-body">
+                        <h5 text-align="center">
+                            Do you want to Delete This Record ?
+                        </h5>
+                        <div class="modal-footer">
+                            <button class="btn btn-primary btn-confirm-delete" data-dismiss="modal" type="button" id="">Yes</button>
+                            <button class="btn btn-default-outline" data-dismiss="modal" type="button" id="">No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="delete-error-popup">
+            <div class="popup_overlay" id="popup_overlay"></div>
+            <div class="popup" id="popup">
+                <div class="popup_message">
+                    <h5 class="popup-title">Alert ! </h5>
+                    This Data Cannot Delete.Used by another record. so you can't Delete !!! <br /> &nbsp; <br />
+                    <button class="btn btn-sm btn-danger delete-error-popup-close" id="">Close</button> <br /> &nbsp; <br />
+                </div>
+                <!--<span class="popup_close" id="popup_close">X</span>-->
+            </div>
+        </div>
+
+        <div class="ew-v2-modal-backdrop" id="flightModal">
+            <div class="ew-v2-modal ew-v2-modal--lg">
+                <div class="ew-v2-modal-head">
+                    <h3 id="flightModalTitle">Create Flight</h3>
+                    <button type="button" class="ew-v2-modal-close" data-ew-v2-close aria-label="Close">&times;</button>
+                </div>
+                <div class="ew-v2-modal-body">
+                    <form class="form-horizontal" id="train_form">
+                        <input type="hidden" id="form_name" name="form_name" value="add_flight">
+                        <input type="hidden" id="edit_id" name="edit_id" value="">
+                        <?php echo ew_geo_scope_hidden_input(); ?>
+                        <div id="response" class="alert alert-danger" style="display:none;">
+                            <div class="message" style="text-align:center"></div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label">Flight Name <span style="color:red;">*</span> :</label>
+                            <input type="text" id="flight_name" name="flight_name" placeholder="Flight Name" class="form-control" required />
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label">Flight Number:</label>
+                            <input type="text" name="flight_number" id="flight_number" class="form-control" />
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label">Journey Hours:</label>
+                            <input type="text" name="journey_hours" id="journey_hours" class="form-control" placeholder="Approx 8 Hours 30 Minutes" maxlength="100" />
+                        </div>
+                    </form>
+                </div>
+                <div class="ew-v2-modal-foot">
+                    <button type="button" class="btn btn-default-outline btn-reset" data-ew-v2-close>Cancel</button>
+                    <button class="btn btn-primary" type="button" id="save">Submit</button>
+                </div>
+            </div>
+        </div>
+
+</body>
+
+</html>

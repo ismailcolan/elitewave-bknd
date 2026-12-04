@@ -510,11 +510,35 @@ function gst_tax_booking_row_from_post(array $post)
 function gst_tax_resolve_type_for_freight($gst_type_input, $supplier_state_id, $pos_state_id)
 {
     $gst_type_input = strtolower(trim((string) $gst_type_input));
+    if (in_array($gst_type_input, array('exempt', 'non_gst'), true)) {
+        return $gst_type_input;
+    }
+    $computed = gst_tax_invoice_type_for_freight($supplier_state_id, $pos_state_id);
+    if ($computed !== '') {
+        return $computed;
+    }
     if ($gst_type_input === '' || $gst_type_input === 'auto') {
-        return gst_tax_invoice_type_for_freight($supplier_state_id, $pos_state_id);
+        return '';
     }
 
     return $gst_type_input;
+}
+
+/**
+ * Map GSTIN numeric prefix (01–37) to internal state_id for booking UI place-of-supply.
+ */
+function gst_tax_prefix_to_state_id_map($conn)
+{
+    $map = array();
+    for ($p = 1; $p <= 37; $p++) {
+        $prefix = sprintf('%02d', $p);
+        $sid = gst_tax_state_id_from_gstin_prefix($conn, $prefix);
+        if ($sid > 0) {
+            $map[$prefix] = $sid;
+        }
+    }
+
+    return $map;
 }
 
 /**
@@ -909,6 +933,114 @@ function gst_tax_fetch_profile_by_code($conn, $tax_code)
     $row = mysqli_fetch_assoc($q);
 
     return $row ?: null;
+}
+
+/**
+ * Build booking POST-shaped array from a transaction_* row for GST snapshot.
+ */
+function gst_tax_post_from_booking_row(array $row)
+{
+    return array(
+        'consignor' => (int) ($row['consigner'] ?? 0),
+        'consignee' => (int) ($row['consignee'] ?? 0),
+        'mode_of_consignment' => (int) ($row['mode_of_consignment'] ?? 0),
+        'bill_to_branch' => (int) ($row['bill_to_branch_id'] ?? 0),
+        'consignor_branch' => (int) ($row['consignor_branch_id'] ?? 0),
+        'consignee_branch' => (int) ($row['consignee_branch_id'] ?? 0),
+        'origin' => (int) ($row['origin'] ?? 0),
+        'destination' => (int) ($row['destination'] ?? 0),
+        'state' => (int) ($row['state'] ?? 0),
+        'con_state' => (int) ($row['con_state'] ?? 0),
+        'gst_no' => $row['gst_no'] ?? '',
+        'con_gst' => $row['con_gst_no'] ?? '',
+        'gst_tax_id' => (int) ($row['gst_tax_id'] ?? 0),
+        'gst_type' => 'auto',
+        'frieght_amount' => $row['frieght_amount'] ?? 0,
+        'doc_amount' => $row['doc_amount'] ?? 0,
+        'mamul_charge' => $row['mamul_charge'] ?? 0,
+        'vehicle_halting_charge' => $row['vehicle_halting_charge'] ?? 0,
+        'vehicle_loading_unloading' => $row['vehicle_loading_unloading'] ?? 0,
+        'other_amount' => $row['other_amount'] ?? $row['other_charge_amount'] ?? 0,
+        'rajdhani_charges' => $row['rajdhani_charges'] ?? 0,
+        'loading_unload_chrg' => $row['loading_unloading_amount'] ?? 0,
+        'crane_forklift_chrg' => $row['crane_fork_lift_amount'] ?? 0,
+        'cod_amount' => $row['cod_amount'] ?? 0,
+        'fov_amount' => $row['fov_amount'] ?? 0,
+        'cartage_amount' => $row['cartage_amount'] ?? 0,
+        'labour_amount' => $row['labour_handling_amount'] ?? 0,
+    );
+}
+
+/**
+ * Recompute intra-state GST breakup for a booking row (preserve stored taxable_value).
+ * Returns null when skip (not inter→intra TN, total would change, etc.).
+ */
+function gst_tax_intra_fixup_breakup_for_row($conn, array $row, $company_state_id = 0)
+{
+    $stored_type = strtolower(trim((string) ($row['gst_type'] ?? '')));
+    if ($stored_type !== 'inter') {
+        return null;
+    }
+
+    $taxable_stored = (float) ($row['taxable_value'] ?? 0);
+    if ($taxable_stored <= 0 && (float) ($row['gst_amount'] ?? 0) <= 0) {
+        return null;
+    }
+
+    $post = gst_tax_post_from_booking_row($row);
+    $company_state_id = (int) $company_state_id;
+    if ($company_state_id <= 0) {
+        $company_state_id = gst_tax_supplier_state_id($conn);
+    }
+
+    $snapshot = gst_tax_build_booking_snapshot($conn, $post, $company_state_id);
+    $expected_type = strtolower(trim((string) ($snapshot['gst_type'] ?? '')));
+    if ($expected_type !== 'intra') {
+        return null;
+    }
+
+    $supplier = (int) ($snapshot['bill_to_state_id'] ?? 0);
+    if ($company_state_id > 0 && $supplier > 0 && $company_state_id !== $supplier) {
+        return null;
+    }
+
+    $taxable = $taxable_stored;
+    if ($taxable <= 0) {
+        $taxable = (float) ($snapshot['taxable_value'] ?? 0);
+    }
+
+    $profile = null;
+    if (!empty($row['gst_tax_id'])) {
+        $profile = gst_tax_fetch_profile($conn, (int) $row['gst_tax_id']);
+    }
+    if (!$profile && !empty($row['gst_tax_code'])) {
+        $profile = gst_tax_fetch_profile_by_code($conn, $row['gst_tax_code']);
+    }
+    if (!$profile && !empty($snapshot['gst_tax_id'])) {
+        $profile = gst_tax_fetch_profile($conn, (int) $snapshot['gst_tax_id']);
+    }
+
+    $breakup = gst_tax_calc_breakup($taxable, $profile, 'intra');
+    $breakup['bill_to_state_id'] = (int) ($snapshot['bill_to_state_id'] ?? 0);
+    $breakup['gst_tax_id'] = $profile ? (int) $profile['gst_tax_id'] : (int) ($row['gst_tax_id'] ?? 0);
+    $breakup['gst_tax_code'] = $profile ? ($profile['tax_code'] ?? '') : ($row['gst_tax_code'] ?? '');
+
+    $old_total = (float) ($row['total'] ?? 0);
+    if ($old_total <= 0) {
+        $old_total = $taxable + (float) ($row['gst_amount'] ?? 0);
+    }
+    $new_total = (float) ($breakup['grand_total'] ?? 0);
+    if (abs($old_total - $new_total) > 1.0) {
+        return array('error' => 'total_mismatch', 'old_total' => $old_total, 'new_total' => $new_total);
+    }
+
+    $old_gst = (float) ($row['gst_amount'] ?? 0);
+    $new_gst = (float) ($breakup['gst_amount'] ?? 0);
+    if (abs($old_gst - $new_gst) > 1.0) {
+        return array('error' => 'gst_mismatch', 'old_gst' => $old_gst, 'new_gst' => $new_gst);
+    }
+
+    return $breakup;
 }
 
 function ensure_transaction_gst_columns($conn, $table_name)

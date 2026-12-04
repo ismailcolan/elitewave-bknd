@@ -662,3 +662,52 @@ function quotation_render_mode_row_html($conn, $row, $mode_catalog, $vehicle_typ
 	<?php
 	return ob_get_clean();
 }
+
+function quotation_multi_mode_copy_picker_list($conn, $exclude_quotation_id = 0, $limit = 100)
+{
+	quotation_ensure_mode_rows_table($conn);
+	$exclude_quotation_id = (int) $exclude_quotation_id;
+	$limit = max(1, min(300, (int) $limit));
+	$where = $exclude_quotation_id > 0 ? "AND q.quotation_id <> '$exclude_quotation_id'" : '';
+	$sql = "SELECT q.quotation_id, q.quote_no, q.party_name, q.quote_date, COUNT(r.row_id) AS row_count
+		FROM rate_quotation_master q
+		INNER JOIN rate_quotation_mode_rows r ON r.quotation_id = q.quotation_id
+		WHERE q.status <> 'cancelled' $where
+		GROUP BY q.quotation_id
+		ORDER BY q.quotation_id DESC
+		LIMIT $limit";
+	$res = @mysqli_query($conn, $sql);
+	$out = array();
+	if ($res) {
+		while ($r = mysqli_fetch_assoc($res)) {
+			$out[] = array(
+				'quotation_id' => (int) ($r['quotation_id'] ?? 0),
+				'quote_no' => trim((string) ($r['quote_no'] ?? '')),
+				'party_name' => trim((string) ($r['party_name'] ?? '')),
+				'quote_date' => trim((string) ($r['quote_date'] ?? '')),
+				'row_count' => (int) ($r['row_count'] ?? 0),
+			);
+		}
+	}
+	return $out;
+}
+
+function quotation_multi_mode_rows_html_by_quotation_id($conn, $quotation_id, $form_editable = true)
+{
+	$quotation_id = (int) $quotation_id;
+	if ($quotation_id <= 0) {
+		return '';
+	}
+	$rows = quotation_hydrate_mode_rows_for_form($conn, $quotation_id);
+	if (empty($rows)) {
+		return '';
+	}
+	$mode_catalog = quotation_mode_transport_catalog($conn);
+	$vehicle_types = quotation_load_vehicle_types($conn);
+	$delivery_days_opts = quotation_delivery_days_options();
+	$html = '';
+	foreach ($rows as $mr) {
+		$html .= quotation_render_mode_row_html($conn, $mr, $mode_catalog, $vehicle_types, $delivery_days_opts, $form_editable);
+	}
+	return $html;
+}

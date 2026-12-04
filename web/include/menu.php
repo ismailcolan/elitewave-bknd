@@ -32,6 +32,8 @@ $page_module_map = array(
   'chatbot_quote_request_list.php' => 'marketing',
   'chatbot_quote_request_view.php' => 'marketing',
   'chatbot_quote_request_forward.php' => 'marketing',
+  'website_faq_list.php' => 'marketing',
+  'website_settings.php' => 'marketing',
   'client.php' => 'party', 'client_list.php' => 'party',
   'client_branch.php' => 'party', 'client_branch_list.php' => 'party',
   'vendor.php' => 'party', 'vendor_list.php' => 'party',
@@ -970,6 +972,10 @@ function ew_panel_head($title) {
           'chatbot_quote_request_forward.php',
           'chatbot_qa_list.php',
         ), true);
+        $marketing_website_open = in_array($current_page, array(
+          'website_faq_list.php',
+          'website_settings.php',
+        ), true);
         $marketing_quotations_open = in_array($current_page, array(
           'quotation_list.php',
           'quotation.php',
@@ -1015,6 +1021,16 @@ function ew_panel_head($title) {
           <div class="panel-accordion-body">
             <a class="panel-link panel-link--nested<?php echo ew_menu_active_any(array('chatbot_quote_request_list.php', 'chatbot_quote_request_view.php', 'chatbot_quote_request_forward.php'), $current_page); ?>" href="chatbot_quote_request_list.php">Quote Requests</a>
             <a class="panel-link panel-link--nested<?php echo ew_menu_active('chatbot_qa_list.php', $current_page); ?>" href="chatbot_qa_list.php">ELWA360 Chat Log</a>
+          </div>
+        </div>
+        <div class="panel-accordion<?php echo $marketing_website_open ? ' is-open' : ''; ?>" data-accordion-id="marketing-website" data-accordion-label="Website">
+          <button type="button" class="panel-accordion-toggle" aria-expanded="<?php echo $marketing_website_open ? 'true' : 'false'; ?>">
+            <span>Website</span>
+            <i class="fa fa-chevron-down panel-accordion-chevron" aria-hidden="true"></i>
+          </button>
+          <div class="panel-accordion-body">
+            <a class="panel-link panel-link--nested<?php echo ew_menu_active('website_settings.php', $current_page); ?>" href="website_settings.php">Content &amp; story</a>
+            <a class="panel-link panel-link--nested<?php echo ew_menu_active('website_faq_list.php', $current_page); ?>" href="website_faq_list.php">FAQs</a>
           </div>
         </div>
       </div>

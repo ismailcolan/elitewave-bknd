@@ -244,7 +244,7 @@ function transaction_list_render_row($conn, $row, $i)
 	$pkg_map = transaction_invoice_pkg_sums($conn, $m1, $y);
 	$pkg_r = array('pkge' => (int) ($pkg_map[(int) $row['transaction_id']] ?? 0));
 
-	$dest_name = get_city_name($conn, $row['destination']);
+	$dest_name = ew_booking_destination_display_name($conn, $row);
 	$dest_cell = $dest_name !== '' ? '<span class="txn-dest">' . htmlspecialchars($dest_name) . '</span>' : '<span class="txn-dest-empty">—</span>';
 
 	$gcn_order = transaction_gcn_serial_no($row);
@@ -433,7 +433,7 @@ function transaction_status_list_render_row($conn, $row, $i)
 		<td class="text-center col-pkgs" data-label="Pkgs">' . $total_packages . '</td>
 		<td data-label="Consignor">' . htmlspecialchars(get_client_name($conn, $row['consigner'])) . '</td>
 		<td data-label="Consignee">' . htmlspecialchars(get_client_name($conn, $row['consignee'])) . '</td>
-		<td data-label="Destination">' . htmlspecialchars(get_city_name($conn, $row['destination'])) . '</td>
+		<td data-label="Destination">' . htmlspecialchars(ew_booking_destination_display_name($conn, $row)) . '</td>
 		<td data-label="Mode">' . htmlspecialchars((string) get_mode($conn, $row['mode_of_transportation'] ?? 0)) . '</td>
 		<td data-label="Status">' . transaction_status_badge($booking, $status, $badge_opts) . '</td>
 		<td class="col-steps actions center-content" data-label="Change Status" data-road="' . (ew_mode_is_road_freight($conn, $ts_mode_id) ? '1' : '0') . '" data-transit-hours="' . (ew_mode_uses_transit_hours($conn, $ts_mode_id) ? '1' : '0') . '" data-cargo-kind="' . htmlspecialchars($ts_cargo_kind, ENT_QUOTES, 'UTF-8') . '" data-cargo-id="' . (int) $ts_cargo_id . '" data-express-train="' . (int) $ts_express_train . '" data-express-flight="' . (int) $ts_express_flight . '" data-breakdown-open="' . (ew_road_breakdown_is_open($conn, $row['grn_no'] ?? '') ? '1' : '0') . '" data-offload-open="' . (ew_air_offload_is_open($conn, $row['grn_no'] ?? '') ? '1' : '0') . '"><div>';

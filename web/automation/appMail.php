@@ -1,5 +1,5 @@
 <?php
-require_once '/home/elitewave360/public_html/php/web/automation/SMPT/PHPMailerAutoload.php';
+require_once '/home/elitewave360/public_html/php/admin/automation/SMPT/PHPMailerAutoload.php';
 require_once dirname(__DIR__) . '/include/ew_mail_config.php';
 
 function sendAppMail($to_name, $to_mail, $subject, $msg)

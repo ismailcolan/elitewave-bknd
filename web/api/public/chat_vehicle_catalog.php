@@ -39,34 +39,7 @@ if ($method === 'GET') {
     );
     if ($scope === 'road') {
         $payload['vehicles'] = ew_public_vehicle_catalog_road_list($conn);
-        $featured = array();
-        $byCode = array();
-        foreach ($payload['vehicles'] as $v) {
-            $byCode[$v['type_code']] = $v;
-        }
-        foreach (ew_public_vehicle_featured_codes() as $code) {
-            if (isset($byCode[$code])) {
-                $featured[] = $byCode[$code];
-            }
-        }
-        if (count($featured) < 4) {
-            foreach ($payload['vehicles'] as $v) {
-                if (count($featured) >= 4) {
-                    break;
-                }
-                $exists = false;
-                foreach ($featured as $f) {
-                    if ($f['type_code'] === $v['type_code']) {
-                        $exists = true;
-                        break;
-                    }
-                }
-                if (!$exists) {
-                    $featured[] = $v;
-                }
-            }
-        }
-        $payload['featured'] = array_slice($featured, 0, 4);
+        $payload['featured'] = ew_public_vehicle_featured_road_list($conn, $payload['vehicles'], 4);
     } elseif ($scope === 'rail') {
         $payload['vehicles'] = ew_public_rail_catalog_list();
         $payload['featured'] = ew_public_featured_from_list($payload['vehicles'], ew_public_rail_featured_slugs(), 4);

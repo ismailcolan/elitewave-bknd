@@ -1624,6 +1624,66 @@ if ($cmd == 'get_quotation_dest_master_rows') {
 	exit;
 }
 
+if ($cmd == 'get_quotation_dest_rows_by_id') {
+	require_once __DIR__ . '/include/ew_quotation_module_flag.php';
+	if (!ew_quotation_module_enabled()) {
+		header('Content-Type: application/json; charset=utf-8');
+		echo json_encode(array('ok' => false, 'message' => 'Rate Quotation module is not enabled.'));
+		exit;
+	}
+	require_once __DIR__ . '/include/quotation_consignor_multi_dest.php';
+	$src_qid = (int) ($_REQUEST['quotation_id'] ?? 0);
+	if ($src_qid <= 0) {
+		header('Content-Type: application/json; charset=utf-8');
+		echo json_encode(array('ok' => false, 'message' => 'Invalid quotation selected.'));
+		exit;
+	}
+	$q_row = mysqli_fetch_assoc(mysqli_query($conn, "SELECT quotation_id, quote_no FROM rate_quotation_master WHERE quotation_id='$src_qid' LIMIT 1"));
+	if (!$q_row) {
+		header('Content-Type: application/json; charset=utf-8');
+		echo json_encode(array('ok' => false, 'message' => 'Quotation not found.'));
+		exit;
+	}
+	$rows_html = quotation_multi_dest_rows_html_by_quotation_id($conn, $src_qid, true);
+	header('Content-Type: application/json; charset=utf-8');
+	echo json_encode(array(
+		'ok' => true,
+		'quote_no' => $q_row['quote_no'] ?? '',
+		'html' => $rows_html,
+	));
+	exit;
+}
+
+if ($cmd == 'get_quotation_mode_rows_by_id') {
+	require_once __DIR__ . '/include/ew_quotation_module_flag.php';
+	if (!ew_quotation_module_enabled()) {
+		header('Content-Type: application/json; charset=utf-8');
+		echo json_encode(array('ok' => false, 'message' => 'Rate Quotation module is not enabled.'));
+		exit;
+	}
+	require_once __DIR__ . '/include/quotation_multi_mode.php';
+	$src_qid = (int) ($_REQUEST['quotation_id'] ?? 0);
+	if ($src_qid <= 0) {
+		header('Content-Type: application/json; charset=utf-8');
+		echo json_encode(array('ok' => false, 'message' => 'Invalid quotation selected.'));
+		exit;
+	}
+	$q_row = mysqli_fetch_assoc(mysqli_query($conn, "SELECT quotation_id, quote_no FROM rate_quotation_master WHERE quotation_id='$src_qid' LIMIT 1"));
+	if (!$q_row) {
+		header('Content-Type: application/json; charset=utf-8');
+		echo json_encode(array('ok' => false, 'message' => 'Quotation not found.'));
+		exit;
+	}
+	$rows_html = quotation_multi_mode_rows_html_by_quotation_id($conn, $src_qid, true);
+	header('Content-Type: application/json; charset=utf-8');
+	echo json_encode(array(
+		'ok' => true,
+		'quote_no' => $q_row['quote_no'] ?? '',
+		'html' => $rows_html,
+	));
+	exit;
+}
+
 //delivery statuses
 if ($cmd == 'get_tracking_message') {
 
@@ -2086,5 +2146,16 @@ if ($cmd == 'determine_gst_type') {
         'bill_to_gstin' => $ctx['bill_to_gstin'] ?? '',
         'pos_source' => $ctx['pos_source'] ?? '',
     ));
+    exit;
+}
+
+if ($cmd === 'get_website_faq') {
+    require_once __DIR__ . '/include/public_website_helpers.php';
+    header('Content-Type: application/json; charset=utf-8');
+    $faqId = (int) ($_REQUEST['faq_id'] ?? 0);
+    public_website_ensure_tables($conn);
+    $q = mysqli_query($conn, "SELECT * FROM website_faq WHERE faq_id='$faqId' LIMIT 1");
+    $row = ($q && mysqli_num_rows($q)) ? mysqli_fetch_assoc($q) : null;
+    echo json_encode($row);
     exit;
 }
